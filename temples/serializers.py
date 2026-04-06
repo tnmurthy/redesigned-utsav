@@ -47,3 +47,15 @@ class TempleAdminSerializer(serializers.ModelSerializer):
         model = TempleAdmin
         fields = ['id', 'user', 'temple', 'role', 'created_at']
         read_only_fields = ['id', 'created_at']
+
+
+class NearbyTempleSerializer(serializers.Serializer):
+    osm_id = serializers.IntegerField(required=False)
+    osm_type = serializers.CharField(required=False)
+    name = serializers.CharField()
+    lat = serializers.FloatField()
+    lng = serializers.FloatField()
+    deity = serializers.CharField(required=False, allow_blank=True)
+    addr_city = serializers.CharField(required=False, allow_blank=True)
+    addr_state = serializers.CharField(required=False, allow_blank=True)
+    distance_km = serializers.FloatField(required=False)
