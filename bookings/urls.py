@@ -1,8 +1,19 @@
-from rest_framework.routers import DefaultRouter
+﻿from django.urls import path
 
-from .views import BookingViewSet
+from .views import (
+    BookingCancelView,
+    BookingConfirmView,
+    BookingDetailView,
+    BookingHoldView,
+    BookingQRView,
+    UserBookingsView,
+)
 
-router = DefaultRouter()
-router.register('', BookingViewSet, basename='booking')
-
-urlpatterns = router.urls
+urlpatterns = [
+    path('hold/', BookingHoldView.as_view(), name='booking-hold'),
+    path('', BookingConfirmView.as_view(), name='booking-confirm'),
+    path('<uuid:pk>/', BookingDetailView.as_view(), name='booking-detail'),
+    path('<uuid:pk>/qr/', BookingQRView.as_view(), name='booking-qr'),
+    path('<uuid:pk>/cancel/', BookingCancelView.as_view(), name='booking-cancel'),
+    path('user/', UserBookingsView.as_view(), name='user-bookings'),
+]
