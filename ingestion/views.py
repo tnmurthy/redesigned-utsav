@@ -33,14 +33,22 @@ class IngestedAssetViewSet(viewsets.ModelViewSet):
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
+        start_datetime = request.data.get('start_datetime')
+        end_datetime = request.data.get('end_datetime')
+        if not start_datetime or not end_datetime:
+            return Response(
+                {'detail': 'start_datetime and end_datetime are required to create events.'},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
         created_events = []
         for ie in asset.ingested_events.all():
             event = Event.objects.create(
                 temple=asset.temple,
                 title=ie.suggested_title or 'Untitled Event',
                 event_type=ie.suggested_type or 'OTHER',
-                start_datetime=request.data.get('start_datetime', '2099-01-01T00:00:00Z'),
-                end_datetime=request.data.get('end_datetime', '2099-01-01T01:00:00Z'),
+                start_datetime=start_datetime,
+                end_datetime=end_datetime,
                 status='DRAFT',
             )
             created_events.append(str(event.id))
