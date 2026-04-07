@@ -36,3 +36,29 @@ class PaymentSerializer(serializers.ModelSerializer):
             'id', 'gateway_order_id', 'gateway_payment_id',
             'status', 'paid_at', 'refunded_at', 'created_at',
         ]
+
+
+class InitiatePaymentSerializer(serializers.Serializer):
+    booking_id = serializers.UUIDField()
+
+
+class PaymentResponseSerializer(serializers.Serializer):
+    payment_id = serializers.UUIDField()
+    payment_url = serializers.CharField()
+    gateway_order_id = serializers.CharField()
+    amount = serializers.DecimalField(max_digits=10, decimal_places=2)
+    currency = serializers.CharField()
+    expires_at = serializers.DateTimeField()
+
+
+class PaymentWebhookSerializer(serializers.Serializer):
+    gateway = serializers.CharField()
+    order_id = serializers.CharField()
+    status = serializers.ChoiceField(choices=['SUCCESS', 'FAILED'])
+    payment_id = serializers.CharField(required=False)
+
+
+class DonationCreateSerializer(serializers.Serializer):
+    campaign_id = serializers.UUIDField()
+    amount = serializers.DecimalField(max_digits=10, decimal_places=2)
+    mode = serializers.ChoiceField(choices=['ONLINE', 'COUNTER'], default='ONLINE')

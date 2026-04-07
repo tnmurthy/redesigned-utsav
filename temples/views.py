@@ -1,8 +1,16 @@
 from rest_framework import generics, permissions, viewsets
+from rest_framework.decorators import action
+from rest_framework.response import Response
 from rest_framework.filters import SearchFilter
 
 from .models import Temple, TempleAdmin, TempleSettings
-from .serializers import TempleAdminSerializer, TempleSerializer, TempleSettingsSerializer
+from .serializers import (
+    TempleAdminSerializer,
+    TempleSerializer,
+    TempleSettingsSerializer,
+    NearbyTempleSerializer,
+)
+from .services import TempleMapService
 
 
 class TempleViewSet(viewsets.ModelViewSet):
@@ -22,6 +30,55 @@ class TempleViewSet(viewsets.ModelViewSet):
         if deity:
             qs = qs.filter(primary_deity__icontains=deity)
         return qs
+
+    @action(detail=False, methods=['get'])
+    def nearby(self, request):
+        """Search temples near user's location using OpenStreetMap.
+        
+        Query params:
+            lat: float - Latitude
+            lng: float - Longitude  
+            radius: float - Radius in km (default 2.0, max 10.0)
+        """
+        try:
+            lat = float(request.query_params.get('lat', 0))
+            lng = float(request.query_params.get('lng', 0))
+            radius = min(float(request.query_params.get('radius', 2.0)), 10.0)
+        except (TypeError, ValueError):
+            return Response(
+                {'error': 'lat, lng, and radius must be valid numbers'},
+                status=400
+            )
+
+        if not lat or not lng:
+            return Response(
+                {'error': 'lat and lng are required'},
+                status=400
+            )
+
+        service = TempleMapService()
+        temples = service.find_nearby_temples(lat, lng, radius)
+        serializer = NearbyTempleSerializer(temples, many=True)
+        return Response(serializer.data)
+
+    @action(detail=False, methods=['get'])
+    def search_city(self, request):
+        """Search temples by city name.
+        
+        Query params:
+            city: str - City name
+            state: str - State (default 'India')
+        """
+        city = request.query_params.get('city', '')
+        state = request.query_params.get('state', 'India')
+        
+        if not city:
+            return Response({'error': 'city is required'}, status=400)
+
+        service = TempleMapService()
+        temples = service.search_by_city(city, state)
+        serializer = NearbyTempleSerializer(temples, many=True)
+        return Response(serializer.data)
 
 
 class TempleSettingsView(generics.RetrieveUpdateAPIView):
