@@ -1,0 +1,55 @@
+from rest_framework import permissions, status, viewsets
+from rest_framework.decorators import action
+from rest_framework.response import Response
+
+from .models import Checkin, CheckinPoint
+from .serializers import CheckinPointSerializer, CheckinSerializer
+
+
+class CheckinPointViewSet(viewsets.ModelViewSet):
+    """Manage check-in points for a temple."""
+
+    serializer_class = CheckinPointSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get_queryset(self):
+        qs = CheckinPoint.objects.select_related('temple')
+        temple_id = self.kwargs.get('temple_pk')
+        if temple_id:
+            qs = qs.filter(temple_id=temple_id)
+        return qs
+
+
+class CheckinViewSet(viewsets.ModelViewSet):
+    """Record and retrieve check-ins."""
+
+    serializer_class = CheckinSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get_queryset(self):
+        return Checkin.objects.select_related('checkin_point', 'scanned_by')
+
+    def perform_create(self, serializer):
+        serializer.save(scanned_by=self.request.user)
+
+    @action(detail=False, methods=['post'])
+    def scan(self, request):
+        """Validate a booking code and record attendance."""
+        booking_id = request.data.get('booking_id')
+        checkin_point_id = request.data.get('checkin_point_id')
+        device_id = request.data.get('device_id', '')
+
+        if not booking_id or not checkin_point_id:
+            return Response(
+                {'detail': 'booking_id and checkin_point_id are required.'},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        checkin = Checkin.objects.create(
+            booking_id=booking_id,
+            checkin_point_id=checkin_point_id,
+            scanned_by=request.user,
+            device_id=device_id,
+        )
+        serializer = CheckinSerializer(checkin)
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
