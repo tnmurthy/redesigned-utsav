@@ -39,6 +39,7 @@ This project includes an agent scaffolding layer under `redesigned-utsav/agents/
 - BookingAgent: document booking flow, slot hold retry behavior, confirmation rules, and status transitions.
 - PaymentAgent: define mock payment flow, checkout callbacks, payment statuses, and reconciliation rules.
 - NotificationAgent: define confirmation/reminder triggers, channel fallbacks, scheduler requirements, and localization.
+- UIUXAgent: design visual workflows, wireframes, screen mocks, and launch-ready asset inventory.
 - DocumentationAgent: generate progress reports and Notion-ready updates for team tracking.
 
 ### Run the automation runner
