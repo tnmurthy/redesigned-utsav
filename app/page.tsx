@@ -10,9 +10,16 @@ import {
   CalendarDays, 
   User 
 } from 'lucide-react';
-import Image from 'next/image';
+import { createClient } from '@/utils/supabase/server';
+import { cookies } from 'next/headers';
 
-export default function Page() {
+export default async function Page() {
+  const cookieStore = await cookies();
+  const supabase = createClient(cookieStore);
+
+  // Fetch temples from the database
+  const { data: temples, error } = await supabase.from('temples').select('*').limit(10);
+
   return (
     <div className="flex flex-col h-full relative pb-20">
       
@@ -71,54 +78,47 @@ export default function Page() {
         {/* Horizontal Scroll List */}
         <div className="flex gap-4 overflow-x-auto pb-6 pt-1 -mx-5 px-5 snap-x hide-scrollbar">
           
-          {/* Temple Card 1 */}
-          <div className="min-w-[260px] max-w-[260px] bg-white rounded-2xl p-3 shadow-sm border border-gray-100 snap-center flex flex-col">
-            <div className="relative w-full h-36 rounded-xl overflow-hidden mb-3 bg-gray-100">
-              {/* Note: Using generic unsplash image as placeholder */}
-              <img 
-                src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&q=80&w=400" 
-                alt="Sri Venkateswara Temple" 
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute top-2 left-2 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-md text-xs font-semibold flex items-center gap-1 shadow-sm text-gray-700">
-                <MapPin className="w-3 h-3 text-gray-500" />
-                1.2 km
-              </div>
-              <div className="absolute top-2 right-2 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-md text-xs font-bold flex items-center gap-1 shadow-sm text-gray-800">
-                <Star className="w-3 h-3 text-yellow-500 fill-yellow-500" />
-                4.6
-              </div>
+          {error || !temples || temples.length === 0 ? (
+            <div className="w-full text-center p-4 text-sm text-gray-500 border border-dashed border-gray-300 rounded-xl">
+              No temples found in database.
             </div>
-            <h4 className="font-bold text-gray-900 text-base mb-0.5 leading-tight">Sri Venkateswara Temple, Jubilee Hills</h4>
-            <p className="text-xs text-gray-500 mb-4 line-clamp-1">Hindu, Telangana, Info</p>
-            <button className="mt-auto w-full py-2.5 rounded-xl bg-brand-saffron text-white font-semibold text-sm shadow-sm active:scale-[0.98] transition-transform">
-              Book Seva
-            </button>
-          </div>
-
-          {/* Temple Card 2 */}
-          <div className="min-w-[260px] max-w-[260px] bg-white rounded-2xl p-3 shadow-sm border border-gray-100 snap-center flex flex-col">
-            <div className="relative w-full h-36 rounded-xl overflow-hidden mb-3 bg-gray-100">
-              <img 
-                src="https://images.unsplash.com/photo-1601058497548-f247dfe3398c?auto=format&fit=crop&q=80&w=400" 
-                alt="Sita Rama Swamy Temple" 
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute top-2 left-2 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-md text-xs font-semibold flex items-center gap-1 shadow-sm text-gray-700">
-                <MapPin className="w-3 h-3 text-gray-500" />
-                2.4 km
-              </div>
-              <div className="absolute top-2 right-2 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-md text-xs font-bold flex items-center gap-1 shadow-sm text-gray-800">
-                <Star className="w-3 h-3 text-yellow-500 fill-yellow-500" />
-                4.8
-              </div>
-            </div>
-            <h4 className="font-bold text-gray-900 text-base mb-0.5 leading-tight">Sita Rama Swamy Temple</h4>
-            <p className="text-xs text-gray-500 mb-4 line-clamp-1">Hindu, Telangana, Info</p>
-            <button className="mt-auto w-full py-2.5 rounded-xl bg-brand-saffron text-white font-semibold text-sm shadow-sm active:scale-[0.98] transition-transform">
-              Book Seva
-            </button>
-          </div>
+          ) : (
+            temples.map((temple: any, index: number) => {
+              // Alternate between a couple of placeholder images for visual variety
+              const placeholderImg = index % 2 === 0 
+                ? "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&q=80&w=400"
+                : "https://images.unsplash.com/photo-1601058497548-f247dfe3398c?auto=format&fit=crop&q=80&w=400";
+                
+              return (
+                <div key={temple.id || index} className="min-w-[260px] max-w-[260px] bg-white rounded-2xl p-3 shadow-sm border border-gray-100 snap-center flex flex-col">
+                  <div className="relative w-full h-36 rounded-xl overflow-hidden mb-3 bg-gray-100">
+                    <img 
+                      src={placeholderImg} 
+                      alt={temple.name} 
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute top-2 left-2 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-md text-xs font-semibold flex items-center gap-1 shadow-sm text-gray-700">
+                      <MapPin className="w-3 h-3 text-gray-500" />
+                      1.2 km
+                    </div>
+                    <div className="absolute top-2 right-2 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-md text-xs font-bold flex items-center gap-1 shadow-sm text-gray-800">
+                      <Star className="w-3 h-3 text-yellow-500 fill-yellow-500" />
+                      4.8
+                    </div>
+                  </div>
+                  <h4 className="font-bold text-gray-900 text-base mb-0.5 leading-tight line-clamp-1" title={temple.name}>
+                    {temple.name}
+                  </h4>
+                  <p className="text-xs text-gray-500 mb-4 line-clamp-1">
+                    Hindu, {temple.city || temple.state || 'India'}
+                  </p>
+                  <button className="mt-auto w-full py-2.5 rounded-xl bg-brand-saffron text-white font-semibold text-sm shadow-sm active:scale-[0.98] transition-transform">
+                    Book Seva
+                  </button>
+                </div>
+              );
+            })
+          )}
 
         </div>
       </main>
