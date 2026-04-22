@@ -16,6 +16,9 @@ SOURCE_PATH = Path('agents/notion-update.md')
 
 def markdown_to_notion_blocks(markdown_text: str) -> list[dict]:
     blocks = []
+    in_code_block = False
+    current_code_content = []
+    current_code_lang = ''
     for raw_line in markdown_text.splitlines():
         line = raw_line.rstrip()
         if not line:
@@ -53,6 +56,26 @@ def markdown_to_notion_blocks(markdown_text: str) -> list[dict]:
                     'rich_text': [{'type': 'text', 'text': {'content': line[2:]}}]
                 }
             })
+        elif line.startswith('```'):
+            if in_code_block:
+                blocks.append({
+                    'object': 'block',
+                    'type': 'code',
+                    'code': {
+                        'language': current_code_lang or 'plain text',
+                        'rich_text': [{'type': 'text', 'text': {'content': '\n'.join(current_code_content)}}]
+                    }
+                })
+                in_code_block = False
+                current_code_content = []
+                current_code_lang = ''
+            else:
+                in_code_block = True
+                lang = line[3:].strip()
+                # Notion requires specific language identifiers, fallback to plain text if not strictly supported or just pass it
+                current_code_lang = 'plain text' if not lang else lang
+        elif in_code_block:
+            current_code_content.append(line)
         else:
             blocks.append({
                 'object': 'block',
@@ -61,6 +84,18 @@ def markdown_to_notion_blocks(markdown_text: str) -> list[dict]:
                     'rich_text': [{'type': 'text', 'text': {'content': line}}]
                 }
             })
+    
+    # Close any unclosed code block
+    if in_code_block and current_code_content:
+        blocks.append({
+            'object': 'block',
+            'type': 'code',
+            'code': {
+                'language': current_code_lang or 'plain text',
+                'rich_text': [{'type': 'text', 'text': {'content': '\n'.join(current_code_content)}}]
+            }
+        })
+
     return blocks
 
 
