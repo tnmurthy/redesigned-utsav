@@ -35,27 +35,21 @@ class EventSlotViewSet(viewsets.ModelViewSet):
     @action(detail=True, methods=['post'], permission_classes=[permissions.IsAuthenticated])
     def holds(self, request, pk=None, **kwargs):
         """Create a hold on a slot for the current user."""
-        slot = self.get_object()
+        from bookings.services import BookingService, SlotSoldOut
+        
         quantity = int(request.data.get('quantity', 1))
 
-        if slot.available_capacity < quantity:
+        try:
+            hold = BookingService.create_slot_hold(
+                user=request.user,
+                slot_id=pk,
+                quantity=quantity,
+            )
+        except SlotSoldOut as e:
             return Response(
-                {'detail': 'Not enough available capacity.'},
+                {'detail': str(e)},
                 status=status.HTTP_409_CONFLICT,
             )
 
-        hold_token = secrets.token_urlsafe(32)
-        expires_at = timezone.now() + timedelta(minutes=10)
-
-        slot.capacity_held += quantity
-        slot.save(update_fields=['capacity_held', 'updated_at'])
-
-        hold = SlotHold.objects.create(
-            event_slot=slot,
-            user=request.user,
-            quantity=quantity,
-            hold_token=hold_token,
-            expires_at=expires_at,
-        )
         serializer = SlotHoldSerializer(hold)
         return Response(serializer.data, status=status.HTTP_201_CREATED)

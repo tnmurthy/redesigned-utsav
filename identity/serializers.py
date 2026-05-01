@@ -34,3 +34,24 @@ class FamilyMemberSerializer(serializers.ModelSerializer):
             'nakshatra', 'rashi', 'created_at',
         ]
         read_only_fields = ['id', 'created_at']
+
+
+class OTPSendSerializer(serializers.Serializer):
+    phone = serializers.CharField(max_length=20, required=False)
+    email = serializers.EmailField(required=False)
+
+    def validate(self, attrs):
+        if not attrs.get('phone') and not attrs.get('email'):
+            raise serializers.ValidationError('Either phone or email is required.')
+        return attrs
+
+
+class OTPVerifySerializer(serializers.Serializer):
+    phone = serializers.CharField(max_length=20, required=False)
+    email = serializers.EmailField(required=False)
+    code = serializers.CharField(max_length=6)
+
+    def validate(self, attrs):
+        if not attrs.get('phone') and not attrs.get('email'):
+            raise serializers.ValidationError('Either phone or email is required.')
+        return attrs

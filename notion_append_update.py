@@ -3,8 +3,8 @@ import urllib.request
 import urllib.error
 from pathlib import Path
 
-TOKEN = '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'
-PAGE_ID = '2b9ff619-5a27-80a6-888e-cd7ccdefa9d5'
+TOKEN = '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'
+PAGE_ID = '33addf7e95c48056b3a4c3b4999c146e'
 HEADERS = {
     'Authorization': f'Bearer {TOKEN}',
     'Notion-Version': '2022-06-28',

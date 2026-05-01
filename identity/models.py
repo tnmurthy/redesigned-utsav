@@ -99,3 +99,21 @@ class FamilyMember(models.Model):
 
     def __str__(self):
         return f'{self.full_name} ({self.relationship})'
+
+
+class OTP(models.Model):
+    phone = models.CharField(max_length=20, null=True, blank=True)
+    email = models.EmailField(null=True, blank=True)
+    code = models.CharField(max_length=6)
+    created_at = models.DateTimeField(auto_now_add=True)
+    expires_at = models.DateTimeField()
+    is_used = models.BooleanField(default=False)
+
+    class Meta:
+        db_table = 'user_otps'
+        verbose_name = 'OTP'
+        verbose_name_plural = 'OTPs'
+
+    def __str__(self):
+        target = self.phone or self.email
+        return f'OTP for {target}: {self.code}'

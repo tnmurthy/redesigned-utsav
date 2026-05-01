@@ -45,6 +45,31 @@ class CheckinViewSet(viewsets.ModelViewSet):
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
+        # 1. Check if booking exists
+        from bookings.models import Booking
+        try:
+            booking = Booking.objects.get(id=booking_id)
+        except (Booking.DoesNotExist, ValueError):
+            return Response(
+                {'detail': 'Booking not found.'},
+                status=status.HTTP_404_NOT_FOUND,
+            )
+
+        # 2. Validate booking status
+        if booking.status != 'CONFIRMED':
+            return Response(
+                {'detail': f'Cannot check in. Booking status is {booking.status}.'},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        # 3. Check for duplicate check-in
+        if Checkin.objects.filter(booking_id=booking_id).exists():
+            return Response(
+                {'detail': 'Booking has already been checked in.'},
+                status=status.HTTP_409_CONFLICT,
+            )
+
+        # 4. Record the check-in
         checkin = Checkin.objects.create(
             booking_id=booking_id,
             checkin_point_id=checkin_point_id,

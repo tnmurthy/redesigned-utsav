@@ -1,4 +1,4 @@
-﻿from rest_framework import permissions, status
+from rest_framework import permissions, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -18,28 +18,6 @@ from .services import (
     SlotSoldOut,
 )
 
-
-class BookingHoldView(APIView):
-    permission_classes = [permissions.IsAuthenticated]
-
-    def post(self, request):
-        serializer = CreateHoldSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-
-        try:
-            hold = BookingService.create_slot_hold(
-                user=request.user,
-                slot_id=serializer.validated_data['slot_id'],
-                quantity=serializer.validated_data.get('quantity', 1),
-            )
-        except SlotSoldOut as e:
-            return Response(
-                {'detail': str(e)},
-                status=status.HTTP_409_CONFLICT,
-            )
-
-        response_serializer = HoldResponseSerializer(hold)
-        return Response(response_serializer.data, status=status.HTTP_201_CREATED)
 
 
 class BookingConfirmView(APIView):

@@ -41,7 +41,25 @@ class IngestedAssetViewSet(viewsets.ModelViewSet):
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
+        from catalog.models import EventSeva
+        
         created_events = []
+        created_sevas = []
+
+        # 1. Create Sevas
+        for isv in asset.ingested_sevas.all():
+            seva, _ = Seva.objects.get_or_create(
+                temple=asset.temple,
+                name=isv.suggested_name or 'Untitled Seva',
+                defaults={
+                    'default_price': isv.suggested_price or 0.00,
+                    'description': isv.suggested_description or '',
+                }
+            )
+            created_sevas.append(str(seva.id))
+
+        # 2. Create Events and link them to all created Sevas (or specific ones if we had mapping)
+        # For MVP, we link all ingested sevas to all ingested events from the same asset.
         for ie in asset.ingested_events.all():
             event = Event.objects.create(
                 temple=asset.temple,
@@ -51,9 +69,22 @@ class IngestedAssetViewSet(viewsets.ModelViewSet):
                 end_datetime=end_datetime,
                 status='DRAFT',
             )
+            
+            # Link sevas to this event
+            for seva_id in created_sevas:
+                EventSeva.objects.create(
+                    event=event,
+                    seva_id=seva_id,
+                    price_override=ie.suggested_price # Use event price if suggested
+                )
+            
             created_events.append(str(event.id))
 
         asset.status = 'APPROVED'
         asset.save(update_fields=['status'])
 
-        return Response({'created_events': created_events, 'status': 'APPROVED'})
+        return Response({
+            'created_events': created_events,
+            'created_sevas': created_sevas,
+            'status': 'APPROVED'
+        })
