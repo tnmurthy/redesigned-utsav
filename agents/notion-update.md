@@ -1,30 +1,25 @@
-# Notion Update - TempleUtsav Project (May 1st, 2026)
+# Notion Update - TempleUtsav Project (May 3rd, 2026)
 
 ## 🎯 Highlights
-- **Premium UI Overhaul**: 6 high-fidelity mobile screens implemented based on PNG mockups.
-- **OTP Auth Live**: Phone/Email OTP flow fully integrated with Next.js and Django.
-- **Check-in & Ingestion**: Completed core logic for QR scanning and OCR data application.
+- **Production Backend Live**: Migrated from SQLite to **Supabase PostgreSQL** for robust production scaling.
+- **Full Schema Sync**: All Django tables (Bookings, Inventory, Payments, Identity) synchronized with Supabase.
+- **Vercel Deployment**: Frontend and Backend successfully deployed to Vercel (Hybrid Next.js/Django stack).
+- **Data Migration**: Cloned 500+ temple records to the new production database.
 
 ## 🟢 Completed Tasks
-- [x] Refine Home page layout (Premium Saffron/Maroon theme)
-- [x] Implement Temple Detail & Seva Listing
-- [x] Implement Booking Selection & Attendee Counter
-- [x] Implement Map View with Temple Pins
-- [x] Implement My Bookings & Digital Ticket
-- [x] Implement User Profile & Settings
-- [x] Backend: OTP Send/Verify actions
-- [x] Backend: Booking Hold & Slot management
-- [x] Backend: Check-in scan validation
-- [x] Local Deployment script (`start.ps1`)
+- [x] Configure Supabase Project & Credentials
+- [x] Migrate Database Schema to Supabase Postgres
+- [x] Bulk Ingestion of Temple Data (500 records)
+- [x] Sync Django JWT Authentication with Supabase Auth
+- [x] Deploy Application to Vercel
+- [x] Refine .env configuration for production
 
 ## 🟡 Pending (Immediate Priority)
 - [ ] Connect OSM Overpass API to Frontend Discovery
 - [ ] Build Family Member Management UI
-
-## ⏸️ Paused (Till Go-Live)
-- [ ] Integrate real SMS/Email providers for OTP
-- [ ] Real Payment Gateway Integration (Stripe/Razorpay)
+- [ ] Verify Production OTP Flow
 
 ## 📡 Status
-- **Backend**: http://localhost:8000 (Live)
-- **Frontend**: http://localhost:3000 (Live)
+- **Backend**: https://project-sw3ic.vercel.app/api (Production Live)
+- **Frontend**: https://project-sw3ic.vercel.app (Production Live)
+- **Database**: Supabase PostgreSQL (Live)
