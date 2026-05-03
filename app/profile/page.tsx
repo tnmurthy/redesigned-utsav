@@ -107,12 +107,12 @@ export default function ProfilePage() {
   );
 }
 
-function MenuItem({ icon, label }: { icon: React.ReactNode, label: string }) {
+function MenuItem({ icon, label }: { icon: React.ReactElement, label: string }) {
    return (
       <button className="w-full flex items-center justify-between p-5 bg-white rounded-3xl shadow-sm border border-gray-50 hover:border-brand-saffron/20 group active:scale-[0.98] transition-all">
          <div className="flex items-center gap-4">
             <div className="p-2.5 rounded-2xl bg-gray-50 text-gray-400 group-hover:text-brand-saffron transition-colors">
-               {React.cloneElement(icon as React.ReactElement, { className: 'w-5 h-5' })}
+               {React.cloneElement(icon as React.ReactElement<any>, { className: 'w-5 h-5' })}
             </div>
             <span className="font-black text-gray-700 text-sm uppercase tracking-widest">{label}</span>
          </div>

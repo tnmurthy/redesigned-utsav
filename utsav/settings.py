@@ -123,6 +123,9 @@ SIMPLE_JWT = {
     'REFRESH_TOKEN_LIFETIME': timedelta(days=7),
     'ROTATE_REFRESH_TOKENS': True,
     'AUTH_HEADER_TYPES': ('Bearer',),
+    'SIGNING_KEY': os.environ.get('SUPABASE_JWT_SECRET', SECRET_KEY),
+    'VERIFYING_KEY': None,
+    'ALGORITHM': 'HS256',
 }
 
 

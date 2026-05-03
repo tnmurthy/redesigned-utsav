@@ -25,12 +25,12 @@ This report maps the current state of the project against the Phase 1-3 roadmap 
 
 ## 🟡 In Progress / Refinement
 - **OSM Discovery Integration**: While the service layer for Nominatim/Overpass is present, the frontend currently relies on seeded data. Real-time geocoding needs frontend wiring.
-- **Notification Templates**: The `notifications` app is scaffolded, but real-time SMS/WhatsApp sending (via Twilio/WhatsApp API) is currently mocked.
+- **Notification Templates**: The `notifications` app is scaffolded, but real-time SMS/WhatsApp sending (via Twilio/WhatsApp API) is currently mocked. (pause it till go-live)
 
 ---
 
 ## 🔴 Pending / Future (Notion Backlog)
-- **Real Payment Gateway Integration**: Transitioning from mock `PaymentService` to Stripe/Razorpay.
+- **Real Payment Gateway Integration**: Transitioning from mock `PaymentService` to Stripe/Razorpay. (pause it till go-live)
 - **Family Member Management UI**: While the backend models exist, the frontend for adding/editing family members is not yet built.
 - **Admin Dashboard**: A full-fledged UI for temple admins to manage their own sevas and view analytics.
 - **Live Deployment**: Moving from `localhost` to Vercel (Frontend) and Render/Fly.io (Backend).

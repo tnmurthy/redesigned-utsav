@@ -15,7 +15,8 @@ import Link from 'next/link';
 
 async function getTemples() {
   try {
-    const res = await fetch('http://localhost:8000/api/temples/', { cache: 'no-store' });
+    const baseUrl = process.env.NEXT_PUBLIC_API_URL || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:8000');
+    const res = await fetch(`${baseUrl}/api/temples/`, { cache: 'no-store' });
     if (!res.ok) throw new Error('Failed to fetch temples');
     const data = await res.json();
     return Array.isArray(data) ? data : (data.results || []);
