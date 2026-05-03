@@ -2,33 +2,40 @@
 
 import React, { useState, useEffect } from 'react';
 import { 
-  ChevronLeft, 
-  Plus, 
-  User, 
-  Trash2, 
-  Edit2,
-  Users
+  ChevronLeft, Plus, User, Trash2, Edit2, Users, Star
 } from 'lucide-react';
 import Link from 'next/link';
+import { createClient } from '@/utils/supabase/client';
+
+interface FamilyMember {
+  id: string;
+  full_name: string;
+  relationship: string;
+  gothra: string;
+  nakshatra: string;
+  rashi: string;
+  date_of_birth: string | null;
+}
 
 export default function FamilyMembersPage() {
-  const [familyMembers, setFamilyMembers] = useState<any[]>([]);
+  const [familyMembers, setFamilyMembers] = useState<FamilyMember[]>([]);
   const [loading, setLoading] = useState(true);
+  const supabase = createClient();
 
   useEffect(() => {
-    // Mock data for now if API fails, but we should try to fetch
     const fetchFamily = async () => {
       try {
-        const token = localStorage.getItem('access_token');
-        const response = await fetch('http://localhost:8000/api/identity/family-members/', {
-          headers: {
-            'Authorization': `Bearer ${token}`
-          }
-        });
-        if (response.ok) {
-          const data = await response.json();
-          setFamilyMembers(data);
-        }
+        const { data: { user } } = await supabase.auth.getUser();
+        if (!user) { setLoading(false); return; }
+
+        const { data, error } = await supabase
+          .from('family_members')
+          .select('*')
+          .eq('user_id', user.id)
+          .order('created_at', { ascending: true });
+
+        if (error) throw error;
+        setFamilyMembers(data || []);
       } catch (error) {
         console.error('Error fetching family:', error);
       } finally {
@@ -42,26 +49,33 @@ export default function FamilyMembersPage() {
   const handleDelete = async (id: string) => {
     if (confirm('Are you sure you want to remove this family member?')) {
       try {
-        const token = localStorage.getItem('access_token');
-        const response = await fetch(`http://localhost:8000/api/identity/family-members/${id}/`, {
-          method: 'DELETE',
-          headers: {
-            'Authorization': `Bearer ${token}`
-          }
-        });
-        if (response.ok) {
-          setFamilyMembers(familyMembers.filter(m => m.id !== id));
-        }
+        const { error } = await supabase
+          .from('family_members')
+          .delete()
+          .eq('id', id);
+
+        if (error) throw error;
+        setFamilyMembers(familyMembers.filter(m => m.id !== id));
       } catch (error) {
         console.error('Error deleting member:', error);
       }
     }
   };
 
+  const getRelationEmoji = (relationship: string) => {
+    const map: Record<string, string> = {
+      spouse: '💑',
+      child: '👶',
+      parent: '👨‍👩‍👧',
+      sibling: '👫',
+      other: '🙏',
+    };
+    return map[relationship] || '🙏';
+  };
+
   return (
     <div className="flex flex-col h-full bg-[#FDFCFB] relative overflow-hidden font-inter">
       
-      {/* Header */}
       <header className="px-6 pt-12 pb-6 flex items-center justify-between bg-white/80 backdrop-blur-md sticky top-0 z-20">
         <Link href="/profile" className="p-2 rounded-xl bg-gray-50 text-gray-400">
            <ChevronLeft className="w-5 h-5" />
@@ -72,7 +86,7 @@ export default function FamilyMembersPage() {
         </Link>
       </header>
 
-      <main className="flex-1 overflow-y-auto px-6 pt-6 pb-24">
+      <main className="flex-1 overflow-y-auto px-6 pt-4 pb-28">
         
         {loading ? (
           <div className="flex items-center justify-center h-64">
@@ -94,32 +108,53 @@ export default function FamilyMembersPage() {
         ) : (
           <div className="space-y-4">
             {familyMembers.map((member) => (
-              <div key={member.id} className="p-5 bg-white rounded-3xl shadow-sm border border-gray-50 flex items-center justify-between group">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-brand-saffron/10 flex items-center justify-center text-brand-maroon">
-                    <User className="w-6 h-6" />
+              <div key={member.id} className="bg-white rounded-[2rem] p-5 shadow-sm border border-gray-50 transition-all">
+                <div className="flex items-start gap-4">
+                  <div className="w-14 h-14 rounded-2xl bg-brand-saffron/10 flex items-center justify-center text-2xl flex-shrink-0">
+                    {getRelationEmoji(member.relationship)}
                   </div>
-                  <div>
+                  <div className="flex-1 min-w-0">
                     <h4 className="font-black text-gray-900 text-sm font-outfit">{member.full_name}</h4>
                     <span className="text-[10px] font-bold text-brand-saffron uppercase tracking-widest">{member.relationship}</span>
+                    
+                    {/* Spiritual details */}
+                    {(member.gothra || member.nakshatra || member.rashi) && (
+                      <div className="flex flex-wrap gap-2 mt-3">
+                        {member.gothra && (
+                          <span className="px-2.5 py-1 rounded-full bg-gray-50 text-[9px] font-black text-gray-500 uppercase tracking-wider">
+                            🙏 {member.gothra}
+                          </span>
+                        )}
+                        {member.nakshatra && (
+                          <span className="px-2.5 py-1 rounded-full bg-gray-50 text-[9px] font-black text-gray-500 uppercase tracking-wider">
+                            ⭐ {member.nakshatra}
+                          </span>
+                        )}
+                        {member.rashi && (
+                          <span className="px-2.5 py-1 rounded-full bg-gray-50 text-[9px] font-black text-gray-500 uppercase tracking-wider">
+                            🌙 {member.rashi}
+                          </span>
+                        )}
+                      </div>
+                    )}
                   </div>
-                </div>
-                <div className="flex items-center gap-2">
-                  <button className="p-2.5 rounded-xl bg-gray-50 text-gray-400 hover:text-brand-maroon transition-colors">
-                    <Edit2 className="w-4 h-4" />
-                  </button>
-                  <button 
-                    onClick={() => handleDelete(member.id)}
-                    className="p-2.5 rounded-xl bg-red-50 text-red-400 hover:text-red-600 transition-colors"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
+                  
+                  <div className="flex items-center gap-2">
+                    <Link href={`/profile/family/add?edit=${member.id}`} className="p-2.5 rounded-xl bg-gray-50 text-gray-400 hover:text-brand-maroon transition-colors">
+                      <Edit2 className="w-4 h-4" />
+                    </Link>
+                    <button 
+                      onClick={() => handleDelete(member.id)}
+                      className="p-2.5 rounded-xl bg-red-50 text-red-400 hover:text-red-600 transition-colors"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
               </div>
             ))}
           </div>
         )}
-
       </main>
     </div>
   );
