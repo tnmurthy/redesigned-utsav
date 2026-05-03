@@ -79,7 +79,9 @@ export default function ProfilePage() {
               <h4 className="text-[10px] font-black text-gray-300 uppercase tracking-[0.3em] mb-4 ml-2">Personal</h4>
               <div className="space-y-2">
                  <MenuItem icon={<User />} label="Account Details" />
-                 <MenuItem icon={<Heart />} label="Favorite Temples" />
+                 <Link href="/profile/family">
+                    <MenuItem icon={<Heart />} label="Family Members" />
+                 </Link>
                  <MenuItem icon={<Shield />} label="Privacy & Security" />
               </div>
            </div>

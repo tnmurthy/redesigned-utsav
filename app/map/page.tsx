@@ -1,17 +1,129 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { 
   ChevronLeft, 
   Search, 
   SlidersHorizontal,
   Navigation,
   MapPin,
-  Star
+  Star,
+  RefreshCw
 } from 'lucide-react';
 import Link from 'next/link';
+import maplibregl from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
 
 export default function MapViewPage() {
+  const mapContainer = useRef<HTMLDivElement>(null);
+  const map = useRef<maplibregl.Map | null>(null);
+  const [temples, setTemples] = useState<any[]>([]);
+  const [osmTemples, setOsmTemples] = useState<any[]>([]);
+  const [selectedTemple, setSelectedTemple] = useState<any>(null);
+  const [scanning, setScanning] = useState(false);
+  const [lng] = useState(78.4867); // Hyderabad center
+  const [lat] = useState(17.3850);
+  const [zoom] = useState(11);
+
+  const markersRef = useRef<maplibregl.Marker[]>([]);
+
+  const clearMarkers = () => {
+    markersRef.current.forEach(m => m.remove());
+    markersRef.current = [];
+  };
+
+  const addMarker = (temple: any, isExternal: boolean = false) => {
+    if (map.current && temple.latitude !== undefined && temple.longitude !== undefined) {
+      const el = document.createElement('div');
+      el.className = 'custom-marker';
+      const color = isExternal ? '#F59E0B' : '#800000'; // Saffron for OSM, Maroon for DB
+      el.innerHTML = `
+        <div class="p-2 rounded-full bg-[${color}] shadow-lg border-2 border-white cursor-pointer hover:scale-110 transition-transform">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+      `;
+
+      el.addEventListener('click', () => {
+        setSelectedTemple({ ...temple, isExternal });
+        map.current?.flyTo({
+          center: [temple.longitude, temple.latitude],
+          zoom: 15,
+          essential: true
+        });
+      });
+
+      const marker = new maplibregl.Marker({ element: el })
+        .setLngLat([temple.longitude, temple.latitude])
+        .addTo(map.current!);
+      
+      markersRef.current.push(marker);
+    }
+  };
+
+  useEffect(() => {
+    if (map.current) return;
+
+    if (mapContainer.current) {
+      map.current = new maplibregl.Map({
+        container: mapContainer.current,
+        style: 'https://tiles.openfreemap.org/styles/positron',
+        center: [lng, lat],
+        zoom: zoom
+      });
+
+      map.current.addControl(new maplibregl.NavigationControl(), 'bottom-right');
+    }
+  }, [lng, lat, zoom]);
+
+  const fetchTemples = async () => {
+    try {
+      const response = await fetch('http://localhost:8000/api/temples/');
+      if (response.ok) {
+        const data = await response.json();
+        const templeList = data.results || data;
+        setTemples(templeList);
+        
+        // Render DB markers
+        templeList.forEach((t: any) => addMarker(t, false));
+      }
+    } catch (error) {
+      console.error('Error fetching temples:', error);
+    }
+  };
+
+  const handleScanArea = async () => {
+    if (!map.current || scanning) return;
+    setScanning(true);
+    
+    const center = map.current.getCenter();
+    try {
+      const response = await fetch(`http://localhost:8000/api/temples/nearby/?lat=${center.lat}&lng=${center.lng}&radius=3`);
+      if (response.ok) {
+        const data = await response.json();
+        // Rename keys to match our internal schema for rendering
+        const externalTemples = data.map((t: any) => ({
+          ...t,
+          latitude: t.lat,
+          longitude: t.lng,
+          isExternal: true
+        }));
+        
+        setOsmTemples(externalTemples);
+        externalTemples.forEach((t: any) => addMarker(t, true));
+      }
+    } catch (error) {
+      console.error('Error scanning area:', error);
+    } finally {
+      setScanning(false);
+    }
+  };
+
+  useEffect(() => {
+    if (map.current) {
+       map.current.on('load', fetchTemples);
+    }
+  }, [map.current]);
+
   return (
     <div className="flex flex-col h-full bg-white relative overflow-hidden font-inter">
       
@@ -34,82 +146,106 @@ export default function MapViewPage() {
               />
               <SlidersHorizontal className="w-4 h-4 text-gray-300" />
            </div>
-           <button className="bg-brand-maroon p-4 rounded-2xl shadow-xl shadow-brand-maroon/30 text-white">
-              <SettingsIcon />
+           <button className="bg-brand-maroon p-4 rounded-2xl shadow-xl shadow-brand-maroon/30 text-white flex items-center justify-center">
+              <RefreshCw className={`w-5 h-5 ${scanning ? 'animate-spin' : ''}`} onClick={handleScanArea} />
            </button>
         </div>
       </div>
 
-      {/* Map Content (Simulated with Gradient and Pins) */}
-      <div className="flex-1 bg-orange-50/30 relative">
-        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/natural-paper.png')] opacity-20"></div>
+      {/* Map Content */}
+      <div className="flex-1 relative">
+        <div ref={mapContainer} className="absolute inset-0" />
         
-        {/* Simulated Map Pins */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-           <h3 className="text-2xl font-black text-gray-200 uppercase tracking-[0.5em] select-none">Hyderabad</h3>
-        </div>
+        {/* Floating Scan Button */}
+        <button 
+          onClick={handleScanArea}
+          disabled={scanning}
+          className="absolute top-44 left-1/2 -translate-x-1/2 px-6 py-3 bg-white shadow-2xl rounded-full border border-brand-saffron/20 flex items-center gap-2 group active:scale-95 transition-all z-10"
+        >
+          <div className={`w-2 h-2 rounded-full ${scanning ? 'bg-brand-saffron animate-ping' : 'bg-brand-saffron'}`}></div>
+          <span className="text-[10px] font-black text-gray-600 uppercase tracking-widest">
+            {scanning ? 'Scanning Area...' : 'Scan This Area'}
+          </span>
+        </button>
 
-        {[
-          { top: '35%', left: '30%', name: 'Birla Mandir' },
-          { top: '45%', left: '60%', name: 'ISKCON' },
-          { top: '65%', left: '40%', name: 'Chilkur Balaji' },
-          { top: '25%', left: '70%', name: 'Keesaragutta' }
-        ].map((pin, i) => (
-          <div key={i} className="absolute flex flex-col items-center gap-1" style={{ top: pin.top, left: pin.left }}>
-             <div className="p-2 rounded-full bg-brand-maroon shadow-lg border-2 border-white animate-bounce">
-                <MapPin className="w-4 h-4 text-white fill-white" />
-             </div>
-             <span className="text-[9px] font-black bg-white/80 backdrop-blur-sm px-2 py-0.5 rounded-md shadow-sm border border-white/50">{pin.name}</span>
-          </div>
-        ))}
-
-        <button className="absolute bottom-80 right-6 p-4 rounded-2xl bg-white shadow-xl text-brand-maroon border border-gray-100 active:scale-95 transition-all">
+        <button 
+          onClick={() => {
+            if (navigator.geolocation) {
+              navigator.geolocation.getCurrentPosition((position) => {
+                map.current?.flyTo({
+                  center: [position.coords.longitude, position.coords.latitude],
+                  zoom: 14
+                });
+              });
+            }
+          }}
+          className="absolute bottom-80 right-6 p-4 rounded-2xl bg-white shadow-xl text-brand-maroon border border-gray-100 active:scale-95 transition-all z-10"
+        >
            <Navigation className="w-5 h-5" />
         </button>
       </div>
 
       {/* Temple Card Bottom Sheet Overlay */}
-      <div className="absolute bottom-0 w-full p-6 bg-white rounded-t-[3rem] shadow-[0_-20px_60px_rgba(0,0,0,0.1)] z-30 pb-safe">
-         <div className="w-12 h-1.5 bg-gray-100 rounded-full mx-auto mb-6"></div>
+      <div className={`absolute bottom-0 w-full p-6 bg-white rounded-t-[3rem] shadow-[0_-20px_60px_rgba(0,0,0,0.1)] z-30 pb-safe transition-transform duration-500 ${selectedTemple ? 'translate-y-0' : 'translate-y-full'}`}>
+         <div className="w-12 h-1.5 bg-gray-100 rounded-full mx-auto mb-6 cursor-pointer" onClick={() => setSelectedTemple(null)}></div>
          
-         <div className="flex gap-4 mb-6">
-            <div className="w-24 h-24 rounded-3xl overflow-hidden bg-gray-100 flex-shrink-0 shadow-inner">
-               <img 
-                 src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&q=80&w=200"
-                 alt="Birla Mandir"
-                 className="w-full h-full object-cover"
-               />
+         {selectedTemple && (
+           <>
+            <div className="flex gap-4 mb-6">
+                <div className="w-24 h-24 rounded-3xl overflow-hidden bg-gray-100 flex-shrink-0 shadow-inner">
+                  <img 
+                    src={selectedTemple.images?.[0]?.image || "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&q=80&w=200"}
+                    alt={selectedTemple.name}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="flex-1 flex flex-col justify-center">
+                  <div className="flex items-center gap-2 mb-0.5">
+                    <h4 className="font-black text-gray-900 text-lg font-outfit">{selectedTemple.name}</h4>
+                    {selectedTemple.isExternal && (
+                      <span className="px-2 py-0.5 bg-brand-saffron/10 text-brand-saffron text-[8px] font-black uppercase rounded-md tracking-tighter">OSM Discovery</span>
+                    )}
+                  </div>
+                  <p className="text-xs font-bold text-gray-400 mb-2 uppercase tracking-tighter">
+                    {selectedTemple.primary_deity || selectedTemple.deity || 'Sacred Temple'} • {selectedTemple.city || selectedTemple.addr_city || 'India'}
+                  </p>
+                  <div className="flex gap-0.5">
+                      {[1,2,3,4,5].map(i => <Star key={i} className="w-3.5 h-3.5 text-yellow-500 fill-yellow-500" />)}
+                  </div>
+                </div>
             </div>
-            <div className="flex-1 flex flex-col justify-center">
-               <h4 className="font-black text-gray-900 text-lg font-outfit mb-0.5">Birla Mandir</h4>
-               <p className="text-xs font-bold text-gray-400 mb-2 uppercase tracking-tighter">White marble temple, Lord Venkateswara</p>
-               <div className="flex gap-0.5">
-                  {[1,2,3,4,5].map(i => <Star key={i} className="w-3.5 h-3.5 text-yellow-500 fill-yellow-500" />)}
-               </div>
-            </div>
-         </div>
 
-         <div className="flex gap-4">
-            <button className="flex-1 py-4 rounded-2xl border-2 border-brand-maroon text-brand-maroon font-black text-xs uppercase tracking-widest active:scale-[0.98] transition-all">
-               View Details
-            </button>
-            <button className="flex-1 py-4 rounded-2xl bg-brand-maroon text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-brand-maroon/30 active:scale-[0.98] transition-all">
-               Book Seva
-            </button>
-         </div>
+            <div className="flex gap-4">
+                {selectedTemple.isExternal ? (
+                  <button className="flex-1 py-4 rounded-2xl bg-brand-saffron text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-brand-saffron/30 active:scale-[0.98] transition-all">
+                    Register Temple
+                  </button>
+                ) : (
+                  <>
+                    <Link href={`/temples/${selectedTemple.id}`} className="flex-1 py-4 rounded-2xl border-2 border-brand-maroon text-brand-maroon font-black text-xs uppercase tracking-widest active:scale-[0.98] transition-all text-center">
+                      View Details
+                    </Link>
+                    <Link href={`/bookings?temple=${selectedTemple.id}`} className="flex-1 py-4 rounded-2xl bg-brand-maroon text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-brand-maroon/30 active:scale-[0.98] transition-all text-center">
+                      Book Seva
+                    </Link>
+                  </>
+                )}
+            </div>
+           </>
+         )}
       </div>
-    </div>
-  );
-}
 
-function SettingsIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-       <line x1="4" y1="21" x2="4" y2="14" /><line x1="4" y1="10" x2="4" y2="3" />
-       <line x1="12" y1="21" x2="12" y2="12" /><line x1="12" y1="8" x2="12" y2="3" />
-       <line x1="20" y1="21" x2="20" y2="16" /><line x1="20" y1="12" x2="20" y2="3" />
-       <line x1="2" y1="14" x2="6" y2="14" /><line x1="10" y1="12" x2="14" y2="12" />
-       <line x1="18" y1="16" x2="22" y2="16" />
-    </svg>
+      <style jsx global>{`
+        .maplibregl-ctrl-bottom-right {
+          bottom: 200px !important;
+          right: 20px !important;
+        }
+        .maplibregl-ctrl-group {
+          border-radius: 16px !important;
+          border: none !important;
+          box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+        }
+      `}</style>
+    </div>
   );
 }

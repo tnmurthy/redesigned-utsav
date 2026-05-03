@@ -30,7 +30,8 @@ class FamilyMemberSerializer(serializers.ModelSerializer):
     class Meta:
         model = FamilyMember
         fields = [
-            'id', 'full_name', 'relationship', 'gothra',
+            'id', 'first_name', 'middle_name', 'last_name', 'full_name',
+            'relationship', 'date_of_birth', 'thithi', 'gothra',
             'nakshatra', 'rashi', 'created_at',
         ]
         read_only_fields = ['id', 'created_at']

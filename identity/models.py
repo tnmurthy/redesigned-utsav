@@ -87,8 +87,13 @@ class FamilyMember(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='family_members')
-    full_name = models.CharField(max_length=255)
+    first_name = models.CharField(max_length=100, blank=True)
+    middle_name = models.CharField(max_length=100, blank=True)
+    last_name = models.CharField(max_length=100, blank=True)
+    full_name = models.CharField(max_length=255)  # Can be auto-filled or manual
     relationship = models.CharField(max_length=20, choices=RELATIONSHIP_CHOICES)
+    date_of_birth = models.DateField(null=True, blank=True)
+    thithi = models.CharField(max_length=100, blank=True)
     gothra = models.CharField(max_length=100, blank=True)
     nakshatra = models.CharField(max_length=100, blank=True)
     rashi = models.CharField(max_length=100, blank=True)
@@ -99,6 +104,11 @@ class FamilyMember(models.Model):
 
     def __str__(self):
         return f'{self.full_name} ({self.relationship})'
+
+    def save(self, *args, **kwargs):
+        if not self.full_name:
+            self.full_name = f"{self.first_name} {self.middle_name} {self.last_name}".replace('  ', ' ').strip()
+        super().save(*args, **kwargs)
 
 
 class OTP(models.Model):
