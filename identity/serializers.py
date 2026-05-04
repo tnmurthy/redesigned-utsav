@@ -8,7 +8,7 @@ class UserProfileSerializer(serializers.ModelSerializer):
         model = UserProfile
         fields = [
             'id', 'full_name', 'gender', 'date_of_birth',
-            'preferred_language', 'city', 'state', 'country',
+            'preferred_language', 'city', 'state', 'country', 'interests',
             'created_at', 'updated_at',
         ]
         read_only_fields = ['id', 'created_at', 'updated_at']

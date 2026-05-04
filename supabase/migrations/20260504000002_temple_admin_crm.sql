@@ -92,16 +92,17 @@ CREATE POLICY "admins_manage_templates" ON public.notification_templates
 
 -- ═══════════════════════════════════════════════════════════════
 -- Content Ingestion Tables (Poster/Schedule Upload & OCR)
+-- Uses uploaded_by_id (Django FK convention) for existing tables
 -- ═══════════════════════════════════════════════════════════════
 
 CREATE TABLE IF NOT EXISTS public.ingested_assets (
   id uuid DEFAULT gen_random_uuid() PRIMARY KEY,
   temple_id uuid REFERENCES public.temples(id) ON DELETE CASCADE NOT NULL,
-  uploaded_by uuid REFERENCES auth.users(id) NOT NULL,
+  uploaded_by_id uuid REFERENCES auth.users(id) NOT NULL,
   image_url text NOT NULL,
-  source_type text DEFAULT 'BOARD' CHECK (source_type IN ('BOARD', 'POSTER', 'PDF', 'HANDWRITTEN')),
+  source_type text DEFAULT 'BOARD',
   caption text DEFAULT '',
-  status text DEFAULT 'UPLOADED' CHECK (status IN ('UPLOADED', 'PROCESSING', 'REVIEW_PENDING', 'APPROVED', 'REJECTED')),
+  status text DEFAULT 'UPLOADED',
   extracted_text text DEFAULT '',
   created_at timestamptz DEFAULT now(),
   processed_at timestamptz
@@ -128,10 +129,10 @@ CREATE POLICY "admins_manage_ingested_assets" ON public.ingested_assets
   FOR ALL USING (public.is_temple_admin(temple_id));
 
 CREATE POLICY "devotees_upload_assets" ON public.ingested_assets
-  FOR INSERT WITH CHECK (uploaded_by = auth.uid());
+  FOR INSERT WITH CHECK (uploaded_by_id = auth.uid());
 
 CREATE POLICY "users_read_own_uploads" ON public.ingested_assets
-  FOR SELECT USING (uploaded_by = auth.uid() OR public.is_temple_admin(temple_id));
+  FOR SELECT USING (uploaded_by_id = auth.uid() OR public.is_temple_admin(temple_id));
 
 CREATE POLICY "admins_manage_ingested_events" ON public.ingested_events
   FOR ALL USING (

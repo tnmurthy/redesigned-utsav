@@ -167,6 +167,7 @@ export default async function Page() {
           <CalendarDays className="w-5 h-5 text-gray-500" />
           <span className="text-[9px] font-bold text-gray-500 uppercase tracking-widest">Bookings</span>
         </Link>
+
         <Link href="/profile" className="flex flex-col items-center gap-1 cursor-pointer opacity-40 hover:opacity-100 transition-opacity">
           <User className="w-5 h-5 text-gray-500" />
           <span className="text-[9px] font-bold text-gray-500 uppercase tracking-widest">Profile</span>

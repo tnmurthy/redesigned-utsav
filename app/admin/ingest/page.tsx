@@ -43,7 +43,7 @@ export default function IngestPage() {
       const { data: { publicUrl } } = supabase.storage.from('temple-assets').getPublicUrl(path);
 
       const { data, error } = await supabase.from('ingested_assets').insert({
-        temple_id: activeTempleId, uploaded_by: user.id,
+        temple_id: activeTempleId, uploaded_by_id: user.id,
         image_url: publicUrl, source_type: 'BOARD', caption: file.name, status: 'UPLOADED',
       }).select().single();
 

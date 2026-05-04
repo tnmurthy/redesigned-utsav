@@ -1,0 +1,1 @@
+{"nodes": [{"id": "scratch_verify_schema_py", "label": "verify_schema.py", "file_type": "code", "source_file": "scratch\\verify_schema.py", "source_location": "L1"}], "edges": [{"source": "scratch_verify_schema_py", "target": "psycopg2", "relation": "imports", "confidence": "EXTRACTED", "source_file": "scratch\\verify_schema.py", "source_location": "L1", "weight": 1.0}]}
