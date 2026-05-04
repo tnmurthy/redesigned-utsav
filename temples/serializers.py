@@ -37,6 +37,7 @@ class TempleSerializer(serializers.ModelSerializer):
             'address_line1', 'city', 'state', 'country', 'pincode',
             'latitude', 'longitude', 'primary_deity', 'main_language',
             'contact_phone', 'contact_email', 'timezone',
+            'is_featured', 'popularity_score',
             'created_at', 'updated_at', 'deities', 'images',
         ]
         read_only_fields = ['id', 'created_at', 'updated_at']

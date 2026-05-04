@@ -25,11 +25,17 @@ class TempleViewSet(viewsets.ModelViewSet):
         qs = Temple.objects.prefetch_related('deities', 'images')
         city = self.request.query_params.get('city')
         deity = self.request.query_params.get('deity')
+        featured = self.request.query_params.get('featured')
+        
         if city:
             qs = qs.filter(city__icontains=city)
         if deity:
             qs = qs.filter(primary_deity__icontains=deity)
-        return qs
+        if featured == 'true':
+            qs = qs.filter(is_featured=True)
+            
+        # Prioritize featured and high-popularity temples
+        return qs.order_by('-is_featured', '-popularity_score', 'name')
 
     @action(detail=False, methods=['get'])
     def nearby(self, request):

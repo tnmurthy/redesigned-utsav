@@ -23,6 +23,11 @@ class EventViewSet(viewsets.ModelViewSet):
             qs = qs.filter(start_datetime__date=date)
         status = self.request.query_params.get('status', 'PUBLISHED')
         qs = qs.filter(status=status)
+        
+        benefit = self.request.query_params.get('benefit')
+        if benefit:
+            qs = qs.filter(benefit_tags__contains=benefit)
+            
         return qs
 
 

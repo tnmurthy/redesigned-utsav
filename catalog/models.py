@@ -38,6 +38,8 @@ class Event(models.Model):
     booking_close_at = models.DateTimeField(null=True, blank=True)
     max_capacity_default = models.PositiveIntegerField(null=True, blank=True)
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='DRAFT')
+    benefit_tags = models.JSONField(default=list, blank=True, help_text="List of semantic benefits e.g. ['Health', 'Wealth']")
+    editorial_description = models.TextField(blank=True, help_text="Rich content description for premium display")
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -62,6 +64,7 @@ class Seva(models.Model):
     max_attendees_per_booking = models.PositiveIntegerField(default=1)
     is_online_available = models.BooleanField(default=True)
     is_counter_available = models.BooleanField(default=True)
+    benefit_tags = models.JSONField(default=list, blank=True, help_text="List of semantic benefits e.g. ['Family', 'Peace']")
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

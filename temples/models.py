@@ -23,6 +23,8 @@ class Temple(models.Model):
     contact_phone = models.CharField(max_length=20, blank=True)
     contact_email = models.EmailField(blank=True)
     timezone = models.CharField(max_length=50, default='Asia/Kolkata')
+    is_featured = models.BooleanField(default=False, help_text="Highlight this temple in discovery results")
+    popularity_score = models.DecimalField(max_digits=5, decimal_places=2, default=0, help_text="Internal score for sorting relevance")
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

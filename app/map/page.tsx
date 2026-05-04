@@ -14,6 +14,8 @@ import Link from 'next/link';
 import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+
 export default function MapViewPage() {
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<maplibregl.Map | null>(null);
@@ -77,7 +79,7 @@ export default function MapViewPage() {
 
   const fetchTemples = async () => {
     try {
-      const response = await fetch('http://localhost:8000/api/temples/');
+      const response = await fetch(`${API_BASE}/api/temples/`);
       if (response.ok) {
         const data = await response.json();
         const templeList = data.results || data;
@@ -97,7 +99,7 @@ export default function MapViewPage() {
     
     const center = map.current.getCenter();
     try {
-      const response = await fetch(`http://localhost:8000/api/temples/nearby/?lat=${center.lat}&lng=${center.lng}&radius=3`);
+      const response = await fetch(`${API_BASE}/api/temples/nearby/?lat=${center.lat}&lng=${center.lng}&radius=3`);
       if (response.ok) {
         const data = await response.json();
         // Rename keys to match our internal schema for rendering
