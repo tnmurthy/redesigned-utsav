@@ -17,13 +17,13 @@ export default function NotificationsPage() {
   }
 
   return (
-    <div className="flex flex-col h-full bg-[#FDFCFB] relative overflow-hidden font-inter">
+    <div className="flex flex-col h-full bg-surface relative overflow-hidden font-sans">
       
-      <header className="px-6 pt-12 pb-6 flex items-center justify-between bg-white/80 backdrop-blur-md sticky top-0 z-20">
-        <Link href="/profile" className="p-2 rounded-xl bg-gray-50 text-gray-400">
+      <header className="px-6 pt-12 pb-6 flex items-center justify-between bg-surface/80 backdrop-blur-md sticky top-0 z-20">
+        <Link href="/profile" className="p-2 rounded-xl bg-surface-dim text-on-surface-variant/40">
            <ChevronLeft className="w-5 h-5" />
         </Link>
-        <h2 className="font-black text-gray-900 text-base font-outfit">Notifications</h2>
+        <h2 className="font-serif font-bold text-on-surface text-lg">Notifications</h2>
         <div className="w-10"></div>
       </header>
 
@@ -32,10 +32,10 @@ export default function NotificationsPage() {
         {/* Channels */}
         <section className="mb-10">
           <div className="flex items-center gap-2 mb-6 ml-2">
-            <div className="w-1.5 h-1.5 rounded-full bg-brand-saffron"></div>
-            <h4 className="text-[10px] font-black text-gray-300 uppercase tracking-[0.3em]">Channels</h4>
+            <div className="w-1.5 h-1.5 rounded-full bg-primary"></div>
+            <h4 className="text-[10px] font-bold text-on-surface-variant/40 uppercase tracking-[0.25em]">Channels</h4>
           </div>
-          <p className="text-xs text-gray-400 font-medium mb-6 ml-2 leading-relaxed">
+          <p className="text-[11px] text-on-surface-variant font-semibold mb-6 ml-2 leading-relaxed">
             Choose how you receive updates from TempleUtsav and your favourite temples.
           </p>
           
@@ -78,10 +78,10 @@ export default function NotificationsPage() {
         {/* Categories */}
         <section>
           <div className="flex items-center gap-2 mb-6 ml-2">
-            <div className="w-1.5 h-1.5 rounded-full bg-brand-maroon"></div>
-            <h4 className="text-[10px] font-black text-gray-300 uppercase tracking-[0.3em]">Categories</h4>
+            <div className="w-1.5 h-1.5 rounded-full bg-secondary"></div>
+            <h4 className="text-[10px] font-bold text-on-surface-variant/40 uppercase tracking-[0.25em]">Categories</h4>
           </div>
-          <p className="text-xs text-gray-400 font-medium mb-6 ml-2 leading-relaxed">
+          <p className="text-[11px] text-on-surface-variant font-semibold mb-6 ml-2 leading-relaxed">
             Select what kind of notifications you want to receive.
           </p>
           

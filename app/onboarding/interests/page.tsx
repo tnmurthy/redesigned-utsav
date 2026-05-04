@@ -82,25 +82,25 @@ export default function InterestsPage() {
   };
 
   return (
-    <div className="flex flex-col h-full bg-[#FDFCFB] relative overflow-hidden font-inter">
+    <div className="flex flex-col h-full bg-surface relative overflow-hidden font-sans">
       
       {/* Background Decor */}
-      <div className="absolute top-[-10%] right-[-10%] w-64 h-64 bg-brand-saffron/5 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-[-5%] left-[-5%] w-80 h-80 bg-brand-maroon/5 rounded-full blur-3xl"></div>
+      <div className="absolute top-[-10%] right-[-10%] w-64 h-64 bg-primary/5 rounded-full blur-3xl"></div>
+      <div className="absolute bottom-[-5%] left-[-5%] w-80 h-80 bg-secondary/5 rounded-full blur-3xl"></div>
 
       {/* Header */}
       <header className="px-6 pt-12 pb-6 flex items-center bg-transparent z-10">
-        <Link href="/profile" className="p-3 rounded-2xl bg-white shadow-sm border border-gray-100 text-gray-400 active:scale-95 transition-all">
+        <Link href="/profile" className="p-3 rounded-2xl bg-surface-bright shadow-level-1 border border-outline/5 text-on-surface-variant/40 active:scale-95 transition-all">
            <ChevronLeft className="w-5 h-5" />
         </Link>
       </header>
 
       <main className="flex-1 px-6 pt-4 z-10 flex flex-col">
         <div className="mb-10">
-          <h1 className="text-3xl font-black text-gray-900 font-outfit leading-tight mb-3">
-            What are you <span className="text-brand-maroon">interested</span> in?
+          <h1 className="text-3xl font-serif font-bold text-on-surface leading-tight mb-3">
+            What are you <span className="text-secondary">interested</span> in?
           </h1>
-          <p className="text-sm font-bold text-gray-400 uppercase tracking-tighter">
+          <p className="text-[11px] font-semibold text-on-surface-variant uppercase tracking-tight">
             Select your preferences to personalize your temple feed and notifications.
           </p>
         </div>
@@ -114,16 +114,16 @@ export default function InterestsPage() {
                 <button
                   key={cat.id}
                   onClick={() => toggleInterest(cat.id)}
-                  className={`flex items-center gap-3 px-6 py-4 rounded-[2rem] border-2 transition-all duration-300 active:scale-95 ${
+                  className={`flex items-center gap-3 px-6 py-4 rounded-full border-2 transition-all duration-300 active:scale-95 ${
                     isSelected 
-                      ? 'bg-green-50 border-green-200 text-green-700 shadow-sm shadow-green-100' 
-                      : 'bg-white border-gray-100 text-gray-600 hover:border-brand-saffron/30'
+                      ? 'bg-primary/10 border-primary/20 text-primary shadow-level-1' 
+                      : 'bg-surface-bright border-outline/5 text-on-surface-variant hover:border-primary/30'
                   }`}
                 >
-                  <div className={`p-1.5 rounded-full ${isSelected ? 'bg-green-500 text-white' : 'bg-gray-50 text-gray-400'}`}>
+                  <div className={`p-1.5 rounded-full ${isSelected ? 'bg-primary text-on-primary' : 'bg-surface-dim text-on-surface-variant/40'}`}>
                     {isSelected ? <Check className="w-3.5 h-3.5" /> : React.cloneElement(cat.icon as React.ReactElement<any>, { className: 'w-3.5 h-3.5' })}
                   </div>
-                  <span className="font-black text-xs uppercase tracking-widest">{cat.label}</span>
+                  <span className="font-bold text-xs uppercase tracking-widest">{cat.label}</span>
                 </button>
               );
             })}
@@ -131,14 +131,14 @@ export default function InterestsPage() {
         </div>
 
         {/* Action Button */}
-        <div className="pb-10 pt-4 bg-gradient-to-t from-[#FDFCFB] via-[#FDFCFB] to-transparent">
+        <div className="fixed bottom-0 left-0 w-full p-6 bg-gradient-to-t from-surface via-surface to-transparent">
           <button 
             onClick={handleSave}
             disabled={loading}
-            className={`w-full py-5 rounded-[2.5rem] font-black text-xs uppercase tracking-[0.3em] shadow-2xl transition-all active:scale-[0.98] flex items-center justify-center gap-3 ${
+            className={`w-full py-5 rounded-full font-bold text-xs uppercase tracking-[0.25em] shadow-level-2 transition-all active:scale-[0.98] flex items-center justify-center gap-3 ${
               selectedInterests.length > 0
-                ? 'bg-brand-maroon text-white shadow-brand-maroon/30'
-                : 'bg-gray-200 text-gray-400 shadow-none'
+                ? 'bg-secondary text-on-secondary shadow-secondary/20'
+                : 'bg-surface-dim text-on-surface-variant/40 shadow-none'
             }`}
           >
             {loading ? (
@@ -150,7 +150,7 @@ export default function InterestsPage() {
               </>
             )}
           </button>
-          <p className="text-[10px] text-center font-black text-gray-300 uppercase tracking-tighter mt-4">
+          <p className="text-[10px] text-center font-bold text-on-surface-variant/40 uppercase tracking-tight mt-4">
             You can change these anytime in your profile settings.
           </p>
         </div>

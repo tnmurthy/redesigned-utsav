@@ -72,12 +72,12 @@ export default function ProfileEditPage() {
   }
 
   return (
-    <div className="flex flex-col h-full bg-[#FDFCFB] relative overflow-hidden font-inter">
-      <header className="px-6 pt-12 pb-6 flex items-center justify-between bg-white/80 backdrop-blur-md sticky top-0 z-20">
-        <Link href="/profile" className="p-2 rounded-xl bg-gray-50 text-gray-400">
+    <div className="flex flex-col h-full bg-surface relative overflow-hidden font-sans">
+      <header className="px-6 pt-12 pb-6 flex items-center justify-between bg-surface/80 backdrop-blur-md sticky top-0 z-20">
+        <Link href="/profile" className="p-2 rounded-xl bg-surface-dim text-on-surface-variant/40">
            <ChevronLeft className="w-5 h-5" />
         </Link>
-        <h2 className="font-black text-gray-900 text-base font-outfit">Edit Profile</h2>
+        <h2 className="font-serif font-bold text-on-surface text-lg">Edit Profile</h2>
         <div className="w-10"></div>
       </header>
 
@@ -86,12 +86,12 @@ export default function ProfileEditPage() {
           
           {/* Basic Info */}
           <section>
-            <SectionHeader dot="saffron" label="Basic Information" />
+            <SectionHeader dot="primary" label="Basic Information" />
             <div className="space-y-4">
               <InputField label="Full Name" name="full_name" value={form.full_name} onChange={handleChange} required placeholder="Your full name" />
               
               <div className="space-y-2">
-                <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-4">Gender</label>
+                <label className="text-[10px] font-bold text-on-surface-variant/40 uppercase tracking-widest ml-4">Gender</label>
                 <div className="flex gap-3">
                   {[
                     { value: 'M', label: 'Male' },
@@ -102,10 +102,10 @@ export default function ProfileEditPage() {
                       key={opt.value}
                       type="button"
                       onClick={() => setForm({ ...form, gender: opt.value })}
-                      className={`flex-1 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all ${
+                      className={`flex-1 py-3 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all ${
                         form.gender === opt.value
-                          ? 'bg-brand-maroon text-white shadow-lg shadow-brand-maroon/20'
-                          : 'bg-white text-gray-400 border border-gray-100 shadow-sm'
+                          ? 'bg-secondary text-on-secondary shadow-level-1'
+                          : 'bg-surface-bright text-on-surface-variant/60 border border-outline/5 shadow-inner'
                       }`}
                     >
                       {opt.label}
@@ -120,7 +120,7 @@ export default function ProfileEditPage() {
 
           {/* Location */}
           <section>
-            <SectionHeader dot="maroon" label="Location" />
+            <SectionHeader dot="secondary" label="Location" />
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <InputField label="City" name="city" value={form.city} onChange={handleChange} placeholder="e.g. Hyderabad" />
@@ -131,7 +131,7 @@ export default function ProfileEditPage() {
 
           {/* Spiritual Details */}
           <section>
-            <SectionHeader dot="saffron" label="Spiritual Details" />
+            <SectionHeader dot="primary" label="Spiritual Details" />
             <div className="space-y-4">
               <SelectField label="Gothra" name="gothra" value={form.gothra} onChange={handleChange} options={GOTHRA_OPTIONS} placeholder="Select your Gothra" />
               <SelectField label="Nakshatra" name="nakshatra" value={form.nakshatra} onChange={handleChange} options={NAKSHATRA_OPTIONS} placeholder="Select your Nakshatra" />
@@ -141,8 +141,8 @@ export default function ProfileEditPage() {
 
           {/* Language */}
           <section>
-            <SectionHeader dot="maroon" label="Language Preference" />
-            <div className="flex gap-3">
+            <SectionHeader dot="secondary" label="Language Preference" />
+            <div className="flex flex-wrap gap-2">
               {[
                 { value: 'en', label: 'English' },
                 { value: 'te', label: 'తెలుగు' },
@@ -154,10 +154,10 @@ export default function ProfileEditPage() {
                   key={lang.value}
                   type="button"
                   onClick={() => setForm({ ...form, preferred_language: lang.value })}
-                  className={`px-4 py-2.5 rounded-2xl text-[10px] font-black uppercase tracking-wider transition-all ${
+                  className={`px-4 py-2.5 rounded-full text-[10px] font-bold uppercase tracking-wider transition-all ${
                     form.preferred_language === lang.value
-                      ? 'bg-brand-saffron text-white shadow-lg shadow-brand-saffron/20'
-                      : 'bg-white text-gray-400 border border-gray-100 shadow-sm'
+                      ? 'bg-primary text-on-primary shadow-level-1'
+                      : 'bg-surface-bright text-on-surface-variant/60 border border-outline/5 shadow-inner'
                   }`}
                 >
                   {lang.label}
@@ -169,10 +169,10 @@ export default function ProfileEditPage() {
           <button 
             type="submit" 
             disabled={saving}
-            className={`w-full flex items-center justify-center gap-3 p-5 rounded-3xl font-black text-sm uppercase tracking-[0.2em] shadow-xl active:scale-[0.98] transition-all disabled:opacity-50 ${
+            className={`w-full flex items-center justify-center gap-3 p-5 rounded-full font-bold text-sm uppercase tracking-[0.25em] shadow-level-2 active:scale-[0.98] transition-all disabled:opacity-50 ${
               saved 
-                ? 'bg-green-500 text-white shadow-green-500/20'
-                : 'bg-brand-maroon text-white shadow-brand-maroon/20'
+                ? 'bg-success text-on-success shadow-success/20'
+                : 'bg-secondary text-on-secondary shadow-secondary/20'
             }`}
           >
             {saving ? (

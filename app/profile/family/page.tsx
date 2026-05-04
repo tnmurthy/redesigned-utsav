@@ -74,14 +74,14 @@ export default function FamilyMembersPage() {
   };
 
   return (
-    <div className="flex flex-col h-full bg-[#FDFCFB] relative overflow-hidden font-inter">
+    <div className="flex flex-col h-full bg-surface relative overflow-hidden font-sans">
       
-      <header className="px-6 pt-12 pb-6 flex items-center justify-between bg-white/80 backdrop-blur-md sticky top-0 z-20">
-        <Link href="/profile" className="p-2 rounded-xl bg-gray-50 text-gray-400">
+      <header className="px-6 pt-12 pb-6 flex items-center justify-between bg-surface/80 backdrop-blur-md sticky top-0 z-20">
+        <Link href="/profile" className="p-2 rounded-xl bg-surface-dim text-on-surface-variant/40">
            <ChevronLeft className="w-5 h-5" />
         </Link>
-        <h2 className="font-black text-gray-900 text-base font-outfit">Family Members</h2>
-        <Link href="/profile/family/add" className="p-2 rounded-xl bg-brand-maroon/5 text-brand-maroon">
+        <h2 className="font-serif font-bold text-on-surface text-lg">Family Members</h2>
+        <Link href="/profile/family/add" className="p-2 rounded-xl bg-secondary/5 text-secondary">
            <Plus className="w-5 h-5" />
         </Link>
       </header>
@@ -90,48 +90,48 @@ export default function FamilyMembersPage() {
         
         {loading ? (
           <div className="flex items-center justify-center h-64">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-maroon"></div>
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-secondary"></div>
           </div>
         ) : familyMembers.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-96 text-center">
-            <div className="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mb-6">
-              <Users className="w-8 h-8 text-gray-300" />
+            <div className="w-20 h-20 bg-surface-dim rounded-full flex items-center justify-center mb-6">
+              <Users className="w-8 h-8 text-on-surface-variant/40" />
             </div>
-            <h3 className="text-lg font-black text-gray-900 font-outfit mb-2">No Family Members Yet</h3>
-            <p className="text-xs font-bold text-gray-400 uppercase tracking-widest max-w-[200px] leading-relaxed">
+            <h3 className="text-lg font-serif font-bold text-on-surface mb-2">No Family Members Yet</h3>
+            <p className="text-[11px] font-bold text-on-surface-variant uppercase tracking-tight max-w-[200px] leading-relaxed">
               Add your family members to make Seva bookings easier for everyone.
             </p>
-            <Link href="/profile/family/add" className="mt-8 px-8 py-4 bg-brand-maroon text-white rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] shadow-lg shadow-brand-maroon/20 active:scale-95 transition-all">
+            <Link href="/profile/family/add" className="mt-8 px-8 py-4 bg-secondary text-on-secondary rounded-full font-bold text-[10px] uppercase tracking-[0.25em] shadow-level-2 active:scale-95 transition-all">
               Add First Member
             </Link>
           </div>
         ) : (
           <div className="space-y-4">
             {familyMembers.map((member) => (
-              <div key={member.id} className="bg-white rounded-[2rem] p-5 shadow-sm border border-gray-50 transition-all">
+              <div key={member.id} className="bg-surface-bright rounded-[2rem] p-5 shadow-level-1 border border-outline/5 transition-all">
                 <div className="flex items-start gap-4">
-                  <div className="w-14 h-14 rounded-2xl bg-brand-saffron/10 flex items-center justify-center text-2xl flex-shrink-0">
+                  <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-2xl flex-shrink-0">
                     {getRelationEmoji(member.relationship)}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h4 className="font-black text-gray-900 text-sm font-outfit">{member.full_name}</h4>
-                    <span className="text-[10px] font-bold text-brand-saffron uppercase tracking-widest">{member.relationship}</span>
+                    <h4 className="font-serif font-bold text-on-surface text-base">{member.full_name}</h4>
+                    <span className="text-[10px] font-bold text-primary uppercase tracking-widest">{member.relationship}</span>
                     
                     {/* Spiritual details */}
                     {(member.gothra || member.nakshatra || member.rashi) && (
                       <div className="flex flex-wrap gap-2 mt-3">
                         {member.gothra && (
-                          <span className="px-2.5 py-1 rounded-full bg-gray-50 text-[9px] font-black text-gray-500 uppercase tracking-wider">
+                          <span className="px-2.5 py-1 rounded-full bg-surface-dim text-[9px] font-bold text-on-surface-variant/70 uppercase tracking-wider">
                             🙏 {member.gothra}
                           </span>
                         )}
                         {member.nakshatra && (
-                          <span className="px-2.5 py-1 rounded-full bg-gray-50 text-[9px] font-black text-gray-500 uppercase tracking-wider">
+                          <span className="px-2.5 py-1 rounded-full bg-surface-dim text-[9px] font-bold text-on-surface-variant/70 uppercase tracking-wider">
                             ⭐ {member.nakshatra}
                           </span>
                         )}
                         {member.rashi && (
-                          <span className="px-2.5 py-1 rounded-full bg-gray-50 text-[9px] font-black text-gray-500 uppercase tracking-wider">
+                          <span className="px-2.5 py-1 rounded-full bg-surface-dim text-[9px] font-bold text-on-surface-variant/70 uppercase tracking-wider">
                             🌙 {member.rashi}
                           </span>
                         )}
@@ -140,7 +140,7 @@ export default function FamilyMembersPage() {
                   </div>
                   
                   <div className="flex items-center gap-2">
-                    <Link href={`/profile/family/add?edit=${member.id}`} className="p-2.5 rounded-xl bg-gray-50 text-gray-400 hover:text-brand-maroon transition-colors">
+                    <Link href={`/profile/family/add?edit=${member.id}`} className="p-2.5 rounded-xl bg-surface-dim text-on-surface-variant/40 hover:text-secondary transition-colors">
                       <Edit2 className="w-4 h-4" />
                     </Link>
                     <button 
