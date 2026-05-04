@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Devotee Registration - Digital Sanctuary</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#fbf2ed",
+                    "inverse-primary": "#ffb68d",
+                    "background": "#fff8f5",
+                    "surface-container-high": "#efe6e2",
+                    "on-surface": "#1e1b18",
+                    "on-secondary-fixed": "#410000",
+                    "surface-variant": "#e9e1dc",
+                    "outline": "#8a7266",
+                    "secondary-fixed": "#ffdad4",
+                    "secondary-fixed-dim": "#ffb4a8",
+                    "on-secondary-fixed-variant": "#8f0f07",
+                    "secondary-container": "#fe624e",
+                    "on-background": "#1e1b18",
+                    "error-container": "#ffdad6",
+                    "secondary": "#b22b1d",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed-variant": "#763400",
+                    "primary-fixed-dim": "#ffb68d",
+                    "on-tertiary-fixed-variant": "#4b463c",
+                    "surface-container": "#f5ece7",
+                    "primary": "#974400",
+                    "outline-variant": "#ddc1b3",
+                    "on-error-container": "#93000a",
+                    "primary-container": "#bb5808",
+                    "surface-bright": "#fff8f5",
+                    "surface-tint": "#9a4600",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-fixed": "#1e1b13",
+                    "tertiary-fixed-dim": "#cdc6b8",
+                    "inverse-on-surface": "#f8efea",
+                    "surface-dim": "#e1d8d4",
+                    "tertiary-fixed": "#e9e2d3",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-container": "#650000",
+                    "surface-container-highest": "#e9e1dc",
+                    "on-secondary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "tertiary": "#605c50",
+                    "inverse-surface": "#34302c",
+                    "on-tertiary-container": "#fffbff",
+                    "primary-fixed": "#ffdbc9",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed": "#321200",
+                    "tertiary-container": "#797468",
+                    "surface": "#fff8f5",
+                    "on-surface-variant": "#564338",
+                    "on-primary-container": "#fffbff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-md": "16px",
+                    "stack-sm": "8px",
+                    "unit": "4px",
+                    "stack-lg": "32px",
+                    "gutter": "16px",
+                    "container-margin": "20px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Be Vietnam Pro"],
+                    "body-sm": ["Be Vietnam Pro"],
+                    "label-lg": ["Be Vietnam Pro"],
+                    "headline-sm": ["Noto Serif"],
+                    "headline-md": ["Noto Serif"],
+                    "body-md": ["Be Vietnam Pro"],
+                    "headline-lg": ["Noto Serif"],
+                    "body-lg": ["Be Vietnam Pro"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-ritual-texture {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23974400' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center px-5 h-16 bg-[#FFFDF5] dark:bg-stone-950 border-b border-[#800000]/10 dark:border-white/10 shadow-[0_4px_12px_rgba(128,0,0,0.05)]">
+<div class="flex items-center justify-between w-full">
+<button class="p-2 text-[#D2691E] hover:bg-[#D2691E]/10 transition-colors active:scale-95 transition-transform duration-200 rounded-full">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-serif text-lg tracking-tight text-[#800000] dark:text-red-400 font-bold italic">Digital Sanctuary</h1>
+<button class="p-2 text-[#D2691E] hover:bg-[#D2691E]/10 transition-colors active:scale-95 transition-transform duration-200 rounded-full">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+</header>
+<main class="mt-24 px-container-margin max-w-lg mx-auto">
+<!-- Hero Header -->
+<section class="text-center mb-stack-lg">
+<div class="inline-flex items-center justify-center w-16 h-16 bg-surface-container-high rounded-full mb-stack-md text-3xl shadow-sm border border-outline-variant/30">
+                🪷
+            </div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-unit">Join the Sangha</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xs mx-auto">Welcome to your digital sanctuary. Create your profile to begin your spiritual journey.</p>
+</section>
+<!-- Form Section -->
+<div class="bg-surface-container-lowest rounded-xl p-stack-lg shadow-[0_4px_12px_rgba(128,0,0,0.05)] border border-outline-variant/20 bg-ritual-texture relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 opacity-5 -mr-8 -mt-8">
+<img alt="" class="w-full h-full object-cover rounded-full" data-alt="An intricate and symmetrical geometric mandala pattern with deep saffron and maroon linework. The aesthetic is inspired by ancient temple architecture and sacred geometry, set against a soft cream background. The lighting is even and ethereal, reflecting a sense of peace and divine order within a modern spiritual digital interface." src="https://lh3.googleusercontent.com/aida/ADBb0uiNAhQhNxADjFl1BXf1XDjnnhl11mZSvwwYHOIgjII2Bi0rEkyPtATjqC1ES9h9qyDzS5ES1hlOmxPhSPpfLXA3dAcO2z335_F8ZavJetcTWabdQdHRbyYBJOpIaaf_moe3FpV09N5ziEsRKAUiLtYGg1pXnGxRNpwUCKFMujQWeetwGQ-8VNEYFR7NMf6kJkSZROW2ic2HadYycUcx6OFcEGKiNmmpuByd1180RpcJSbhaf0gYFpMmCGjyblAMew60mWrLn3f_"/>
+</div>
+<form class="space-y-stack-lg relative z-10">
+<!-- Name Field -->
+<div class="space-y-unit">
+<label class="font-label-lg text-label-lg text-primary flex items-center gap-2" for="full-name">
+<span class="material-symbols-outlined text-sm">person</span>
+                        Full Name
+                    </label>
+<input class="w-full bg-surface-container-low border-b border-outline focus:border-primary focus:ring-0 transition-all px-4 py-3 font-body-md rounded-t-lg" id="full-name" name="full-name" placeholder="E.g. Arjun Sharma" type="text"/>
+</div>
+<!-- Location Field -->
+<div class="grid grid-cols-2 gap-stack-md">
+<div class="space-y-unit">
+<label class="font-label-lg text-label-lg text-primary flex items-center gap-2" for="city">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                            City
+                        </label>
+<input class="w-full bg-surface-container-low border-b border-outline focus:border-primary focus:ring-0 transition-all px-4 py-3 font-body-md rounded-t-lg" id="city" name="city" placeholder="City" type="text"/>
+</div>
+<div class="space-y-unit">
+<label class="font-label-lg text-label-lg text-primary flex items-center gap-2" for="state">
+<span class="material-symbols-outlined text-sm">map</span>
+                            State
+                        </label>
+<input class="w-full bg-surface-container-low border-b border-outline focus:border-primary focus:ring-0 transition-all px-4 py-3 font-body-md rounded-t-lg" id="state" name="state" placeholder="State" type="text"/>
+</div>
+</div>
+<!-- Interests Multi-select -->
+<div class="space-y-stack-md">
+<label class="font-label-lg text-label-lg text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">auto_awesome</span>
+                        Spiritual Interests
+                    </label>
+<div class="grid grid-cols-2 gap-3">
+<button class="group flex flex-col items-start p-3 bg-surface-container border border-outline-variant/30 rounded-xl hover:border-primary-container transition-all text-left active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-primary mb-2" data-weight="fill">visibility</span>
+<span class="font-label-lg text-label-lg text-on-surface">Daily Darshan</span>
+<span class="font-body-sm text-[10px] text-on-surface-variant leading-tight">Virtual temple sightings</span>
+</button>
+<button class="group flex flex-col items-start p-3 bg-surface-container border border-outline-variant/30 rounded-xl hover:border-primary-container transition-all text-left active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-primary mb-2">volunteer_activism</span>
+<span class="font-label-lg text-label-lg text-on-surface">Seva</span>
+<span class="font-body-sm text-[10px] text-on-surface-variant leading-tight">Voluntary service acts</span>
+</button>
+<button class="group flex flex-col items-start p-3 bg-surface-container border border-outline-variant/30 rounded-xl hover:border-primary-container transition-all text-left active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-primary mb-2">celebration</span>
+<span class="font-label-lg text-label-lg text-on-surface">Festivals</span>
+<span class="font-body-sm text-[10px] text-on-surface-variant leading-tight">Ritual celebrations</span>
+</button>
+<button class="group flex flex-col items-start p-3 bg-surface-container border border-outline-variant/30 rounded-xl hover:border-primary-container transition-all text-left active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-primary mb-2">menu_book</span>
+<span class="font-label-lg text-label-lg text-on-surface">Discourse</span>
+<span class="font-body-sm text-[10px] text-on-surface-variant leading-tight">Sacred teachings</span>
+</button>
+</div>
+</div>
+<!-- Submit Button -->
+<button class="w-full py-4 bg-primary-container text-on-primary-container font-headline-sm text-headline-sm rounded-full shadow-[0_8px_24px_rgba(187,88,8,0.3)] hover:shadow-[0_12px_32px_rgba(187,88,8,0.4)] active:scale-95 transition-all duration-200 mt-stack-lg flex items-center justify-center gap-2" type="submit">
+                    Begin My Journey
+                    <span class="material-symbols-outlined">trending_flat</span>
+</button>
+</form>
+</div>
+<!-- Featured Section Asymmetric -->
+<section class="mt-stack-lg grid grid-cols-2 gap-4">
+<div class="relative rounded-2xl overflow-hidden aspect-[3/4] shadow-md group">
+<img alt="Devotional atmosphere" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A serene close-up of a traditional oil lamp burning brightly in a temple setting, cast in warm golden light. The background is softly blurred, showing hints of rich textile textures and architectural stone. The atmosphere is one of deep reverence and calm, with a palette of warm ambers, terracotta, and soft creams, fitting a high-end spiritual digital brand." src="https://lh3.googleusercontent.com/aida/ADBb0ujLUxjQqX52gx2Ci7IpEuwJ4IMqZ_QhbjktYxWPUh8ZtY2o5FgJ76c4FdKkUlG0yGL-T0oeJbXUfNJLP8QAtH9aO_UMGKh1JJP8aaZ1fL8uGJNe0TjdLwA0baHzdBclzZggE5jO9UL3_cWtj9VBJgolyc2MeQLVBCGzC3cKukL0LLYFSlZ9uwXlE9oX8sNHcVTkoVprgQJK76aqdfncqITe9vvcSa_0Qq71knLemVaQMk-PR3W97HLkWoaKQnvlqKzWXtV-mrhp"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<p class="absolute bottom-4 left-4 text-white font-label-lg text-label-lg">Inner Peace</p>
+</div>
+<div class="flex flex-col gap-4">
+<div class="relative rounded-2xl overflow-hidden aspect-square shadow-md">
+<img alt="Spiritual practice" class="w-full h-full object-cover" data-alt="A peaceful aerial shot of a devotee in meditative prayer within a bright, high-ceilinged temple courtyard. Sunlight filters through intricate stone carvings, creating rhythmic shadows on the polished cream marble floor. The image uses a light-mode aesthetic with soft, natural lighting and highlights of maroon and saffron from traditional clothing. The mood is transcendent and quiet." src="https://lh3.googleusercontent.com/aida/ADBb0ui_7iwO6AR5-XJJmWD4GeNKGNWtV_b_QQF99QLcj_AKO6Qso1KZiROWPw6doOOOSsj6JJcF2Jt9BSvdRaNJTcwCQDq7lDtP1C2YQj9OVn5COsmUBhqFoxYxkUGOpK7x2v1Hwxr-z53rtpodsXaaC-lMGSHT__rXuliT_4mV2aNOXImrqqMsZ8oyh5HYTHYHLmGfyFG-5PVNz5Hu2lhRon4cQOdUyKGy-zIC2l0Hola_NRLooDP6qjQ9PtImnxDNJcvnE01JfQBg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+<p class="absolute bottom-3 left-3 text-white font-label-sm text-label-sm">Community</p>
+</div>
+<div class="bg-secondary-container/10 p-4 rounded-2xl border border-secondary-container/20 flex flex-col justify-center items-center text-center">
+<span class="material-symbols-outlined text-secondary text-3xl mb-2" data-weight="fill">verified_user</span>
+<p class="font-label-sm text-label-sm text-on-secondary-container uppercase">Secure &amp; Private Sanctuary</p>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-[#FFFDF5] dark:bg-stone-900 border-t border-[#800000]/5 shadow-[0_-8px_24px_rgba(128,0,0,0.08)] rounded-t-2xl">
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 hover:text-[#D2691E] tap-highlight-transparent" href="#">
+<span class="material-symbols-outlined">home_max</span>
+<span class="font-serif text-[10px] font-medium uppercase tracking-widest mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 hover:text-[#D2691E] tap-highlight-transparent" href="#">
+<span class="material-symbols-outlined">temple_hindu</span>
+<span class="font-serif text-[10px] font-medium uppercase tracking-widest mt-1">Temples</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 hover:text-[#D2691E] tap-highlight-transparent" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-serif text-[10px] font-medium uppercase tracking-widest mt-1">Prayers</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 hover:text-[#D2691E] tap-highlight-transparent" href="#">
+<span class="material-symbols-outlined">storefront</span>
+<span class="font-serif text-[10px] font-medium uppercase tracking-widest mt-1">Market</span>
+</a>
+<!-- Active Tab: Account (closest match to User Registration/Profile) -->
+<a class="flex flex-col items-center justify-center text-[#800000] dark:text-amber-400 bg-[#D2691E]/10 rounded-xl px-3 py-1 tap-highlight-transparent" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-serif text-[10px] font-medium uppercase tracking-widest mt-1">Account</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Temple Sanctuary - OCR Review</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#605c50",
+                        "on-tertiary-fixed-variant": "#4b463c",
+                        "surface-bright": "#fff8f5",
+                        "inverse-surface": "#34302c",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#fffbff",
+                        "on-tertiary-fixed": "#1e1b13",
+                        "on-tertiary-container": "#fffbff",
+                        "secondary-container": "#fe624e",
+                        "secondary": "#b22b1d",
+                        "primary-container": "#bb5808",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#763400",
+                        "error": "#ba1a1a",
+                        "primary": "#974400",
+                        "on-secondary-container": "#650000",
+                        "surface": "#fff8f5",
+                        "background": "#fff8f5",
+                        "tertiary-container": "#797468",
+                        "surface-tint": "#9a4600",
+                        "surface-variant": "#e9e1dc",
+                        "on-surface-variant": "#564338",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#e9e2d3",
+                        "surface-dim": "#e1d8d4",
+                        "tertiary-fixed-dim": "#cdc6b8",
+                        "surface-container-high": "#efe6e2",
+                        "on-secondary-fixed-variant": "#8f0f07",
+                        "inverse-primary": "#ffb68d",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e9e1dc",
+                        "outline-variant": "#ddc1b3",
+                        "inverse-on-surface": "#f8efea",
+                        "surface-container-low": "#fbf2ed",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#ffdad4",
+                        "on-surface": "#1e1b18",
+                        "secondary-fixed-dim": "#ffb4a8",
+                        "on-secondary-fixed": "#410000",
+                        "on-primary-fixed": "#321200",
+                        "surface-container": "#f5ece7",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#ffdbc9",
+                        "outline": "#8a7266",
+                        "primary-fixed-dim": "#ffb68d",
+                        "on-background": "#1e1b18"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "stack-lg": "32px",
+                        "gutter": "16px",
+                        "container-margin": "20px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Be Vietnam Pro"],
+                        "headline-md": ["Noto Serif"],
+                        "headline-lg": ["Noto Serif"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "headline-sm": ["Noto Serif"],
+                        "body-sm": ["Be Vietnam Pro"],
+                        "body-md": ["Be Vietnam Pro"],
+                        "label-lg": ["Be Vietnam Pro"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .scrolling-content::-webkit-scrollbar {
+            display: none;
+        }
+        .scrolling-content {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-[#FFFDF5] dark:bg-stone-950 flex justify-between items-center w-full px-5 py-3 fixed top-0 z-50 border-b border-stone-200 dark:border-stone-800 shadow-sm transition-all duration-300 ease-in-out">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#D2691E] dark:text-[#E67E22] cursor-pointer">arrow_back</span>
+<h1 class="font-serif tracking-tight text-stone-900 dark:text-stone-100 text-xl font-bold text-[#800000] dark:text-[#D2691E]">Verify Details</h1>
+</div>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-primary-fixed">
+<img alt="Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAm9qtGqwRStfQKMLZu8sQ3Hx3vTJQF7LiynZd4u-33nHb3lQvBqt0M1BgFfqn3R8LCcXRKVn2RmuXkR_fYp8NuyCcCh_Es0z-XkMHeGSF81q7CI450i2mGU1ZAbh8AzRDiCTymd9AEOZ2QMoOtqg5X5O8IWb3k-7vqLmEPrMhPdnJ4eWPMp19bTTUPNkQg1VUPh8kGrNRj0ephS-8QeT19FuS9iOl5GZ9B5dNVeVVc2KDYiXzDMYEPcyzaANVxk3hMa6Ro288y2g"/>
+</div>
+</header>
+<main class="flex-grow pt-[64px] pb-[100px] px-container-margin">
+<div class="max-w-md mx-auto space-y-gutter mt-gutter">
+<!-- Reference Image Section -->
+<section class="relative group">
+<div class="absolute top-4 left-4 z-10 bg-black/40 backdrop-blur-sm px-3 py-1 rounded-full text-white text-label-sm uppercase tracking-widest flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">visibility</span>
+                    Reference Image
+                </div>
+<div class="rounded-xl overflow-hidden shadow-md border border-outline-variant/30">
+<img alt="Captured Temple Notice" class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A high-resolution photograph of a traditional temple notice board with intricate Sanskrit and English calligraphy. The scene is captured under warm, natural morning sunlight within a sacred mandapa, emphasizing the rich textures of the weathered paper and the deep maroon ink. The background shows hints of ornate stone carvings and marigold garlands, maintaining the digital reverence aesthetic with a peaceful, authentic spiritual atmosphere." src="https://lh3.googleusercontent.com/aida/ADBb0uiNAhQhNxADjFl1BXf1XDjnnhl11mZSvwwYHOIgjII2Bi0rEkyPtATjqC1ES9h9qyDzS5ES1hlOmxPhSPpfLXA3dAcO2z335_F8ZavJetcTWabdQdHRbyYBJOpIaaf_moe3FpV09N5ziEsRKAUiLtYGg1pXnGxRNpwUCKFMujQWeetwGQ-8VNEYFR7NMf6kJkSZROW2ic2HadYycUcx6OFcEGKiNmmpuByd1180RpcJSbhaf0gYFpMmCGjyblAMew60mWrLn3f_"/>
+</div>
+<div class="absolute bottom-4 right-4">
+<button class="bg-white/90 backdrop-blur-md text-secondary rounded-full p-2 shadow-lg active:scale-95 transition-all">
+<span class="material-symbols-outlined">zoom_in</span>
+</button>
+</div>
+</section>
+<!-- OCR Form Section -->
+<section class="bg-surface-container-low rounded-2xl p-gutter shadow-sm border border-outline-variant/20 space-y-stack-lg">
+<div class="space-y-unit">
+<h2 class="font-headline-sm text-on-surface">Detected Information</h2>
+<p class="text-body-sm text-on-surface-variant">Verify and edit the details extracted from the notice.</p>
+</div>
+<div class="space-y-stack-md">
+<!-- Field: Event Title -->
+<div class="group">
+<label class="block font-label-lg text-primary mb-1">Event Title</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border-0 border-b border-outline px-0 py-2 focus:ring-0 focus:border-secondary transition-colors font-headline-sm text-on-surface" placeholder="e.g. Annual Ritual" type="text" value="Shri Rama Puja"/>
+<span class="material-symbols-outlined absolute right-0 top-1/2 -translate-y-1/2 text-outline text-lg">edit</span>
+</div>
+</div>
+<!-- Row: Date & Time -->
+<div class="grid grid-cols-2 gap-gutter">
+<div class="group">
+<label class="block font-label-lg text-primary mb-1">Date</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border-0 border-b border-outline px-0 py-2 focus:ring-0 focus:border-secondary transition-colors font-body-md text-on-surface" placeholder="Date" type="text" value="Oct 24, 2023"/>
+<span class="material-symbols-outlined absolute right-0 top-1/2 -translate-y-1/2 text-outline text-lg">calendar_today</span>
+</div>
+</div>
+<div class="group">
+<label class="block font-label-lg text-primary mb-1">Time</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border-0 border-b border-outline px-0 py-2 focus:ring-0 focus:border-secondary transition-colors font-body-md text-on-surface" placeholder="Time" type="text" value="06:30 PM"/>
+<span class="material-symbols-outlined absolute right-0 top-1/2 -translate-y-1/2 text-outline text-lg">schedule</span>
+</div>
+</div>
+</div>
+<!-- Field: Description -->
+<div class="group">
+<label class="block font-label-lg text-primary mb-1">Description</label>
+<div class="relative">
+<textarea class="w-full bg-surface-container-lowest border-0 border-b border-outline px-0 py-2 focus:ring-0 focus:border-secondary transition-colors font-body-sm text-on-surface resize-none" placeholder="Details about the event..." rows="3">Grand evening Aarti followed by community Prasad distribution. Devotees are requested to arrive 15 minutes early.</textarea>
+<span class="material-symbols-outlined absolute right-0 top-2 text-outline text-lg">notes</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Decorative Element -->
+<div class="flex justify-center py-4">
+<div class="h-px w-24 bg-gradient-to-r from-transparent via-secondary/30 to-transparent"></div>
+</div>
+<!-- Additional Context Card -->
+<div class="bg-primary-fixed rounded-xl p-stack-md flex items-start gap-4 border border-primary-fixed-dim">
+<div class="bg-secondary p-2 rounded-full">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div>
+<h3 class="font-label-lg text-on-primary-fixed">Smart Suggestion</h3>
+<p class="text-body-sm text-on-primary-fixed-variant">This event appears to be a 'Pooja'. Would you like to categorize it for the devotees?</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Action Bar (The Offering Bar Pattern) -->
+<div class="fixed bottom-0 left-0 w-full bg-[#FFFDF5]/90 backdrop-blur-md border-t border-stone-200 dark:border-stone-800 px-container-margin py-stack-md pb-safe z-50 shadow-[0px_-4px_12px_rgba(128,0,0,0.05)]">
+<div class="max-w-md mx-auto grid grid-cols-1 gap-stack-sm sm:flex sm:gap-gutter">
+<button class="w-full py-4 px-6 rounded-full bg-gradient-to-r from-primary to-secondary text-white font-label-lg flex items-center justify-center gap-2 shadow-lg active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined">check_circle</span>
+                Verify and Add Event
+            </button>
+<button class="w-full py-4 px-6 rounded-full border border-secondary text-secondary font-label-lg flex items-center justify-center gap-2 hover:bg-secondary/5 active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined">refresh</span>
+                Retake Photo
+            </button>
+</div>
+</div>
+<!-- Hidden Navigation Shell Logic (Suppressed as per Transactional/Task-Focused Rule) -->
+<!-- But keeping the BottomNavBar structure as a guide for the Action Bar above -->
+</body></html>

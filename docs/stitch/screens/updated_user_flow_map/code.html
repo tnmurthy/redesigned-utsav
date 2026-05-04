@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sacred Marketplace - User Flow Map</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#8f0f07",
+                        "tertiary-container": "#797468",
+                        "background": "#fff8f5",
+                        "surface-dim": "#e1d8d4",
+                        "on-error": "#ffffff",
+                        "surface": "#fff8f5",
+                        "outline-variant": "#ddc1b3",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#fff8f5",
+                        "on-primary-fixed": "#321200",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#f5ece7",
+                        "secondary": "#b22b1d",
+                        "inverse-primary": "#ffb68d",
+                        "on-secondary-container": "#650000",
+                        "on-secondary-fixed": "#410000",
+                        "on-tertiary-fixed-variant": "#4b463c",
+                        "on-primary-container": "#fffbff",
+                        "secondary-fixed-dim": "#ffb4a8",
+                        "error-container": "#ffdad6",
+                        "primary": "#974400",
+                        "on-surface": "#1e1b18",
+                        "error": "#ba1a1a",
+                        "primary-container": "#bb5808",
+                        "secondary-container": "#fe624e",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e9e1dc",
+                        "on-tertiary-fixed": "#1e1b13",
+                        "primary-fixed-dim": "#ffb68d",
+                        "tertiary-fixed-dim": "#cdc6b8",
+                        "tertiary": "#605c50",
+                        "tertiary-fixed": "#e9e2d3",
+                        "surface-container-high": "#efe6e2",
+                        "on-tertiary-container": "#fffbff",
+                        "on-surface-variant": "#564338",
+                        "surface-container-low": "#fbf2ed",
+                        "on-primary-fixed-variant": "#763400",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#ffdad4",
+                        "outline": "#8a7266",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#34302c",
+                        "surface-tint": "#9a4600",
+                        "surface-variant": "#e9e1dc",
+                        "primary-fixed": "#ffdbc9",
+                        "on-background": "#1e1b18",
+                        "inverse-on-surface": "#f8efea"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "32px",
+                        "container-margin": "20px",
+                        "unit": "4px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Be Vietnam Pro"],
+                        "label-lg": ["Be Vietnam Pro"],
+                        "headline-sm": ["Noto Serif"],
+                        "body-md": ["Be Vietnam Pro"],
+                        "headline-lg": ["Noto Serif"],
+                        "body-sm": ["Be Vietnam Pro"],
+                        "label-sm": ["Be Vietnam Pro"],
+                        "headline-md": ["Noto Serif"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .flow-path {
+            background-image: radial-gradient(#974400 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-24 selection:bg-primary/20">
+<header class="bg-orange-50 dark:bg-stone-950 flex justify-between items-center px-5 h-16 w-full docked full-width top-0 border-b border-orange-100 dark:border-stone-800 shadow-sm dark:shadow-none sticky z-40">
+<div class="flex items-center gap-4">
+<button class="text-orange-700 dark:text-orange-500 hover:bg-orange-100/50 dark:hover:bg-stone-800 transition-colors active:scale-95 duration-200 p-2 rounded-full">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="text-2xl font-bold text-orange-800 dark:text-orange-400 font-serif tracking-wide">Dharma</h1>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0ujLUxjQqX52gx2Ci7IpEuwJ4IMqZ_QhbjktYxWPUh8ZtY2o5FgJ76c4FdKkUlG0yGL-T0oeJbXUfNJLP8QAtH9aO_UMGKh1JJP8aaZ1fL8uGJNe0TjdLwA0baHzdBclzZggE5jO9UL3_cWtj9VBJgolyc2MeQLVBCGzC3cKukL0LLYFSlZ9uwXlE9oX8sNHcVTkoVprgQJK76aqdfncqITe9vvcSa_0Qq71knLemVaQMk-PR3W97HLkWoaKQnvlqKzWXtV-mrhp"/>
+</div>
+</div>
+</header>
+<main class="max-w-5xl mx-auto px-container-margin py-stack-lg space-y-stack-lg">
+<section class="text-center md:text-left">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-unit">User Flow Map</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">A digital architect's blueprint of the Dharma ecosystem, bridging ancient rituals with contemporary accessibility.</p>
+</section>
+<!-- Ritual Separator -->
+<div class="flex justify-center items-center gap-8 py-4 opacity-80">
+<span class="text-4xl filter drop-shadow-md">🙏</span>
+<span class="text-4xl filter drop-shadow-md">🪷</span>
+</div>
+<!-- Devotee Journey Section -->
+<div class="bg-surface-container rounded-3xl p-stack-md relative overflow-hidden border border-outline-variant/30">
+<div class="flex items-center justify-between mb-stack-md">
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Journey One</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Devotee Journey</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant italic">Discovery to Darshan</p>
+</div>
+<div class="bg-primary-container p-3 rounded-2xl shadow-lg">
+<span class="material-symbols-outlined text-white" data-icon="temple_hindu">temple_hindu</span>
+</div>
+</div>
+<div class="relative flex flex-col md:flex-row items-center justify-between gap-gutter py-stack-md px-unit overflow-x-auto no-scrollbar">
+<!-- Home -->
+<div class="flex flex-col items-center gap-unit min-w-[140px] group">
+<div class="w-24 h-48 rounded-xl overflow-hidden shadow-md transition-all group-hover:scale-105 border border-outline-variant/50">
+<img alt="Devotee Home" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2pc8hT9aHZWddKM_f4yp9m9DazjLlnC5pmA1DddLkN8LPMJrvs3AlS0CTPp2c_z6XMMD4BkDeR0ojpNfwiajE_oUofhqZgZEkQjjoCTpTQui9KxU-xM4FHVskY9FsdxfoLjS9tI4a1Ql23MENFIfZ3VCcVCQV78-YMEfcbguopNEwbhQ2Oua4-JVezwGpcaVSkaCycaReFwiSxjcjiZYeGgx1-06UK-lXT3j-OZzez-oHkMPMgUnZxmmL8xgNCG9DOoAGGCbNwQ"/>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface mt-2">Home</span>
+</div>
+<span class="material-symbols-outlined text-primary-container rotate-90 md:rotate-0 text-3xl" data-icon="trending_flat">trending_flat</span>
+<!-- Discovery -->
+<div class="flex flex-col items-center gap-unit min-w-[140px] group">
+<div class="w-24 h-48 rounded-xl overflow-hidden shadow-md transition-all group-hover:scale-105 border border-outline-variant/50">
+<img alt="Temple Discovery" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBg-D24ZJjQJj_j5rS8wTlY_KWN0kTWVTGOHoS3Byf1f7BdYoOqEAlwW7zBYIrqxMc9a6p0pXMZcolVIkXMgliUljfpbsxL_MdD8fnc67-qmqXkgVIi7ItdXiJhRzD8TdBzReK8FbFCPDt0Ylu-YpZzUCVL0VjV3Z0pFBk8UjbMwaUf8cWi04vmBEeMXQ7SArS0IUkd2Rs_g3Q0xOkHgI9e3zFUVPiFemtSgyVEHaOBZ3_E-OiMEXLQbhntWNQGng24E4VghFGapg"/>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface mt-2">Discovery</span>
+</div>
+<span class="material-symbols-outlined text-primary-container rotate-90 md:rotate-0 text-3xl" data-icon="trending_flat">trending_flat</span>
+<!-- Temple Details -->
+<div class="flex flex-col items-center gap-unit min-w-[140px] group">
+<div class="w-24 h-48 rounded-xl overflow-hidden shadow-md transition-all group-hover:scale-105 border border-outline-variant/50">
+<img alt="Temple Details" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPvRLTuVCHRfTvyRCSPv8NNl_8H1te7D7DkMXEZcpAkST1OrS4VOv4vvOC3pW4WzRPvhQeJMhHCKVXeDufrs6qJrdBXE08sbujw6ItlG0PCCq9mzVt3U3gj40qr7BP11oaTByBcR1M0iMFjo2IFy12CEhDoCVORp7zxbAJsmGQ-_mXm-ZnKMENaCIlHQhyKH7UJ57qQ5BTSEWeh5R7EJSJUKNIZCpdN5E4tDYVlpABnw1BPatxOXFVtKSBEqbgDgcKfQVyeMUGxA"/>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface mt-2">Temple Details</span>
+</div>
+<span class="material-symbols-outlined text-primary-container rotate-90 md:rotate-0 text-3xl" data-icon="trending_flat">trending_flat</span>
+<!-- Bookings -->
+<div class="flex flex-col items-center gap-unit min-w-[140px] group">
+<div class="w-24 h-48 rounded-xl overflow-hidden shadow-md transition-all group-hover:scale-105 border border-outline-variant/50">
+<img alt="Bookings" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDN4-JhO0ev-E8nf7mUzeFi5X1ES8YzbLMGSM6GPvtbP3byQKU_spkQ5_OU9MDXXzGNecLTKswJ9ulkFCN4AmA06qNTp7SBYxjBoiLhJEV_fBwlrsrmMnO2ecMU6_yECSjH_kB2brxHkt3iArFru3ZrdaN1b15-yt5MMItkwgA25HeBAMdn9-eUwP_QIqlHlfpDsfT39N1EM-JQf0dtN-_6huBR771GG7N3je7MLYeJzDCDk2HmzCjdJCX6MT6XNZDU0xY_MubRQ"/>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface mt-2">Bookings</span>
+</div>
+<span class="material-symbols-outlined text-primary-container rotate-90 md:rotate-0 text-3xl" data-icon="trending_flat">trending_flat</span>
+<!-- Pass -->
+<div class="flex flex-col items-center gap-unit min-w-[140px] group">
+<div class="w-24 h-48 rounded-xl overflow-hidden shadow-md border-2 border-secondary transition-all group-hover:scale-110">
+<img alt="Pass" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwGiDMCcXV7vKIU1EpjQoiAfBEDjqRY_jYuTKACypebDzAtYUvR9zfLt5yW35uGYcakZISqfNpR41HyMkY9npvfadQkHexZWKRrfQcSvu5Chj3gVbBqn3vzPbAyHs0NDoNfM3WdI12ZO3KfJliQ_ttrajDUHQuGB_LsG-2H3ngdIIIZu-Ttp_1gi7C3KEz0DsuI7wQMoAGwv64vW2sAy-Zh9GQWghx9fI4LAQKGJS3geIEmRNUfA320Le_5QbLOIrDU9siFi6Wwg"/>
+</div>
+<span class="font-label-lg text-label-lg text-secondary font-bold mt-2">Pass 🪷</span>
+</div>
+</div>
+</div>
+<!-- Ritual Separator -->
+<div class="flex justify-center items-center gap-8 py-4 opacity-80">
+<span class="text-4xl filter drop-shadow-md">🥥</span>
+<span class="text-4xl filter drop-shadow-md">🌼</span>
+</div>
+<!-- Admin Management Section -->
+<div class="bg-white rounded-3xl p-stack-md relative overflow-hidden border border-outline-variant/30 shadow-sm">
+<div class="flex items-center justify-between mb-stack-md">
+<div>
+<span class="font-label-sm text-label-sm text-tertiary uppercase tracking-widest">Journey Two</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Admin Management Flow</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant italic">Physical to Digital Operations</p>
+</div>
+<div class="bg-tertiary-container p-3 rounded-2xl shadow-lg">
+<span class="material-symbols-outlined text-white" data-icon="admin_panel_settings">admin_panel_settings</span>
+</div>
+</div>
+<div class="relative flex flex-col md:flex-row items-center justify-start gap-gutter py-stack-md px-unit overflow-x-auto no-scrollbar">
+<!-- Admin Home -->
+<div class="flex flex-col items-center gap-unit min-w-[140px] group">
+<div class="w-24 h-48 rounded-xl overflow-hidden shadow-md transition-all group-hover:scale-105 border border-outline-variant/50">
+<img alt="Admin Home" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNrojdYdFHUuYfTHC78chQ2MvgD0ksgYIMKvXE5C8wfC4eSZe-DSBP60wT4ys96vl3YqVfnLVsc-k5G3CQI_F-FGz4ws0Gkxa54Lee-9UPcBGFhGA-pLSRriwkL3zPbAagOuGtVC5g1jcjb6BRBk3tW92MDbZpYWBIz39LhRan6QWKZx_xm0Lfzu6xRQ0iW8208mmWaJzYz-AY_fnMlaEVvlIXzBDM0322y1eHTdOyY4HawNYvLQdwFYRq6QgfzF3s6PYtShGWsw"/>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface mt-2">Admin Home</span>
+</div>
+<span class="material-symbols-outlined text-tertiary rotate-90 md:rotate-0 text-3xl" data-icon="chevron_right">chevron_right</span>
+<!-- Scan -->
+<div class="flex flex-col items-center gap-unit min-w-[140px] group">
+<div class="w-24 h-48 rounded-xl overflow-hidden shadow-md transition-all group-hover:scale-105 border border-outline-variant/50">
+<img alt="Scan" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvtYyxUbdLGy6eYjSm7RlP26DI91zskB-EYp4ccYSIFXqU2DyGQ9DVASCSovKXyDdmiHF9Mb_g4sDudQKGW2I53Ew-jNqiP1c3nazqYBiEP0LCHoCRSxC9NmNI-oB9BY4qaF9trYw78aIGgvORHJYEKJPe3GN8GKvXp1KemJC3TulFjjpPUp_1YnPKNPpTSutMXnQ8o8gvtCCDirrQszhW4XOHNH8jiSRBhhe4zLv-2CuE4EGf8ef41Vk5zQFDBEVf3-GCCDPjoA"/>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface mt-2">Scan</span>
+</div>
+<span class="material-symbols-outlined text-tertiary rotate-90 md:rotate-0 text-3xl" data-icon="chevron_right">chevron_right</span>
+<!-- Verify -->
+<div class="flex flex-col items-center gap-unit min-w-[140px] group">
+<div class="w-24 h-48 rounded-xl overflow-hidden shadow-md transition-all group-hover:scale-105 border border-outline-variant/50">
+<img alt="Verify" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDztDzyLYUof5HY5GolKjc5vuIdavIsh2f34mBXh7Fq5vwyil1hxheWU7E69rX3dl5CIxuNlXCDYWTVqHby8rCK0qLKIgrNhn-qPfmbGQSBoV6jgdYz86CTf4oIlMmhwMPhB8WY2ikBSUT4CUEZL-bd4rIHwSsG9zbasvuqSGcc7Y9g2Lkz4tNSaOzyWXYU3Pvd8JmktzP-tbIxCa3qr-svVhMoOgTbBjfvYL5Y9Bt43WDvN88t4_4jqgyaqVBb2cNQWMT5oUpog"/>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface mt-2">Verify</span>
+</div>
+<span class="material-symbols-outlined text-tertiary rotate-90 md:rotate-0 text-3xl" data-icon="chevron_right">chevron_right</span>
+<!-- Queue -->
+<div class="flex flex-col items-center gap-unit min-w-[140px] group">
+<div class="w-24 h-48 rounded-xl overflow-hidden shadow-md border-2 border-primary transition-all group-hover:scale-110">
+<img alt="Queue" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCulJG_bjHO8MION0_AkjJ6nmPtp9U2RdgufsTK3xxUmvjWW8g4mv6th3fz4xH8zM3AMajGbeP4p4PDgNpMkUuCDVNWMvSc7-ZdLxGgz7ogB8tL2I7RJ_y7cK7H-HMQFg_O7piV8P_RhqAbTpcZwxCfRcpgT8BjjRBaJkI113QeD4I0zJi-FGPPDJPPKxBkVuwplw6NId38OwqZ59Q2AN-u54t1jYAHOX3RcIttFDnZ1u48Jd8dPhWdAUR3DzhCITq5lPmbGbu1Tw"/>
+</div>
+<span class="font-label-lg text-label-lg text-primary font-bold mt-2">Queue 🪷</span>
+</div>
+</div>
+</div>
+<!-- Bento Grid Navigation -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="bg-surface-container-highest p-stack-md rounded-2xl flex flex-col justify-between border border-outline-variant/20">
+<span class="material-symbols-outlined text-primary mb-2" data-icon="auto_stories">auto_stories</span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Library <span class="text-xl">🙏</span></h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Access sacred texts and historical guides.</p>
+</div>
+<div class="bg-primary-container text-on-primary-container p-stack-md rounded-2xl flex flex-col justify-between shadow-lg">
+<span class="material-symbols-outlined text-white mb-2" data-icon="volunteer_activism">volunteer_activism</span>
+<h4 class="font-headline-sm text-headline-sm text-white">Offerings <span class="text-xl">🪷</span></h4>
+<p class="font-body-sm text-body-sm text-white/80">Browse available Sevas and digital darshans.</p>
+</div>
+<div class="bg-secondary text-white p-stack-md rounded-2xl flex flex-col justify-between shadow-xl">
+<span class="material-symbols-outlined text-white mb-2" data-icon="explore">explore</span>
+<h4 class="font-headline-sm text-headline-sm text-white">Interactive Map <span class="text-xl">🌼</span></h4>
+<p class="font-body-sm text-body-sm text-white/80">Locate temples across the sacred geography.</p>
+</div>
+</div>
+</main>
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-4 pb-safe bg-orange-50/90 dark:bg-stone-950/90 backdrop-blur-md border-t border-orange-100 dark:border-stone-800 shadow-[0_-4px_12px_rgba(128,0,0,0.05)]">
+<a class="flex flex-col items-center justify-center text-stone-500 dark:text-stone-400 hover:text-orange-600 dark:hover:text-orange-300 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-serif text-[10px] font-medium uppercase tracking-tighter mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-orange-800 dark:text-orange-400 bg-orange-100/50 dark:bg-orange-900/20 rounded-lg px-3 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+<span class="font-serif text-[10px] font-medium uppercase tracking-tighter mt-1">Discover</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-500 dark:text-stone-400 hover:text-orange-600 dark:hover:text-orange-300 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="event_note">event_note</span>
+<span class="font-serif text-[10px] font-medium uppercase tracking-tighter mt-1">Bookings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-500 dark:text-stone-400 hover:text-orange-600 dark:hover:text-orange-300 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="volunteer_activism">volunteer_activism</span>
+<span class="font-serif text-[10px] font-medium uppercase tracking-tighter mt-1">Offerings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-500 dark:text-stone-400 hover:text-orange-600 dark:hover:text-orange-300 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-serif text-[10px] font-medium uppercase tracking-tighter mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,225 @@
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#fbf2ed",
+                    "surface-container": "#f5ece7",
+                    "on-primary-fixed-variant": "#763400",
+                    "inverse-primary": "#ffb68d",
+                    "on-secondary-fixed": "#410000",
+                    "surface-dim": "#e1d8d4",
+                    "on-secondary-fixed-variant": "#8f0f07",
+                    "on-surface": "#1e1b18",
+                    "primary": "#974400",
+                    "primary-container": "#bb5808",
+                    "background": "#fff8f5",
+                    "inverse-on-surface": "#f8efea",
+                    "on-background": "#1e1b18",
+                    "secondary": "#b22b1d",
+                    "on-error-container": "#93000a",
+                    "surface-bright": "#fff8f5",
+                    "primary-fixed": "#ffdbc9",
+                    "secondary-fixed": "#ffdad4",
+                    "tertiary-fixed": "#e9e2d3",
+                    "on-secondary-container": "#650000",
+                    "surface": "#fff8f5",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-container": "#fe624e",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed": "#1e1b13",
+                    "on-primary-container": "#fffbff",
+                    "on-tertiary-container": "#fffbff",
+                    "on-secondary": "#ffffff",
+                    "surface-container-highest": "#e9e1dc",
+                    "on-tertiary-fixed-variant": "#4b463c",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed-dim": "#ffb4a8",
+                    "on-primary-fixed": "#321200",
+                    "tertiary-container": "#797468",
+                    "tertiary": "#605c50",
+                    "primary-fixed-dim": "#ffb68d",
+                    "on-surface-variant": "#564338",
+                    "tertiary-fixed-dim": "#cdc6b8",
+                    "outline": "#8a7266",
+                    "on-tertiary": "#ffffff",
+                    "surface-tint": "#9a4600",
+                    "outline-variant": "#ddc1b3",
+                    "inverse-surface": "#34302c",
+                    "surface-container-high": "#efe6e2",
+                    "surface-variant": "#e9e1dc"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "stack-md": "16px",
+                    "stack-sm": "8px",
+                    "unit": "4px",
+                    "stack-lg": "32px",
+                    "container-margin": "20px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Noto Serif"],
+                    "body-lg": ["Be Vietnam Pro"],
+                    "label-lg": ["Be Vietnam Pro"],
+                    "headline-md": ["Noto Serif"],
+                    "body-sm": ["Be Vietnam Pro"],
+                    "label-sm": ["Be Vietnam Pro"],
+                    "headline-sm": ["Noto Serif"],
+                    "body-md": ["Be Vietnam Pro"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #fff8f5;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface antialiased">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-[#FFFDF5] dark:bg-stone-900 shadow-[0_4px_12px_rgba(128,0,0,0.05)] border-b border-[#800000]/10 flex justify-between items-center px-5 py-3 h-16">
+<div class="flex items-center gap-3">
+<button class="p-2 text-[#D2691E] dark:text-[#E67E22] active:scale-95 duration-150 transition-colors hover:bg-[#800000]/5 rounded-full">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-['Noto_Serif'] font-semibold text-lg text-[#D2691E] dark:text-[#E67E22]">My Bookings</h1>
+</div>
+<div class="text-xl font-bold text-[#800000] dark:text-stone-100 font-['Noto_Serif']">S.M.</div>
+</header>
+<main class="pt-20 pb-28 px-container-margin">
+<!-- Tabbed Navigation -->
+<nav class="flex space-x-4 mb-stack-lg">
+<button class="px-6 py-2 rounded-full bg-primary text-on-primary font-label-lg shadow-md transition-all active:scale-95">
+                Upcoming
+            </button>
+<button class="px-6 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-label-lg border border-outline-variant hover:bg-surface-variant transition-all active:scale-95">
+                History
+            </button>
+</nav>
+<!-- Booking Cards List -->
+<section class="space-y-stack-md">
+<!-- Booking Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(128,0,0,0.05)] border border-[#800000]/5 transition-transform active:scale-[0.98]">
+<div class="flex">
+<div class="w-1/3 h-40">
+<img class="w-full h-full object-cover" data-alt="Close up of a traditional Hindu abhishekam ritual where milk and saffron are poured over a sacred stone deity in a dimly lit, atmospheric temple inner sanctum. The lighting is warm and amber-toned, emphasizing the rich textures and golden religious artifacts. The mood is highly spiritual, serene, and deeply reverent, reflecting a high-end digital sanctuary aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXmGPH4TRCwUAkpzvZNjtfhpdmTQ-CWP5Pig5ecHWa1uI1TILL1SM4C7gkkav4uAaFXIjPVhqAWv_15v-4HJaeev49TJEmQ8dBWezKg6PIhYPg6IGcuXrSS3N0Y1j_9doNBwjsbr61PD46NDUzyzEvFCViXIOSZhDWLb9sd7dRyd9UjjjBh5z0gLV31-hj6y5FhuGxKuo4usvY_5wFV3SfuK5q183u5AqBXMv7H7olAktn-Wf7BgjEwSt-J-Op4qeVOZADg-lmdw"/>
+</div>
+<div class="w-2/3 p-4 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-1">
+<span class="text-secondary font-label-sm uppercase tracking-wider">Confirmed</span>
+<span class="material-symbols-outlined text-outline-variant" data-icon="event_available">event_available</span>
+</div>
+<h3 class="font-headline-sm text-on-surface mb-1 leading-tight">Special Abhishekam</h3>
+<p class="text-on-surface-variant font-body-sm mb-2">Sri Meenakshi Temple</p>
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-[18px]" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-sm">Oct 30, 9:00 AM</span>
+</div>
+</div>
+<div class="mt-3">
+<button class="w-full py-2 bg-primary-container text-on-primary-container rounded-lg font-label-lg transition-colors hover:bg-primary duration-200">
+                                View Pass
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Booking Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(128,0,0,0.05)] border border-[#800000]/5 transition-transform active:scale-[0.98]">
+<div class="flex">
+<div class="w-1/3 h-40">
+<img class="w-full h-full object-cover" data-alt="A mesmerizing view of thousands of clay oil lamps glowing in the dark during an evening Deepotsav festival at a traditional center. The warm flickering flames create a bokeh effect in the background, illuminating the faces of devotees in soft golden light. The overall color palette is dominated by deep maroons, oranges, and warm shadows, conveying a sense of sacred celebration and communal harmony." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQaMYGqfyWg-hKiOt7iNn1gype8tJJlAZtWrtxhIck_swzF3kknxINZei3loKMKE37sU7YyqtgpxLaff_g7IGvw23KhVnMMG8Ob0m8TDf5dhHiaOX2DSsC1cGOY5GeCIZTBRMPC7musj99jrwOgjF5DcO-PNVSQJZ1If_cDmW8CR1UbqYqEh8XKTofsBnIM2whaYKhWUZQ9b2vPnwieY-WTk0D5Elylg2E-M4sVgTKSI4pyHmfcZ9pnpKU6b9W5glHvZ1EJyRo3A"/>
+</div>
+<div class="w-2/3 p-4 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-1">
+<span class="text-secondary font-label-sm uppercase tracking-wider">Confirmed</span>
+<span class="material-symbols-outlined text-outline-variant" data-icon="event_available">event_available</span>
+</div>
+<h3 class="font-headline-sm text-on-surface mb-1 leading-tight">Evening Deepotsav</h3>
+<p class="text-on-surface-variant font-body-sm mb-2">Iskcon Center</p>
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-[18px]" data-icon="schedule">schedule</span>
+<span class="font-label-sm">Nov 5, 6:30 PM</span>
+</div>
+</div>
+<div class="mt-3">
+<button class="w-full py-2 bg-primary-container text-on-primary-container rounded-lg font-label-lg transition-colors hover:bg-primary duration-200">
+                                View Pass
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Specialty Component - The Offering Bar (Quick Info) -->
+<div class="mt-stack-lg p-5 rounded-2xl bg-gradient-to-br from-[#D2691E] to-[#800000] text-white shadow-xl">
+<div class="flex items-center justify-between">
+<div>
+<h4 class="font-headline-sm text-white">Need help with Darshan?</h4>
+<p class="font-body-sm text-white/80">Check current wait times and live updates.</p>
+</div>
+<span class="material-symbols-outlined text-4xl opacity-50" data-icon="temple_hindu">temple_hindu</span>
+</div>
+<button class="mt-4 w-full py-2 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-lg font-label-lg transition-all">
+                Check Live Status
+            </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe pt-2 bg-[#FFFDF5]/90 dark:bg-stone-900/95 backdrop-blur-md border-t border-[#800000]/10 shadow-[0_-4px_24px_rgba(128,0,0,0.08)] rounded-t-2xl">
+<a class="flex flex-col items-center justify-center text-[#800000]/50 dark:text-stone-400 hover:text-[#D2691E] active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-['Noto_Serif'] text-[10px] tracking-wide">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#800000]/50 dark:text-stone-400 hover:text-[#D2691E] active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="temple_hindu">temple_hindu</span>
+<span class="font-['Noto_Serif'] text-[10px] tracking-wide">Services</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#D2691E] dark:text-[#E67E22] bg-[#D2691E]/10 rounded-xl px-3 py-1 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="event_available" data-weight="fill">event_available</span>
+<span class="font-['Noto_Serif'] text-[10px] tracking-wide">Bookings</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#800000]/50 dark:text-stone-400 hover:text-[#D2691E] active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-['Noto_Serif'] text-[10px] tracking-wide">Profile</span>
+</a>
+</nav>
+</body></html>

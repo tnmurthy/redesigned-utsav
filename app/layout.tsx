@@ -1,10 +1,19 @@
 import type { Metadata } from "next";
-import { Inter, Outfit } from "next/font/google";
+import { Noto_Serif, Be_Vietnam_Pro } from "next/font/google";
 import "./globals.css";
 import BottomNav from "./components/BottomNav";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
+const notoSerif = Noto_Serif({ 
+  subsets: ["latin"], 
+  variable: "--font-serif",
+  weight: ["400", "500", "600", "700"]
+});
+
+const beVietnamPro = Be_Vietnam_Pro({ 
+  subsets: ["latin"], 
+  variable: "--font-sans",
+  weight: ["400", "500", "600", "700"]
+});
 
 export const metadata: Metadata = {
   title: "TempleUtsav | Explore Nearby Temples & Sevas",
@@ -21,8 +30,8 @@ export default function RootLayout({
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0, viewport-fit=cover" />
       </head>
-      <body className={`${inter.variable} ${outfit.variable} antialiased bg-gray-50 flex justify-center h-screen`}>
-        <div className="w-full max-w-md bg-white shadow-2xl relative overflow-hidden flex flex-col">
+      <body className={`${notoSerif.variable} ${beVietnamPro.variable} antialiased bg-surface-dim flex justify-center h-screen font-sans`}>
+        <div className="w-full max-w-md bg-surface shadow-level-2 relative overflow-hidden flex flex-col">
           {children}
           <BottomNav />
         </div>

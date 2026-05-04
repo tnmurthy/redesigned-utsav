@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Join Utsav - Digital Sanctuary</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#fbf2ed",
+                        "inverse-primary": "#ffb68d",
+                        "background": "#fff8f5",
+                        "surface-container-high": "#efe6e2",
+                        "on-surface": "#1e1b18",
+                        "on-secondary-fixed": "#410000",
+                        "surface-variant": "#e9e1dc",
+                        "outline": "#8a7266",
+                        "secondary-fixed": "#ffdad4",
+                        "secondary-fixed-dim": "#ffb4a8",
+                        "on-secondary-fixed-variant": "#8f0f07",
+                        "secondary-container": "#fe624e",
+                        "on-background": "#1e1b18",
+                        "error-container": "#ffdad6",
+                        "secondary": "#b22b1d",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#763400",
+                        "primary-fixed-dim": "#ffb68d",
+                        "on-tertiary-fixed-variant": "#4b463c",
+                        "surface-container": "#f5ece7",
+                        "primary": "#974400",
+                        "outline-variant": "#ddc1b3",
+                        "on-error-container": "#93000a",
+                        "primary-container": "#bb5808",
+                        "surface-bright": "#fff8f5",
+                        "surface-tint": "#9a4600",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#1e1b13",
+                        "tertiary-fixed-dim": "#cdc6b8",
+                        "inverse-on-surface": "#f8efea",
+                        "surface-dim": "#e1d8d4",
+                        "tertiary-fixed": "#e9e2d3",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#650000",
+                        "surface-container-highest": "#e9e1dc",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "tertiary": "#605c50",
+                        "inverse-surface": "#34302c",
+                        "on-tertiary-container": "#fffbff",
+                        "primary-fixed": "#ffdbc9",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#321200",
+                        "tertiary-container": "#797468",
+                        "surface": "#fff8f5",
+                        "on-surface-variant": "#564338",
+                        "on-primary-container": "#fffbff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "stack-sm": "8px",
+                        "unit": "4px",
+                        "stack-lg": "32px",
+                        "gutter": "16px",
+                        "container-margin": "20px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Be Vietnam Pro"],
+                        "body-sm": ["Be Vietnam Pro"],
+                        "label-lg": ["Be Vietnam Pro"],
+                        "headline-sm": ["Noto Serif"],
+                        "headline-md": ["Noto Serif"],
+                        "body-md": ["Be Vietnam Pro"],
+                        "headline-lg": ["Noto Serif"],
+                        "body-lg": ["Be Vietnam Pro"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .ritual-gradient {
+            background: linear-gradient(180deg, rgba(255, 248, 245, 0) 0%, #fff8f5 100%);
+        }
+        .tap-highlight-transparent {
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center px-5 h-16 bg-[#FFFDF5] dark:bg-stone-950 border-b border-[#800000]/10 dark:border-white/10 shadow-[0_4px_12px_rgba(128,0,0,0.05)]">
+<div class="flex items-center justify-between w-full">
+<button class="p-2 text-[#D2691E] dark:text-amber-500 hover:bg-[#D2691E]/10 transition-colors active:scale-95 transition-transform duration-200 rounded-full">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-serif text-lg tracking-tight text-[#800000] dark:text-red-400 font-bold italic">Digital Sanctuary</h1>
+<button class="p-2 text-[#D2691E] dark:text-amber-500 hover:bg-[#D2691E]/10 transition-colors active:scale-95 transition-transform duration-200 rounded-full">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+</header>
+<main class="flex-grow flex flex-col pt-16 pb-24">
+<!-- Hero Background Section -->
+<div class="relative h-64 md:h-80 w-full overflow-hidden">
+<img alt="Sacred ambiance with warm lighting" class="w-full h-full object-cover" data-alt="A serene temple interior at sunrise, with soft golden light filtering through intricate stone carvings and floral garlands. The atmosphere is ethereal and calm, dominated by warm saffron and cream tones. Traditional brass lamps glow softly in the background, creating a sense of digital reverence and ancient spiritual tradition. The composition is clean and modern, evoking a high-end editorial aesthetic." src="https://lh3.googleusercontent.com/aida/ADBb0ui_7iwO6AR5-XJJmWD4GeNKGNWtV_b_QQF99QLcj_AKO6Qso1KZiROWPw6doOOOSsj6JJcF2Jt9BSvdRaNJTcwCQDq7lDtP1C2YQj9OVn5COsmUBhqFoxYxkUGOpK7x2v1Hwxr-z53rtpodsXaaC-lMGSHT__rXuliT_4mV2aNOXImrqqMsZ8oyh5HYTHYHLmGfyFG-5PVNz5Hu2lhRon4cQOdUyKGy-zIC2l0Hola_NRLooDP6qjQ9PtImnxDNJcvnE01JfQBg"/>
+<div class="absolute inset-0 ritual-gradient"></div>
+</div>
+<!-- Content Canvas -->
+<div class="px-container-margin -mt-16 relative z-10">
+<div class="text-center mb-stack-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-unit">Begin Your Journey</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mx-auto">Choose your path in our digital sanctuary to connect with divinity or serve your community.</p>
+</div>
+<!-- Role Selection Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md max-w-4xl mx-auto">
+<!-- Devotee Card -->
+<button class="group relative flex flex-col items-start p-stack-lg bg-surface-container-lowest rounded-[32px] shadow-[0_4px_12px_rgba(128,0,0,0.05)] border border-outline-variant/30 hover:border-primary transition-all duration-300 text-left tap-highlight-transparent overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="text-8xl select-none">🙏</span>
+</div>
+<div class="w-14 h-14 rounded-2xl bg-primary-fixed flex items-center justify-center mb-stack-md">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-unit">Devotee</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-stack-md">Discover temples, book poojas, receive digital darshan, and support sacred causes from anywhere.</p>
+<div class="mt-auto flex items-center text-primary font-label-lg group-hover:translate-x-1 transition-transform">
+                        Join as Devotee
+                        <span class="material-symbols-outlined ml-unit">chevron_right</span>
+</div>
+</button>
+<!-- Temple Management Card -->
+<button class="group relative flex flex-col items-start p-stack-lg bg-surface-container-lowest rounded-[32px] shadow-[0_4px_12px_rgba(128,0,0,0.05)] border border-outline-variant/30 hover:border-secondary transition-all duration-300 text-left tap-highlight-transparent overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="text-8xl select-none">🛕</span>
+</div>
+<div class="w-14 h-14 rounded-2xl bg-secondary-fixed flex items-center justify-center mb-stack-md">
+<span class="material-symbols-outlined text-secondary text-3xl" style="font-variation-settings: 'FILL' 1;">temple_hindu</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-unit">Temple Management</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-stack-md">Digitize your temple operations, manage donations, schedule ceremonies, and reach your global sangha.</p>
+<div class="mt-auto flex items-center text-secondary font-label-lg group-hover:translate-x-1 transition-transform">
+                        Register Temple
+                        <span class="material-symbols-outlined ml-unit">chevron_right</span>
+</div>
+</button>
+</div>
+<!-- Supplemental Image Grid -->
+<div class="mt-stack-lg grid grid-cols-3 gap-unit max-w-4xl mx-auto rounded-3xl overflow-hidden shadow-sm">
+<img alt="Devotional scene" class="aspect-square object-cover" data-alt="A close-up of traditional offering hands holding vibrant orange marigold petals against a backdrop of warm cream-colored temple walls. The lighting is soft and natural, emphasizing the rich texture of the flowers and the serene mood. The visual style is minimalist yet tactile, reflecting a sense of sacred ritual and digital reverence in a light-mode aesthetic." src="https://lh3.googleusercontent.com/aida/ADBb0uhLK2CmBNXnCegHqURRUu0Y4iYBOvlo3pybWLQUmzvNUz7_bfnvElYmYSOCwevUnIdU21QfR6XfKjDX04eWtBRAeYT64PX2q98ok4w9GKNK9ju_GEXRntJOFEUsWFgaSysS_56003YF1j5-xCz4w-nrAXFLGCxOp6XD_RKSUaXuU8uRGuuQs2mtigqTvW9pPcJCYQCweGYXtYiepdZtDP-z-ao46Vh6N7nQc7E3LEkXKoieqXu7VIFd14-bvdptNxuOrmml59R_"/>
+<img alt="Temple architecture detail" class="aspect-square object-cover" data-alt="A high-angle architectural detail of a modern temple mandapa, showcasing clean lines and traditional stone motifs integrated into a contemporary structural design. The scene is bathed in bright, soft daylight, highlighting a palette of warm terracotta and pale sandstone. The mood is peaceful and orderly, blending ancient spiritual heritage with modern minimalist convenience." src="https://lh3.googleusercontent.com/aida/ADBb0ujLUxjQqX52gx2Ci7IpEuwJ4IMqZ_QhbjktYxWPUh8ZtY2o5FgJ76c4FdKkUlG0yGL-T0oeJbXUfNJLP8QAtH9aO_UMGKh1JJP8aaZ1fL8uGJNe0TjdLwA0baHzdBclzZggE5jO9UL3_cWtj9VBJgolyc2MeQLVBCGzC3cKukL0LLYFSlZ9uwXlE9oX8sNHcVTkoVprgQJK76aqdfncqITe9vvcSa_0Qq71knLemVaQMk-PR3W97HLkWoaKQnvlqKzWXtV-mrhp"/>
+<img alt="Ritual elements" class="aspect-square object-cover" data-alt="A wide, cinematic shot of a beautifully arranged prayer altar featuring polished brass vessels, glowing incense sticks, and a single flickering oil lamp. The background is a soft-focus wash of warm saffron and cream tones, creating a calm, ritualistic atmosphere. The composition is balanced and elegant, representing the bridge between ancient tradition and modern digital convenience." src="https://lh3.googleusercontent.com/aida/ADBb0uiNAhQhNxADjFl1BXf1XDjnnhl11mZSvwwYHOIgjII2Bi0rEkyPtATjqC1ES9h9qyDzS5ES1hlOmxPhSPpfLXA3dAcO2z335_F8ZavJetcTWabdQdHRbyYBJOpIaaf_moe3FpV09N5ziEsRKAUiLtYGg1pXnGxRNpwUCKFMujQWeetwGQ-8VNEYFR7NMf6kJkSZROW2ic2HadYycUcx6OFcEGKiNmmpuByd1180RpcJSbhaf0gYFpMmCGjyblAMew60mWrLn3f_"/>
+</div>
+<div class="text-center mt-stack-lg pb-stack-lg">
+<p class="font-label-sm text-label-sm text-outline">Already part of our Sangha? <a class="text-primary font-bold" href="#">Sign In</a></p>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Suppressed for transactional screen logic, but keeping structure per JSON for reference if needed. In this 'Join' screen, we suppress standard nav to focus user choice) -->
+<!-- Applying "Suppression" as per 'Relevance Check' and 'The UX Goal' in instructions for transactional/onboarding pages -->
+<!-- Persistent Branding Anchor (Custom Footer for this specific screen) -->
+<footer class="mt-auto py-8 px-container-margin border-t border-outline-variant/10 text-center">
+<div class="flex items-center justify-center gap-2 mb-2">
+<div class="h-px w-8 bg-outline-variant"></div>
+<span class="font-serif italic font-bold text-[#800000] opacity-60">Utsav</span>
+<div class="h-px w-8 bg-outline-variant"></div>
+</div>
+<p class="font-body-sm text-body-sm text-outline-variant">Bridging Tradition &amp; Technology</p>
+</footer>
+</body></html>

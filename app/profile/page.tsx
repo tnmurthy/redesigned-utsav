@@ -55,15 +55,15 @@ export default function ProfilePage() {
     .toUpperCase();
 
   return (
-    <div className="flex flex-col h-full bg-[#FDFCFB] relative overflow-hidden font-inter">
+    <div className="flex flex-col h-full bg-surface relative overflow-hidden font-sans">
       
       {/* Header */}
-      <header className="px-6 pt-12 pb-4 flex items-center justify-between bg-white/80 backdrop-blur-md sticky top-0 z-20">
-        <Link href="/" className="p-2 rounded-xl bg-gray-50 text-gray-400">
+      <header className="px-6 pt-12 pb-4 flex items-center justify-between bg-surface/80 backdrop-blur-md sticky top-0 z-20">
+        <Link href="/" className="p-2 rounded-xl bg-surface-dim text-on-surface-variant/40">
            <ChevronLeft className="w-5 h-5" />
         </Link>
-        <h2 className="font-black text-gray-900 text-base font-outfit">My Profile</h2>
-        <Link href="/profile/edit" className="p-2 rounded-xl bg-brand-maroon/5 text-brand-maroon">
+        <h2 className="font-serif font-bold text-on-surface text-lg">My Profile</h2>
+        <Link href="/profile/edit" className="p-2 rounded-xl bg-secondary/5 text-secondary">
            <Edit3 className="w-5 h-5" />
         </Link>
       </header>
@@ -72,23 +72,23 @@ export default function ProfilePage() {
         
         {/* Hero Card */}
         <div className="relative mb-8">
-          <div className="absolute inset-0 bg-gradient-to-br from-brand-maroon via-brand-maroon/90 to-brand-saffron rounded-[2rem] blur-xl opacity-20"></div>
-          <div className="relative bg-gradient-to-br from-brand-maroon to-brand-saffron rounded-[2rem] p-6 text-white overflow-hidden">
-            {/* Decorative circles */}
+          <div className="absolute inset-0 bg-gradient-to-br from-secondary via-secondary/90 to-primary rounded-[2.5rem] blur-xl opacity-20"></div>
+          <div className="relative bg-gradient-to-br from-secondary to-primary rounded-[2.5rem] p-6 text-white overflow-hidden shadow-level-2">
+            {/* Decorative elements */}
             <div className="absolute -top-10 -right-10 w-32 h-32 bg-white/5 rounded-full"></div>
             <div className="absolute -bottom-8 -left-8 w-24 h-24 bg-white/5 rounded-full"></div>
             
             <div className="flex items-center gap-5 relative z-10">
-              <div className="w-20 h-20 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center text-2xl font-black border-2 border-white/30 shadow-xl">
+              <div className="w-20 h-20 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center text-2xl font-serif font-bold border-2 border-white/30 shadow-level-1">
                 {profile?.avatar_url ? (
                   <img src={profile.avatar_url} alt="" className="w-full h-full rounded-full object-cover" />
                 ) : initials}
               </div>
               <div className="flex-1">
-                <h3 className="text-xl font-black font-outfit leading-tight">
+                <h3 className="text-xl font-serif font-bold leading-tight">
                   {profile?.full_name || 'Sacred Devotee'}
                 </h3>
-                <p className="text-[10px] font-bold text-white/60 uppercase tracking-[0.15em] mt-1">
+                <p className="text-[11px] font-semibold text-white/60 uppercase tracking-tight mt-1">
                   {user.phone || user.email || ''}
                 </p>
                 {profile?.city && (
@@ -106,18 +106,13 @@ export default function ProfilePage() {
             {(profile?.gothra || profile?.nakshatra) && (
               <div className="flex gap-2 mt-5 relative z-10">
                 {profile.gothra && (
-                  <span className="px-3 py-1 rounded-full bg-white/10 text-[9px] font-black uppercase tracking-wider backdrop-blur-sm">
+                  <span className="px-3 py-1 rounded-full bg-white/10 text-[9px] font-bold uppercase tracking-wider backdrop-blur-sm border border-white/5">
                     🙏 {profile.gothra}
                   </span>
                 )}
                 {profile.nakshatra && (
-                  <span className="px-3 py-1 rounded-full bg-white/10 text-[9px] font-black uppercase tracking-wider backdrop-blur-sm">
+                  <span className="px-3 py-1 rounded-full bg-white/10 text-[9px] font-bold uppercase tracking-wider backdrop-blur-sm border border-white/5">
                     ⭐ {profile.nakshatra}
-                  </span>
-                )}
-                {profile.rashi && (
-                  <span className="px-3 py-1 rounded-full bg-white/10 text-[9px] font-black uppercase tracking-wider backdrop-blur-sm">
-                    🌙 {profile.rashi}
                   </span>
                 )}
               </div>
@@ -136,15 +131,15 @@ export default function ProfilePage() {
         {/* Quick Actions */}
         <div className="grid grid-cols-2 gap-3 mb-8">
           <Link href="/bookings" className="group">
-            <div className="p-5 bg-white rounded-3xl shadow-sm border border-gray-50 hover:border-brand-saffron/30 transition-all active:scale-[0.97]">
-              <CalendarCheck className="w-6 h-6 text-brand-saffron mb-3" />
-              <span className="text-[10px] font-black text-gray-600 uppercase tracking-widest">My Bookings</span>
+            <div className="p-5 bg-surface-bright rounded-[2rem] shadow-level-1 border border-outline/5 hover:border-primary/30 transition-all active:scale-[0.97]">
+              <CalendarCheck className="w-6 h-6 text-primary mb-3" />
+              <span className="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">My Bookings</span>
             </div>
           </Link>
           <Link href="/profile/favourites" className="group">
-            <div className="p-5 bg-white rounded-3xl shadow-sm border border-gray-50 hover:border-red-200/50 transition-all active:scale-[0.97]">
-              <Heart className="w-6 h-6 text-red-400 mb-3" />
-              <span className="text-[10px] font-black text-gray-600 uppercase tracking-widest">Favourites</span>
+            <div className="p-5 bg-surface-bright rounded-[2rem] shadow-level-1 border border-outline/5 hover:border-secondary/20 transition-all active:scale-[0.97]">
+              <Heart className="w-6 h-6 text-secondary mb-3" />
+              <span className="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Favourites</span>
             </div>
           </Link>
         </div>
@@ -153,7 +148,7 @@ export default function ProfilePage() {
         <div className="space-y-8">
            
            <div>
-              <h4 className="text-[10px] font-black text-gray-300 uppercase tracking-[0.3em] mb-4 ml-2">Personal</h4>
+              <h4 className="text-[10px] font-bold text-on-surface-variant/40 uppercase tracking-[0.25em] mb-4 ml-2">Personal</h4>
               <div className="space-y-2">
                  <Link href="/profile/edit"><MenuItem icon={<User />} label="Account Details" /></Link>
                  <Link href="/profile/family"><MenuItem icon={<Users />} label="Family Members" /></Link>
@@ -163,7 +158,7 @@ export default function ProfilePage() {
            </div>
 
            <div>
-              <h4 className="text-[10px] font-black text-gray-300 uppercase tracking-[0.3em] mb-4 ml-2">Application</h4>
+              <h4 className="text-[10px] font-bold text-on-surface-variant/40 uppercase tracking-[0.25em] mb-4 ml-2">Application</h4>
               <div className="space-y-2">
                  <Link href="/profile/notifications"><MenuItem icon={<Bell />} label="Notifications" /></Link>
                  <MenuItem icon={<Settings />} label="Language" />
@@ -172,13 +167,13 @@ export default function ProfilePage() {
 
            <button 
              onClick={handleSignOut}
-             className="w-full flex items-center justify-between p-5 bg-red-50/50 rounded-3xl group active:scale-[0.98] transition-all"
+             className="w-full flex items-center justify-between p-5 bg-secondary/5 rounded-[2.5rem] group active:scale-[0.98] transition-all border border-secondary/5"
            >
               <div className="flex items-center gap-4">
-                 <div className="p-2.5 rounded-2xl bg-white shadow-sm text-red-500">
+                 <div className="p-2.5 rounded-2xl bg-surface-bright shadow-level-1 text-secondary">
                     <LogOut className="w-5 h-5" />
                  </div>
-                 <span className="font-black text-red-500 text-sm uppercase tracking-widest">Sign Out</span>
+                 <span className="font-bold text-secondary text-sm uppercase tracking-widest">Sign Out</span>
               </div>
            </button>
 
@@ -190,24 +185,24 @@ export default function ProfilePage() {
 
 function StatCard({ value, label, icon }: { value: string | number; label: string; icon: React.ReactElement }) {
   return (
-    <div className="bg-white p-3 rounded-2xl border border-gray-50 shadow-sm text-center">
-      <div className="flex justify-center mb-1.5 text-brand-maroon/40">{icon}</div>
-      <span className="block text-lg font-black text-brand-maroon">{value}</span>
-      <span className="text-[8px] font-black text-gray-400 uppercase tracking-tighter">{label}</span>
+    <div className="bg-surface-bright p-3 rounded-2xl border border-outline/5 shadow-level-1 text-center">
+      <div className="flex justify-center mb-1.5 text-secondary/30">{icon}</div>
+      <span className="block text-lg font-serif font-bold text-secondary">{value}</span>
+      <span className="text-[8px] font-bold text-on-surface-variant/60 uppercase tracking-tighter">{label}</span>
     </div>
   );
 }
 
 function MenuItem({ icon, label }: { icon: React.ReactElement, label: string }) {
    return (
-      <button className="w-full flex items-center justify-between p-5 bg-white rounded-3xl shadow-sm border border-gray-50 hover:border-brand-saffron/20 group active:scale-[0.98] transition-all">
+      <button className="w-full flex items-center justify-between p-5 bg-surface-bright rounded-[2rem] shadow-level-1 border border-outline/5 hover:border-primary/20 group active:scale-[0.98] transition-all">
          <div className="flex items-center gap-4">
-            <div className="p-2.5 rounded-2xl bg-gray-50 text-gray-400 group-hover:text-brand-saffron transition-colors">
+            <div className="p-2.5 rounded-2xl bg-surface-dim text-on-surface-variant/40 group-hover:text-primary transition-colors">
                {React.cloneElement(icon as React.ReactElement<any>, { className: 'w-5 h-5' })}
             </div>
-            <span className="font-black text-gray-700 text-sm uppercase tracking-widest">{label}</span>
+            <span className="font-bold text-on-surface text-sm uppercase tracking-widest">{label}</span>
          </div>
-         <ChevronRight className="w-5 h-5 text-gray-200 group-hover:text-brand-maroon transition-colors" />
+         <ChevronRight className="w-5 h-5 text-on-surface-variant/20 group-hover:text-secondary transition-colors" />
       </button>
    );
 }

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dharma | Sacred Marketplace Flow Map</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#efe6e2",
+                        "primary-fixed": "#ffdbc9",
+                        "surface-variant": "#e9e1dc",
+                        "surface-dim": "#e1d8d4",
+                        "primary": "#974400",
+                        "inverse-surface": "#34302c",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-tint": "#9a4600",
+                        "outline-variant": "#ddc1b3",
+                        "on-primary-container": "#fffbff",
+                        "on-background": "#1e1b18",
+                        "tertiary-container": "#797468",
+                        "on-error": "#ffffff",
+                        "outline": "#8a7266",
+                        "surface-container-low": "#fbf2ed",
+                        "on-surface": "#1e1b18",
+                        "secondary-fixed": "#ffdad4",
+                        "inverse-primary": "#ffb68d",
+                        "surface-bright": "#fff8f5",
+                        "primary-fixed-dim": "#ffb68d",
+                        "on-secondary-fixed-variant": "#8f0f07",
+                        "on-secondary-fixed": "#410000",
+                        "surface-container-highest": "#e9e1dc",
+                        "tertiary": "#605c50",
+                        "secondary": "#b22b1d",
+                        "on-surface-variant": "#564338",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#bb5808",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#cdc6b8",
+                        "on-tertiary-container": "#fffbff",
+                        "background": "#fff8f5",
+                        "surface": "#fff8f5",
+                        "on-secondary-container": "#650000",
+                        "on-primary-fixed": "#321200",
+                        "tertiary-fixed": "#e9e2d3",
+                        "on-error-container": "#93000a",
+                        "secondary-container": "#fe624e",
+                        "secondary-fixed-dim": "#ffb4a8",
+                        "on-tertiary-fixed-variant": "#4b463c",
+                        "on-tertiary-fixed": "#1e1b13",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#763400",
+                        "inverse-on-surface": "#f8efea",
+                        "surface-container": "#f5ece7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "32px",
+                        "stack-md": "16px",
+                        "unit": "4px",
+                        "stack-sm": "8px",
+                        "gutter": "16px",
+                        "container-margin": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Noto Serif"],
+                        "headline-lg": ["Noto Serif"],
+                        "body-sm": ["Be Vietnam Pro"],
+                        "body-md": ["Be Vietnam Pro"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "label-lg": ["Be Vietnam Pro"],
+                        "label-sm": ["Be Vietnam Pro"],
+                        "headline-sm": ["Noto Serif"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .flow-path {
+            stroke-dasharray: 8;
+            animation: dash 20s linear infinite;
+        }
+        @keyframes dash {
+            to { stroke-dashoffset: -1000; }
+        }
+        .blueprint-bg {
+            background-image: 
+                radial-gradient(circle at 2px 2px, rgba(151, 68, 0, 0.05) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen blueprint-bg">
+<!-- Top Navigation Anchor -->
+<header class="bg-orange-50/90 dark:bg-stone-950/90 backdrop-blur-md border-b border-orange-200/30 dark:border-stone-800 shadow-sm docked full-width top-0 sticky z-50 flex justify-between items-center w-full px-5 py-3">
+<div class="flex items-center gap-4">
+<span class="text-2xl font-bold italic text-orange-900 dark:text-orange-200 font-serif tracking-tight">Dharma</span>
+<div class="hidden md:flex gap-6 items-center border-l border-orange-200/30 pl-6">
+<span class="text-orange-900 dark:text-orange-200 font-bold font-serif text-sm">Sacred Marketplace (Utsav)</span>
+<span class="text-stone-600 dark:text-stone-400 font-serif text-sm">Architecture Map v2.4</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-stone-600 hover:opacity-80 transition-opacity cursor-pointer">notifications</span>
+<span class="material-symbols-outlined text-stone-600 hover:opacity-80 transition-opacity cursor-pointer">account_circle</span>
+</div>
+</header>
+<main class="max-w-[1440px] mx-auto p-10 pb-32">
+<!-- Hero Context -->
+<div class="mb-16 text-center">
+<h1 class="font-headline-lg text-headline-lg text-primary mb-4">Utsav Platform Visual Architecture</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                A high-level blueprint mapping the four primary user journeys across the digital sanctuary ecosystem.
+            </p>
+</div>
+<!-- Flow Architecture Grid -->
+<div class="space-y-24 relative">
+<!-- Journey 1: Registration Flow -->
+<section class="relative">
+<div class="flex items-center gap-3 mb-10">
+<span class="text-4xl">🙏</span>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary">01 Registration Flow</h2>
+<p class="text-label-sm text-label-sm uppercase text-outline">User Onboarding &amp; Identity</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+<!-- SVG Connectors (Simplified representation) -->
+<div class="hidden md:block absolute top-1/2 left-0 w-full h-px border-t-2 border-dashed border-primary/20 -z-10"></div>
+<!-- Screen: Join Utsav -->
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow group">
+<div class="aspect-[4/3] rounded-lg overflow-hidden mb-4 bg-surface-dim relative">
+<img alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A high-end splash screen for a spiritual mobile application called Utsav. The image shows a serene sunrise over a classical Indian temple courtyard with warm golden light spilling across carved stone pillars. The overall aesthetic is clean, minimalist, and deeply reverent, using a soft cream and saffron color palette." src="https://lh3.googleusercontent.com/aida/ADBb0uiNAhQhNxADjFl1BXf1XDjnnhl11mZSvwwYHOIgjII2Bi0rEkyPtATjqC1ES9h9qyDzS5ES1hlOmxPhSPpfLXA3dAcO2z335_F8ZavJetcTWabdQdHRbyYBJOpIaaf_moe3FpV09N5ziEsRKAUiLtYGg1pXnGxRNpwUCKFMujQWeetwGQ-8VNEYFR7NMf6kJkSZROW2ic2HadYycUcx6OFcEGKiNmmpuByd1180RpcJSbhaf0gYFpMmCGjyblAMew60mWrLn3f_"/>
+<div class="absolute top-2 right-2 bg-primary/10 text-primary px-2 py-1 rounded text-[10px] font-bold">SCREEN_24</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-2">Join Utsav</h3>
+<p class="text-body-sm text-on-surface-variant">Central entry point for all sanctuary stakeholders.</p>
+</div>
+<!-- Arrow -->
+<div class="hidden md:flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-4xl">arrow_forward</span>
+</div>
+<!-- Split: Registration Options -->
+<div class="md:col-span-2 grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow group">
+<div class="aspect-square rounded-lg overflow-hidden mb-4 bg-surface-dim relative">
+<img alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A clean devotee registration interface for a spiritual app, showing input fields for name and spiritual interests. The background features a soft-focus image of a marigold garland, evoking a sense of ritual. The design follows a strict minimalist grid with warm saffron accents and elegant serif typography." src="https://lh3.googleusercontent.com/aida/ADBb0ui_7iwO6AR5-XJJmWD4GeNKGNWtV_b_QQF99QLcj_AKO6Qso1KZiROWPw6doOOOSsj6JJcF2Jt9BSvdRaNJTcwCQDq7lDtP1C2YQj9OVn5COsmUBhqFoxYxkUGOpK7x2v1Hwxr-z53rtpodsXaaC-lMGSHT__rXuliT_4mV2aNOXImrqqMsZ8oyh5HYTHYHLmGfyFG-5PVNz5Hu2lhRon4cQOdUyKGy-zIC2l0Hola_NRLooDP6qjQ9PtImnxDNJcvnE01JfQBg"/>
+<div class="absolute top-2 right-2 bg-primary/10 text-primary px-2 py-1 rounded text-[10px] font-bold">SCREEN_22</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-1 text-sm">Devotee Registration</h3>
+<p class="text-label-sm text-on-surface-variant">Personalized profile creation.</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-shadow group">
+<div class="aspect-square rounded-lg overflow-hidden mb-4 bg-surface-dim relative">
+<img alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A professional onboarding dashboard for temple administrators, featuring icons for document verification and temple management. The lighting is bright and high-key, creating an atmosphere of trust and transparency. The visual style incorporates traditional mandapa architecture elements rendered in a modern, flat-design aesthetic." src="https://lh3.googleusercontent.com/aida/ADBb0ujLUxjQqX52gx2Ci7IpEuwJ4IMqZ_QhbjktYxWPUh8ZtY2o5FgJ76c4FdKkUlG0yGL-T0oeJbXUfNJLP8QAtH9aO_UMGKh1JJP8aaZ1fL8uGJNe0TjdLwA0baHzdBclzZggE5jO9UL3_cWtj9VBJgolyc2MeQLVBCGzC3cKukL0LLYFSlZ9uwXlE9oX8sNHcVTkoVprgQJK76aqdfncqITe9vvcSa_0Qq71knLemVaQMk-PR3W97HLkWoaKQnvlqKzWXtV-mrhp"/>
+<div class="absolute top-2 right-2 bg-primary/10 text-primary px-2 py-1 rounded text-[10px] font-bold">SCREEN_37</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-1 text-sm">Temple Onboarding</h3>
+<p class="text-label-sm text-on-surface-variant">Administrative verification flow.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Journey 2: Devotee Journey -->
+<section class="relative">
+<div class="flex items-center gap-3 mb-10">
+<span class="text-4xl">🪷</span>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary">02 Devotee Journey</h2>
+<p class="text-label-sm text-label-sm uppercase text-outline">Discovery to Participation</p>
+</div>
+</div>
+<div class="flex flex-wrap md:flex-nowrap gap-4 items-start">
+<!-- Screen Card 1 -->
+<div class="w-full md:w-64 bg-surface-container shadow-sm border border-outline-variant/30 rounded-2xl p-4 shrink-0">
+<div class="h-32 rounded-xl bg-orange-100 mb-3 flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-primary">home</span>
+</div>
+<div class="text-[10px] text-primary font-bold mb-1">SCREEN_2</div>
+<h4 class="font-serif font-bold text-on-surface">Home</h4>
+<p class="text-label-sm text-on-surface-variant leading-tight">Curated spiritual feed and upcoming rituals.</p>
+</div>
+<div class="hidden md:flex h-32 items-center text-primary-container"><span class="material-symbols-outlined">trending_flat</span></div>
+<!-- Screen Card 2 -->
+<div class="w-full md:w-64 bg-surface-container shadow-sm border border-outline-variant/30 rounded-2xl p-4 shrink-0">
+<div class="h-32 rounded-xl bg-orange-100 mb-3 flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-primary">travel_explore</span>
+</div>
+<div class="text-[10px] text-primary font-bold mb-1">SCREEN_48</div>
+<h4 class="font-serif font-bold text-on-surface">Discovery</h4>
+<p class="text-label-sm text-on-surface-variant leading-tight">Search and filter sacred events by location.</p>
+</div>
+<div class="hidden md:flex h-32 items-center text-primary-container"><span class="material-symbols-outlined">trending_flat</span></div>
+<!-- Screen Card 3 -->
+<div class="w-full md:w-64 bg-surface-container shadow-sm border border-outline-variant/30 rounded-2xl p-4 shrink-0">
+<div class="h-32 rounded-xl overflow-hidden mb-3">
+<img class="w-full h-full object-cover" data-alt="A detailed digital event page for a sacred ritual. The image showcases high-quality photography of a glowing brass lamp and flowers, with text overlays explaining the significance of the event. The UI uses a warm-toned color palette and generous white space to create an editorial, high-end experience for the user." src="https://lh3.googleusercontent.com/aida/ADBb0uhLK2CmBNXnCegHqURRUu0Y4iYBOvlo3pybWLQUmzvNUz7_bfnvElYmYSOCwevUnIdU21QfR6XfKjDX04eWtBRAeYT64PX2q98ok4w9GKNK9ju_GEXRntJOFEUsWFgaSysS_56003YF1j5-xCz4w-nrAXFLGCxOp6XD_RKSUaXuU8uRGuuQs2mtigqTvW9pPcJCYQCweGYXtYiepdZtDP-z-ao46Vh6N7nQc7E3LEkXKoieqXu7VIFd14-bvdptNxuOrmml59R_"/>
+</div>
+<div class="text-[10px] text-primary font-bold mb-1">SCREEN_33</div>
+<h4 class="font-serif font-bold text-on-surface">Event Details</h4>
+<p class="text-label-sm text-on-surface-variant leading-tight">Rich media and booking CTAs.</p>
+</div>
+<div class="hidden md:flex h-32 items-center text-primary-container"><span class="material-symbols-outlined">trending_flat</span></div>
+<!-- Screen Card 4 -->
+<div class="w-full md:w-64 bg-surface-container-high shadow-lg border-2 border-primary rounded-2xl p-4 shrink-0 scale-105">
+<div class="h-32 rounded-xl bg-primary mb-3 flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-on-primary">confirmation_number</span>
+</div>
+<div class="text-[10px] text-primary font-bold mb-1">SCREEN_17 / 36</div>
+<h4 class="font-serif font-bold text-on-surface">Pass &amp; Bookings</h4>
+<p class="text-label-sm text-on-surface-variant leading-tight">The Digital Pass for entry verification.</p>
+</div>
+</div>
+</section>
+<!-- Journey 3: Volunteer Management -->
+<section class="relative">
+<div class="flex items-center gap-3 mb-10">
+<span class="text-4xl">🥥</span>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary">03 Volunteer Management</h2>
+<p class="text-label-sm text-label-sm uppercase text-outline">Seva Marketplace &amp; Service</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-3xl border border-outline-variant shadow-sm relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-5 pointer-events-none">
+<span class="material-symbols-outlined text-[160px]">volunteer_activism</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 items-center">
+<div class="text-center group">
+<div class="w-16 h-16 bg-secondary-fixed rounded-full flex items-center justify-center mx-auto mb-4 group-hover:rotate-12 transition-transform">
+<span class="material-symbols-outlined text-on-secondary-fixed">storefront</span>
+</div>
+<span class="text-[10px] text-secondary font-bold block mb-1">SCREEN_46</span>
+<span class="font-serif font-bold block">Seva Market</span>
+</div>
+<div class="text-center group">
+<div class="w-16 h-16 bg-secondary-fixed rounded-full flex items-center justify-center mx-auto mb-4 group-hover:rotate-12 transition-transform">
+<span class="material-symbols-outlined text-on-secondary-fixed">edit_note</span>
+</div>
+<span class="text-[10px] text-secondary font-bold block mb-1">SCREEN_13</span>
+<span class="font-serif font-bold block">Application</span>
+</div>
+<div class="text-center group">
+<div class="w-16 h-16 bg-secondary-fixed rounded-full flex items-center justify-center mx-auto mb-4 group-hover:rotate-12 transition-transform">
+<span class="material-symbols-outlined text-on-secondary-fixed">dashboard</span>
+</div>
+<span class="text-[10px] text-secondary font-bold block mb-1">SCREEN_47</span>
+<span class="font-serif font-bold block">Admin Dashboard</span>
+</div>
+<div class="text-center group">
+<div class="w-16 h-16 bg-secondary-fixed rounded-full flex items-center justify-center mx-auto mb-4 group-hover:rotate-12 transition-transform">
+<span class="material-symbols-outlined text-on-secondary-fixed">account_box</span>
+</div>
+<span class="text-[10px] text-secondary font-bold block mb-1">SCREEN_8</span>
+<span class="font-serif font-bold block">My Seva Profile</span>
+</div>
+</div>
+<!-- Decorative Connective Line -->
+<div class="mt-8 h-1 w-full bg-gradient-to-r from-transparent via-secondary-fixed to-transparent rounded-full"></div>
+</div>
+</section>
+<!-- Journey 4: Admin OCR Flow -->
+<section class="relative">
+<div class="flex items-center gap-3 mb-10">
+<span class="text-4xl">🌼</span>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary">04 Admin OCR Flow</h2>
+<p class="text-label-sm text-label-sm uppercase text-outline">Digitization &amp; Verification</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<!-- Step 1 -->
+<div class="relative bg-white p-6 rounded-2xl border-l-4 border-primary shadow-sm hover:translate-y-[-4px] transition-transform">
+<div class="flex justify-between items-start mb-4">
+<span class="text-primary font-serif font-bold">01</span>
+<span class="text-[10px] bg-surface-container-high px-2 py-1 rounded">SCREEN_29</span>
+</div>
+<h5 class="font-bold mb-2">Admin Dashboard</h5>
+<p class="text-label-sm text-on-surface-variant">Portal for notice board digitization initiatives.</p>
+</div>
+<!-- Step 2 -->
+<div class="relative bg-white p-6 rounded-2xl border-l-4 border-primary shadow-sm hover:translate-y-[-4px] transition-transform">
+<div class="flex justify-between items-start mb-4">
+<span class="text-primary font-serif font-bold">02</span>
+<span class="text-[10px] bg-surface-container-high px-2 py-1 rounded">SCREEN_43</span>
+</div>
+<h5 class="font-bold mb-2">Scan Notice</h5>
+<p class="text-label-sm text-on-surface-variant">Camera interface capturing physical temple circulars.</p>
+</div>
+<!-- Step 3 -->
+<div class="relative bg-white p-6 rounded-2xl border-l-4 border-primary shadow-sm hover:translate-y-[-4px] transition-transform">
+<div class="flex justify-between items-start mb-4">
+<span class="text-primary font-serif font-bold">03</span>
+<span class="text-[10px] bg-surface-container-high px-2 py-1 rounded">SCREEN_19</span>
+</div>
+<h5 class="font-bold mb-2">Verify OCR</h5>
+<p class="text-label-sm text-on-surface-variant">Machine reading verification and field mapping.</p>
+</div>
+<!-- Step 4 -->
+<div class="relative bg-white p-6 rounded-2xl border-l-4 border-primary shadow-sm hover:translate-y-[-4px] transition-transform">
+<div class="flex justify-between items-start mb-4">
+<span class="text-primary font-serif font-bold">04</span>
+<span class="text-[10px] bg-surface-container-high px-2 py-1 rounded">SCREEN_45</span>
+</div>
+<h5 class="font-bold mb-2">Approval Queue</h5>
+<p class="text-label-sm text-on-surface-variant">Final validation before publishing to the Marketplace.</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Global Floating Action Anchor -->
+<div class="fixed bottom-10 right-10 flex flex-col items-end gap-3 z-50">
+<button class="bg-primary text-on-primary-container p-4 rounded-full shadow-2xl hover:scale-110 active:scale-95 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined">map</span>
+<span class="font-label-lg text-label-lg">Print Blueprint</span>
+</button>
+</div>
+<!-- Bottom Navigation Shell (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-white/95 dark:bg-stone-900/95 backdrop-blur-lg flex justify-around items-center px-4 pb-6 pt-3 z-50 rounded-t-3xl border-t border-orange-100 dark:border-stone-800 shadow-[0_-4px_12px_rgba(128,0,0,0.05)]">
+<div class="flex flex-col items-center justify-center bg-orange-100 dark:bg-orange-900/30 text-orange-900 dark:text-orange-100 rounded-2xl px-4 py-1.5">
+<span class="material-symbols-outlined">temple_hindu</span>
+<span class="font-serif text-[11px] font-medium">Explore</span>
+</div>
+<div class="flex flex-col items-center justify-center text-stone-500 dark:text-stone-400 px-4 py-1.5">
+<span class="material-symbols-outlined">auto_stories</span>
+<span class="font-serif text-[11px] font-medium">Rituals</span>
+</div>
+<div class="flex flex-col items-center justify-center text-stone-500 dark:text-stone-400 px-4 py-1.5">
+<span class="material-symbols-outlined">volunteer_activism</span>
+<span class="font-serif text-[11px] font-medium">Serve</span>
+</div>
+<div class="flex flex-col items-center justify-center text-stone-500 dark:text-stone-400 px-4 py-1.5">
+<span class="material-symbols-outlined">person</span>
+<span class="font-serif text-[11px] font-medium">Me</span>
+</div>
+</nav>
+</body></html>

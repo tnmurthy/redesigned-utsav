@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600;700&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#650000",
+                        "secondary-container": "#fe624e",
+                        "inverse-on-surface": "#f8efea",
+                        "on-primary-container": "#fffbff",
+                        "surface-dim": "#e1d8d4",
+                        "primary-fixed": "#ffdbc9",
+                        "on-tertiary-fixed": "#1e1b13",
+                        "tertiary-fixed-dim": "#cdc6b8",
+                        "surface-container-highest": "#e9e1dc",
+                        "surface-bright": "#fff8f5",
+                        "tertiary-container": "#797468",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#e9e1dc",
+                        "surface": "#fff8f5",
+                        "secondary": "#b22b1d",
+                        "on-tertiary-container": "#fffbff",
+                        "secondary-fixed-dim": "#ffb4a8",
+                        "surface-container": "#f5ece7",
+                        "on-surface": "#1e1b18",
+                        "primary": "#974400",
+                        "inverse-surface": "#34302c",
+                        "surface-container-low": "#fbf2ed",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#605c50",
+                        "on-secondary-fixed-variant": "#8f0f07",
+                        "outline": "#8a7266",
+                        "on-primary-fixed": "#321200",
+                        "inverse-primary": "#ffb68d",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed-dim": "#ffb68d",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#ddc1b3",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#564338",
+                        "on-error": "#ffffff",
+                        "background": "#fff8f5",
+                        "tertiary-fixed": "#e9e2d3",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#9a4600",
+                        "secondary-fixed": "#ffdad4",
+                        "on-background": "#1e1b18",
+                        "on-tertiary-fixed-variant": "#4b463c",
+                        "on-secondary-fixed": "#410000",
+                        "primary-container": "#bb5808",
+                        "on-primary-fixed-variant": "#763400",
+                        "surface-container-high": "#efe6e2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-margin": "20px",
+                        "stack-lg": "32px",
+                        "gutter": "16px",
+                        "stack-sm": "8px",
+                        "unit": "4px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Be Vietnam Pro"],
+                        "body-md": ["Be Vietnam Pro"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "label-lg": ["Be Vietnam Pro"],
+                        "headline-lg": ["Noto Serif"],
+                        "headline-sm": ["Noto Serif"],
+                        "headline-md": ["Noto Serif"],
+                        "label-sm": ["Be Vietnam Pro"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 16px;
+        }
+        .tonal-shift {
+            background: linear-gradient(180deg, rgba(255,248,245,0) 0%, rgba(245,236,231,1) 100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="bg-orange-50 dark:bg-stone-950 border-b border-orange-100 dark:border-stone-800 shadow-sm dark:shadow-none fixed top-0 w-full z-50 flex justify-between items-center px-5 py-3">
+<div class="flex items-center gap-3">
+<button class="transition-all active:scale-95 duration-200 text-orange-600 dark:text-orange-400">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-serif tracking-tight text-stone-900 dark:text-stone-100 text-xl font-bold text-orange-700 dark:text-orange-500">Sacred Seva</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-stone-500" data-icon="notifications">notifications</span>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-orange-200">
+<img alt="Admin Avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a mature temple administrator with a serene expression, wearing traditional cream-colored cotton garments. The lighting is soft and natural, coming from a high side angle, emphasizing a warm, light-mode aesthetic. The background is a blurred temple courtyard with stone carvings, maintaining a palette of soft oranges, creams, and earthy tones consistent with the sacred brand identity." src="https://lh3.googleusercontent.com/aida/ADBb0ui_7iwO6AR5-XJJmWD4GeNKGNWtV_b_QQF99QLcj_AKO6Qso1KZiROWPw6doOOOSsj6JJcF2Jt9BSvdRaNJTcwCQDq7lDtP1C2YQj9OVn5COsmUBhqFoxYxkUGOpK7x2v1Hwxr-z53rtpodsXaaC-lMGSHT__rXuliT_4mV2aNOXImrqqMsZ8oyh5HYTHYHLmGfyFG-5PVNz5Hu2lhRon4cQOdUyKGy-zIC2l0Hola_NRLooDP6qjQ9PtImnxDNJcvnE01JfQBg"/>
+</div>
+</div>
+</header>
+<main class="pt-20 px-container-margin max-w-7xl mx-auto mb-12">
+<!-- Dashboard Stats Section -->
+<section class="mb-stack-lg">
+<h2 class="font-headline-md text-headline-md text-primary mb-stack-md flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="dashboard_customize">dashboard_customize</span>
+                Admin Dashboard
+            </h2>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="bg-surface-container-low p-stack-md rounded-xl shadow-[0_4px_12px_rgba(128,0,0,0.05)] border border-orange-100/50">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-unit">Total Volunteers</p>
+<div class="flex items-end justify-between">
+<span class="font-headline-lg text-headline-lg text-primary">1,284</span>
+<span class="text-secondary font-label-lg">+12%</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-stack-md rounded-xl shadow-[0_4px_12px_rgba(128,0,0,0.05)] border border-orange-100/50">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-unit">Tasks Completed</p>
+<div class="flex items-end justify-between">
+<span class="font-headline-lg text-headline-lg text-primary">8,432</span>
+<span class="material-symbols-outlined text-secondary" data-icon="done_all">done_all</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-stack-md rounded-xl shadow-[0_4px_12_rgba(128,0,0,0.05)] border border-orange-100/50">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-unit">Active Missions</p>
+<div class="flex items-end justify-between">
+<span class="font-headline-lg text-headline-lg text-primary">24</span>
+<span class="material-symbols-outlined text-secondary" data-icon="temple_hindu">temple_hindu</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-stack-md rounded-xl shadow-[0_4px_12_rgba(128,0,0,0.05)] border border-orange-100/50">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-unit">Spirit Level</p>
+<div class="flex items-end justify-between">
+<span class="font-headline-lg text-headline-lg text-primary">High</span>
+<span class="material-symbols-outlined text-secondary" data-icon="auto_awesome">auto_awesome</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Bento Content -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Pending Applications (Left Column) -->
+<div class="lg:col-span-8 space-y-stack-lg">
+<div class="bg-white rounded-3xl p-stack-md shadow-[0_4px_12px_rgba(128,0,0,0.05)] border border-orange-100/20">
+<div class="flex items-center justify-between mb-stack-md px-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Pending Applications</h3>
+<button class="font-label-lg text-label-lg text-secondary flex items-center gap-1 hover:underline">
+                            View All <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<div class="space-y-stack-sm">
+<!-- Application Row 1 -->
+<div class="flex items-center justify-between p-stack-md hover:bg-surface-container-lowest rounded-2xl transition-colors border-b border-orange-100/10">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center text-primary font-bold">
+                                    RS
+                                </div>
+<div>
+<h4 class="font-label-lg text-label-lg">Rahul Sharma</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Applied for: Kitchen Seva (Annadanam)</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 border border-secondary text-secondary rounded-full font-label-lg text-label-lg hover:bg-secondary/5 transition-colors">Contact</button>
+<button class="px-4 py-2 bg-primary text-white rounded-full font-label-lg text-label-lg shadow-md hover:opacity-90 transition-opacity">Approve</button>
+</div>
+</div>
+<!-- Application Row 2 -->
+<div class="flex items-center justify-between p-stack-md hover:bg-surface-container-lowest rounded-2xl transition-colors border-b border-orange-100/10">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center text-primary font-bold">
+                                    PM
+                                </div>
+<div>
+<h4 class="font-label-lg text-label-lg">Priya Mukherji</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Applied for: Floral Decoration</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 border border-secondary text-secondary rounded-full font-label-lg text-label-lg hover:bg-secondary/5 transition-colors">Contact</button>
+<button class="px-4 py-2 bg-primary text-white rounded-full font-label-lg text-label-lg shadow-md hover:opacity-90 transition-opacity">Approve</button>
+</div>
+</div>
+<!-- Application Row 3 -->
+<div class="flex items-center justify-between p-stack-md hover:bg-surface-container-lowest rounded-2xl transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center text-primary font-bold">
+                                    AK
+                                </div>
+<div>
+<h4 class="font-label-lg text-label-lg">Arjun Kumar</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Applied for: Crowd Management</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 border border-secondary text-secondary rounded-full font-label-lg text-label-lg hover:bg-secondary/5 transition-colors">Contact</button>
+<button class="px-4 py-2 bg-primary text-white rounded-full font-label-lg text-label-lg shadow-md hover:opacity-90 transition-opacity">Approve</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Active Missions Banner -->
+<div class="relative h-64 rounded-3xl overflow-hidden shadow-xl group">
+<img alt="Mission Banner" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="An expansive panoramic view of a grand Indian temple complex during a festival. Thousands of devotees are gathered in organized lines, and volunteers in saffron sashes are visible assisting the crowd. The lighting is golden-hour warm, casting long shadows and creating a spiritual, vibrant atmosphere. The image uses a rich palette of deep oranges, sun-drenched yellows, and ancient stone greys, perfectly aligned with the digital reverence aesthetic." src="https://lh3.googleusercontent.com/aida/ADBb0uiNAhQhNxADjFl1BXf1XDjnnhl11mZSvwwYHOIgjII2Bi0rEkyPtATjqC1ES9h9qyDzS5ES1hlOmxPhSPpfLXA3dAcO2z335_F8ZavJetcTWabdQdHRbyYBJOpIaaf_moe3FpV09N5ziEsRKAUiLtYGg1pXnGxRNpwUCKFMujQWeetwGQ-8VNEYFR7NMf6kJkSZROW2ic2HadYycUcx6OFcEGKiNmmpuByd1180RpcJSbhaf0gYFpMmCGjyblAMew60mWrLn3f_"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-stack-lg">
+<span class="bg-secondary text-white px-3 py-1 rounded-full text-label-sm w-fit mb-stack-sm">Featured Mission</span>
+<h3 class="text-white font-headline-md text-headline-md">Maha Shivratri Crowd Support</h3>
+<p class="text-white/80 font-body-sm text-body-sm max-w-md">Join 200+ volunteers for the biggest event of the year. 45 spots remaining.</p>
+</div>
+</div>
+</div>
+<!-- Side Cards (Right Column) -->
+<div class="lg:col-span-4 space-y-stack-lg">
+<!-- Administrative Ritual Icons / Tools -->
+<div class="bg-surface-container p-stack-md rounded-3xl border border-orange-100/50">
+<h3 class="font-label-lg text-label-lg text-primary uppercase tracking-widest mb-stack-md">Admin Tools</h3>
+<div class="grid grid-cols-2 gap-stack-md">
+<button class="flex flex-col items-center gap-2 p-stack-md bg-white rounded-2xl hover:bg-orange-50 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-secondary" data-icon="fact_check" data-weight="fill" style="font-variation-settings: 'FILL' 1;">fact_check</span>
+<span class="font-label-sm text-label-sm text-on-surface">Audit Logs</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-stack-md bg-white rounded-2xl hover:bg-orange-50 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-secondary" data-icon="admin_panel_settings" data-weight="fill" style="font-variation-settings: 'FILL' 1;">admin_panel_settings</span>
+<span class="font-label-sm text-label-sm text-on-surface">Roles</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-stack-md bg-white rounded-2xl hover:bg-orange-50 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-secondary" data-icon="potted_plant" data-weight="fill" style="font-variation-settings: 'FILL' 1;">potted_plant</span>
+<span class="font-label-sm text-label-sm text-on-surface">Growth</span>
+</button>
+<button class="flex flex-col items-center gap-2 p-stack-md bg-white rounded-2xl hover:bg-orange-50 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-secondary" data-icon="storefront" data-weight="fill" style="font-variation-settings: 'FILL' 1;">storefront</span>
+<span class="font-label-sm text-label-sm text-on-surface">Inventory</span>
+</button>
+</div>
+</div>
+<!-- Active Sevaks Preview -->
+<div class="bg-white p-stack-md rounded-3xl shadow-[0_4px_12px_rgba(128,0,0,0.05)] border border-orange-100/20">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-stack-md">Active Sevaks</h3>
+<div class="space-y-stack-md">
+<div class="flex items-center gap-3">
+<img alt="Sevak" class="w-10 h-10 rounded-full object-cover" data-alt="A close-up portrait of a young male volunteer with a bright, welcoming smile, wearing a traditional saffron vest over a white kurta. He is standing in a brightly lit temple hallway with intricate pillars in the background. The style is modern yet deeply traditional, emphasizing a sense of selfless service and community. The color palette is rich with oranges, warm whites, and soft greys." src="https://lh3.googleusercontent.com/aida/ADBb0uhLK2CmBNXnCegHqURRUu0Y4iYBOvlo3pybWLQUmzvNUz7_bfnvElYmYSOCwevUnIdU21QfR6XfKjDX04eWtBRAeYT64PX2q98ok4w9GKNK9ju_GEXRntJOFEUsWFgaSysS_56003YF1j5-xCz4w-nrAXFLGCxOp6XD_RKSUaXuU8uRGuuQs2mtigqTvW9pPcJCYQCweGYXtYiepdZtDP-z-ao46Vh6N7nQc7E3LEkXKoieqXu7VIFd14-bvdptNxuOrmml59R_"/>
+<div>
+<h4 class="font-label-lg text-label-lg">Karan Sharma</h4>
+<p class="font-label-sm text-label-sm text-secondary">Level 4 • Lead Sevak</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<img alt="Sevak" class="w-10 h-10 rounded-full object-cover" data-alt="A portrait of a female volunteer focused on arranging marigold garlands inside a sacred space. She is wearing a simple, elegant cotton saree in earthy tones. The lighting is focused and soft, highlighting the textures of the flowers and the fabric. The overall mood is quiet and meditative, reflecting the 'Digital Reverence' brand identity with its focus on ritualistic beauty and authenticity." src="https://lh3.googleusercontent.com/aida/ADBb0ujLUxjQqX52gx2Ci7IpEuwJ4IMqZ_QhbjktYxWPUh8ZtY2o5FgJ76c4FdKkUlG0yGL-T0oeJbXUfNJLP8QAtH9aO_UMGKh1JJP8aaZ1fL8uGJNe0TjdLwA0baHzdBclzZggE5jO9UL3_cWtj9VBJgolyc2MeQLVBCGzC3cKukL0LLYFSlZ9uwXlE9oX8sNHcVTkoVprgQJK76aqdfncqITe9vvcSa_0Qq71knLemVaQMk-PR3W97HLkWoaKQnvlqKzWXtV-mrhp"/>
+<div>
+<h4 class="font-label-lg text-label-lg">Anjali Devi</h4>
+<p class="font-label-sm text-label-sm text-secondary">Level 2 • Flower Seva</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-stack-md py-3 border border-orange-200 rounded-2xl font-label-lg text-label-lg text-primary hover:bg-orange-50 transition-colors">
+                        Manage All Sevaks
+                    </button>
+</div>
+</div>
+</div>
+<!-- Missions List (Horizontal Scroll / Grid) -->
+<section class="mt-stack-lg">
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-stack-md">All Missions</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="bg-white p-stack-md rounded-3xl border border-orange-100/30 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between mb-stack-sm">
+<span class="material-symbols-outlined text-primary" data-icon="volunteer_activism">volunteer_activism</span>
+<span class="text-label-sm text-green-600 bg-green-50 px-2 py-0.5 rounded-full">Ongoing</span>
+</div>
+<h4 class="font-label-lg text-label-lg mb-unit">Daily Annadanam</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-stack-md">Food distribution for 500+ visitors daily.</p>
+<div class="flex items-center justify-between text-label-sm">
+<span class="text-on-surface-variant">12 Active</span>
+<span class="text-primary font-semibold">Admin: Rahul</span>
+</div>
+</div>
+<div class="bg-white p-stack-md rounded-3xl border border-orange-100/30 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between mb-stack-sm">
+<span class="material-symbols-outlined text-primary" data-icon="assignment_ind">assignment_ind</span>
+<span class="text-label-sm text-orange-600 bg-orange-50 px-2 py-0.5 rounded-full">Recruiting</span>
+</div>
+<h4 class="font-label-lg text-label-lg mb-unit">Library Digitization</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-stack-md">Preserving ancient manuscripts digitally.</p>
+<div class="flex items-center justify-between text-label-sm">
+<span class="text-on-surface-variant">3 Active</span>
+<span class="text-primary font-semibold">Admin: Meera</span>
+</div>
+</div>
+<div class="bg-white p-stack-md rounded-3xl border border-orange-100/30 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between mb-stack-sm">
+<span class="material-symbols-outlined text-primary" data-icon="military_tech">military_tech</span>
+<span class="text-label-sm text-stone-500 bg-stone-50 px-2 py-0.5 rounded-full">Draft</span>
+</div>
+<h4 class="font-label-lg text-label-lg mb-unit">Heritage Walk</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-stack-md">Guided spiritual tours of the mandapa.</p>
+<div class="flex items-center justify-between text-label-sm">
+<span class="text-on-surface-variant">0 Active</span>
+<span class="text-primary font-semibold">Admin: Staff</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- NavigationDrawer Overlay (Hidden by default, structure for implementation) -->
+<div class="hidden fixed inset-0 z-[60]" id="drawer">
+<div class="absolute inset-0 bg-on-surface/20 backdrop-blur-sm"></div>
+<aside class="bg-orange-50 dark:bg-stone-950 h-full w-80 rounded-r-3xl shadow-2xl relative flex flex-col py-8 overflow-y-auto">
+<div class="px-6 mb-8 flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden">
+<img alt="Volunteer Avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a mature temple administrator with a serene expression, wearing traditional cream-colored cotton garments." src="https://lh3.googleusercontent.com/aida/ADBb0ui_7iwO6AR5-XJJmWD4GeNKGNWtV_b_QQF99QLcj_AKO6Qso1KZiROWPw6doOOOSsj6JJcF2Jt9BSvdRaNJTcwCQDq7lDtP1C2YQj9OVn5COsmUBhqFoxYxkUGOpK7x2v1Hwxr-z53rtpodsXaaC-lMGSHT__rXuliT_4mV2aNOXImrqqMsZ8oyh5HYTHYHLmGfyFG-5PVNz5Hu2lhRon4cQOdUyKGy-zIC2l0Hola_NRLooDP6qjQ9PtImnxDNJcvnE01JfQBg"/>
+</div>
+<div>
+<h2 class="font-serif text-stone-800 dark:text-stone-200 font-bold">Karan Sharma</h2>
+<p class="text-sm text-stone-500">Dedicated Sevak • Level 4</p>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-2">
+<a class="flex items-center gap-4 px-4 py-3 bg-orange-200/50 dark:bg-stone-800 text-red-900 dark:text-red-300 font-bold rounded-2xl transition-colors duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+                    Admin Controls
+                </a>
+<a class="flex items-center gap-4 px-4 py-3 text-stone-600 dark:text-stone-400 hover:bg-orange-100 dark:hover:bg-stone-900 rounded-2xl transition-colors duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="temple_hindu">temple_hindu</span>
+                    Volunteer Portal
+                </a>
+<a class="flex items-center gap-4 px-4 py-3 text-stone-600 dark:text-stone-400 hover:bg-orange-100 dark:hover:bg-stone-900 rounded-2xl transition-colors duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="storefront">storefront</span>
+                    Task Marketplace
+                </a>
+<a class="flex items-center gap-4 px-4 py-3 text-stone-600 dark:text-stone-400 hover:bg-orange-100 dark:hover:bg-stone-900 rounded-2xl transition-colors duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+                    Application Status
+                </a>
+<a class="flex items-center gap-4 px-4 py-3 text-stone-600 dark:text-stone-400 hover:bg-orange-100 dark:hover:bg-stone-900 rounded-2xl transition-colors duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="potted_plant">potted_plant</span>
+                    Spiritual Profile
+                </a>
+</nav>
+</aside>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-white/90 dark:bg-stone-900/95 backdrop-blur-md rounded-t-3xl border-t border-orange-100/30 shadow-[0_-4px_12px_rgba(128,0,0,0.05)] md:hidden">
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 px-3 py-1.5 hover:text-orange-500" href="#">
+<span class="material-symbols-outlined" data-icon="volunteer_activism">volunteer_activism</span>
+<span class="font-serif text-[11px] font-semibold uppercase tracking-wider mt-1">Missions</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 px-3 py-1.5 hover:text-orange-500" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_ind">assignment_ind</span>
+<span class="font-serif text-[11px] font-semibold uppercase tracking-wider mt-1">My Seva</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-orange-100 dark:bg-orange-900/30 text-orange-800 dark:text-orange-200 rounded-2xl px-3 py-1.5 scale-105 transition-transform ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard_customize">dashboard_customize</span>
+<span class="font-serif text-[11px] font-semibold uppercase tracking-wider mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 px-3 py-1.5 hover:text-orange-500" href="#">
+<span class="material-symbols-outlined" data-icon="military_tech">military_tech</span>
+<span class="font-serif text-[11px] font-semibold uppercase tracking-wider mt-1">Badge</span>
+</a>
+</nav>
+<!-- Optional FAB (Only for main screens) -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center z-40 transition-transform active:scale-95 md:bottom-8">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+</body></html>

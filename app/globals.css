@@ -1,45 +1,81 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-saffron: #FF9933;
-  --color-brand-maroon: #800000;
-  --color-brand-gold: #FFD700;
+  /* Brand Colors - Sacred Marketplace */
+  --color-primary: #974400;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #bb5808;
+  --color-on-primary-container: #fffbff;
   
-  --font-inter: "Inter", sans-serif;
+  --color-secondary: #b22b1d;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #fe624e;
+  --color-on-secondary-container: #650000;
+  
+  --color-tertiary: #605c50;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #797468;
+  --color-on-tertiary-container: #fffbff;
+  
+  --color-surface: #fff8f5;
+  --color-surface-dim: #e1d8d4;
+  --color-surface-bright: #fff8f5;
+  --color-on-surface: #1e1b18;
+  --color-on-surface-variant: #564338;
+  --color-outline: #8a7266;
+  --color-outline-variant: #ddc1b3;
+  
+  /* Legacy/Alias support for existing components */
+  --color-brand-saffron: var(--color-primary);
+  --color-brand-maroon: var(--color-secondary);
+
+  /* Typography */
+  --font-serif: "Noto Serif", serif;
+  --font-sans: "Be Vietnam Pro", sans-serif;
+  
+  /* Corner Radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
+  
+  /* Shadows */
+  --shadow-level-1: 0px 4px 12px rgba(128, 0, 0, 0.05);
+  --shadow-level-2: 0px 8px 24px rgba(128, 0, 0, 0.1);
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fff8f5;
+  --foreground: #1e1b18;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #1e1b18;
+    --foreground: #fff8f5;
   }
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: var(--font-inter);
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
 }
 
 .glass {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.glass-dark {
-  background: rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 248, 245, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(138, 114, 102, 0.2);
 }
 
 .premium-shadow {
-  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.1), 0 4px 10px -5px rgba(0, 0, 0, 0.04);
+  box-shadow: var(--shadow-level-2);
 }
 
 .hide-scrollbar::-webkit-scrollbar {

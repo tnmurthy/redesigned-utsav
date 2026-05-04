@@ -125,29 +125,29 @@ export default function MapViewPage() {
   }, [map.current]);
 
   return (
-    <div className="flex flex-col h-full bg-white relative overflow-hidden font-inter">
+    <div className="flex flex-col h-full bg-surface relative overflow-hidden font-sans">
       
       {/* Search Overlay */}
       <div className="absolute top-12 left-6 right-6 z-20 space-y-4">
         <div className="flex gap-3 items-center">
-           <Link href="/" className="p-3.5 rounded-2xl bg-white shadow-xl text-gray-400">
+           <Link href="/" className="p-3.5 rounded-2xl bg-surface-bright shadow-level-2 text-on-surface-variant/40">
              <ChevronLeft className="w-5 h-5" />
            </Link>
-           <h2 className="flex-1 text-center font-black text-gray-900 text-base font-outfit pr-10">Find Temples</h2>
+           <h2 className="flex-1 text-center font-serif font-bold text-on-surface text-lg pr-10">Find Temples</h2>
         </div>
         
         <div className="flex gap-3">
-           <div className="flex-1 bg-white shadow-xl rounded-2xl px-5 py-3.5 flex items-center gap-3">
-              <Search className="w-5 h-5 text-gray-400" />
+           <div className="flex-1 bg-surface-bright shadow-level-2 rounded-2xl px-5 py-3.5 flex items-center gap-3">
+              <Search className="w-5 h-5 text-on-surface-variant/40" />
               <input 
                 type="text" 
                 placeholder="Search filters" 
-                className="flex-1 bg-transparent border-none outline-none text-sm font-bold text-gray-700 placeholder-gray-300"
+                className="flex-1 bg-transparent border-none outline-none text-sm font-semibold text-on-surface placeholder-on-surface-variant/20"
               />
-              <SlidersHorizontal className="w-4 h-4 text-gray-300" />
+              <SlidersHorizontal className="w-4 h-4 text-on-surface-variant/20" />
            </div>
-           <button className="bg-brand-maroon p-4 rounded-2xl shadow-xl shadow-brand-maroon/30 text-white flex items-center justify-center">
-              <RefreshCw className={`w-5 h-5 ${scanning ? 'animate-spin' : ''}`} onClick={handleScanArea} />
+           <button className="bg-secondary p-4 rounded-2xl shadow-level-2 text-on-secondary flex items-center justify-center active:scale-95 transition-all" onClick={handleScanArea}>
+              <RefreshCw className={`w-5 h-5 ${scanning ? 'animate-spin' : ''}`} />
            </button>
         </div>
       </div>
@@ -160,10 +160,10 @@ export default function MapViewPage() {
         <button 
           onClick={handleScanArea}
           disabled={scanning}
-          className="absolute top-44 left-1/2 -translate-x-1/2 px-6 py-3 bg-white shadow-2xl rounded-full border border-brand-saffron/20 flex items-center gap-2 group active:scale-95 transition-all z-10"
+          className="absolute top-44 left-1/2 -translate-x-1/2 px-6 py-3 bg-surface-bright shadow-level-2 rounded-full border border-primary/10 flex items-center gap-2 group active:scale-95 transition-all z-10"
         >
-          <div className={`w-2 h-2 rounded-full ${scanning ? 'bg-brand-saffron animate-ping' : 'bg-brand-saffron'}`}></div>
-          <span className="text-[10px] font-black text-gray-600 uppercase tracking-widest">
+          <div className={`w-2 h-2 rounded-full ${scanning ? 'bg-primary animate-ping' : 'bg-primary'}`}></div>
+          <span className="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest font-sans">
             {scanning ? 'Scanning Area...' : 'Scan This Area'}
           </span>
         </button>
@@ -179,20 +179,20 @@ export default function MapViewPage() {
               });
             }
           }}
-          className="absolute bottom-80 right-6 p-4 rounded-2xl bg-white shadow-xl text-brand-maroon border border-gray-100 active:scale-95 transition-all z-10"
+          className="absolute bottom-80 right-6 p-4 rounded-2xl bg-surface-bright shadow-level-2 text-secondary border border-outline/5 active:scale-95 transition-all z-10"
         >
            <Navigation className="w-5 h-5" />
         </button>
       </div>
 
       {/* Temple Card Bottom Sheet Overlay */}
-      <div className={`absolute bottom-0 w-full p-6 bg-white rounded-t-[3rem] shadow-[0_-20px_60px_rgba(0,0,0,0.1)] z-30 pb-safe transition-transform duration-500 ${selectedTemple ? 'translate-y-0' : 'translate-y-full'}`}>
-         <div className="w-12 h-1.5 bg-gray-100 rounded-full mx-auto mb-6 cursor-pointer" onClick={() => setSelectedTemple(null)}></div>
+      <div className={`absolute bottom-0 w-full p-6 bg-surface-bright rounded-t-[2.5rem] shadow-level-2 z-30 pb-safe transition-transform duration-500 ${selectedTemple ? 'translate-y-0' : 'translate-y-full'}`}>
+         <div className="w-12 h-1.5 bg-outline/10 rounded-full mx-auto mb-6 cursor-pointer" onClick={() => setSelectedTemple(null)}></div>
          
          {selectedTemple && (
            <>
             <div className="flex gap-4 mb-6">
-                <div className="w-24 h-24 rounded-3xl overflow-hidden bg-gray-100 flex-shrink-0 shadow-inner">
+                <div className="w-24 h-24 rounded-2xl overflow-hidden bg-surface-dim flex-shrink-0 shadow-inner">
                   <img 
                     src={selectedTemple.images?.[0]?.image || "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&q=80&w=200"}
                     alt={selectedTemple.name}
@@ -201,31 +201,31 @@ export default function MapViewPage() {
                 </div>
                 <div className="flex-1 flex flex-col justify-center">
                   <div className="flex items-center gap-2 mb-0.5">
-                    <h4 className="font-black text-gray-900 text-lg font-outfit">{selectedTemple.name}</h4>
+                    <h4 className="font-serif font-bold text-on-surface text-lg leading-tight">{selectedTemple.name}</h4>
                     {selectedTemple.isExternal && (
-                      <span className="px-2 py-0.5 bg-brand-saffron/10 text-brand-saffron text-[8px] font-black uppercase rounded-md tracking-tighter">OSM Discovery</span>
+                      <span className="px-2 py-0.5 bg-primary/10 text-primary text-[8px] font-bold uppercase rounded-md tracking-tighter">OSM Discovery</span>
                     )}
                   </div>
-                  <p className="text-xs font-bold text-gray-400 mb-2 uppercase tracking-tighter">
+                  <p className="text-[11px] font-semibold text-on-surface-variant mb-2 uppercase tracking-tight">
                     {selectedTemple.primary_deity || selectedTemple.deity || 'Sacred Temple'} • {selectedTemple.city || selectedTemple.addr_city || 'India'}
                   </p>
                   <div className="flex gap-0.5">
-                      {[1,2,3,4,5].map(i => <Star key={i} className="w-3.5 h-3.5 text-yellow-500 fill-yellow-500" />)}
+                      {[1,2,3,4,5].map(i => <Star key={i} className="w-3.5 h-3.5 text-primary fill-primary" />)}
                   </div>
                 </div>
             </div>
 
             <div className="flex gap-4">
                 {selectedTemple.isExternal ? (
-                  <button className="flex-1 py-4 rounded-2xl bg-brand-saffron text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-brand-saffron/30 active:scale-[0.98] transition-all">
+                  <button className="flex-1 py-4 rounded-full bg-primary text-on-primary font-bold text-xs uppercase tracking-widest shadow-level-1 active:scale-[0.98] transition-all">
                     Register Temple
                   </button>
                 ) : (
                   <>
-                    <Link href={`/temples/${selectedTemple.id}`} className="flex-1 py-4 rounded-2xl border-2 border-brand-maroon text-brand-maroon font-black text-xs uppercase tracking-widest active:scale-[0.98] transition-all text-center">
+                    <Link href={`/temples/${selectedTemple.id}`} className="flex-1 py-4 rounded-full border-2 border-secondary text-secondary font-bold text-xs uppercase tracking-widest active:scale-[0.98] transition-all text-center">
                       View Details
                     </Link>
-                    <Link href={`/bookings?temple=${selectedTemple.id}`} className="flex-1 py-4 rounded-2xl bg-brand-maroon text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-brand-maroon/30 active:scale-[0.98] transition-all text-center">
+                    <Link href={`/bookings?temple=${selectedTemple.id}`} className="flex-1 py-4 rounded-full bg-secondary text-on-secondary font-bold text-xs uppercase tracking-widest shadow-level-1 active:scale-[0.98] transition-all text-center">
                       Book Seva
                     </Link>
                   </>

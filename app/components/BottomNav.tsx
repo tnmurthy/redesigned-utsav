@@ -19,8 +19,8 @@ export default function BottomNav() {
   if (pathname === '/login' || pathname?.startsWith('/onboarding')) return null;
 
   return (
-    <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white/90 backdrop-blur-xl border-t border-gray-100 z-50 pb-safe">
-      <div className="flex items-center justify-around px-2 py-2">
+    <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-surface/95 backdrop-blur-xl border-t border-outline/10 z-50 pb-safe shadow-level-2">
+      <div className="flex items-center justify-around px-4 py-3">
         {NAV_ITEMS.map(({ href, icon: Icon, label }) => {
           const isActive = pathname === href || (href !== '/' && pathname?.startsWith(href));
           return (
@@ -28,25 +28,25 @@ export default function BottomNav() {
               key={href}
               href={href}
               className={`
-                flex flex-col items-center gap-1 px-4 py-2 rounded-2xl transition-all duration-300
+                flex flex-col items-center gap-1.5 transition-all duration-300
                 ${isActive
-                  ? 'text-brand-maroon'
-                  : 'text-gray-300 hover:text-gray-500'
+                  ? 'text-primary'
+                  : 'text-on-surface-variant/40 hover:text-on-surface-variant'
                 }
               `}
             >
               <div className={`
-                p-2 rounded-2xl transition-all duration-300
+                p-2 rounded-full transition-all duration-300
                 ${isActive
-                  ? 'bg-brand-maroon/10 shadow-sm'
-                  : ''
+                  ? 'bg-primary/10 shadow-level-1'
+                  : 'hover:bg-on-surface-variant/5'
                 }
               `}>
-                <Icon className={`w-5 h-5 transition-all ${isActive ? 'stroke-[2.5px]' : 'stroke-[1.5px]'}`} />
+                <Icon className={`w-5 h-5 transition-all ${isActive ? 'stroke-[2.5px]' : 'stroke-[2px]'}`} />
               </div>
               <span className={`
-                text-[9px] font-black uppercase tracking-[0.15em] transition-all
-                ${isActive ? 'text-brand-maroon' : 'text-gray-300'}
+                text-[10px] font-semibold uppercase tracking-[0.05em] transition-all font-sans
+                ${isActive ? 'text-primary' : 'text-on-surface-variant/40'}
               `}>
                 {label}
               </span>

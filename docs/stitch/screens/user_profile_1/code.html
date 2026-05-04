@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#efe6e2",
+                    "secondary-container": "#fe624e",
+                    "primary-fixed": "#ffdbc9",
+                    "surface-dim": "#e1d8d4",
+                    "on-surface": "#1e1b18",
+                    "on-tertiary-fixed": "#1e1b13",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed": "#321200",
+                    "surface-container-highest": "#e9e1dc",
+                    "on-tertiary-container": "#fffbff",
+                    "error-container": "#ffdad6",
+                    "surface-container": "#f5ece7",
+                    "primary": "#974400",
+                    "on-primary-container": "#fffbff",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-container": "#650000",
+                    "on-primary-fixed-variant": "#763400",
+                    "on-error-container": "#93000a",
+                    "tertiary-container": "#797468",
+                    "surface-variant": "#e9e1dc",
+                    "tertiary-fixed-dim": "#cdc6b8",
+                    "primary-fixed-dim": "#ffb68d",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#ffb4a8",
+                    "inverse-surface": "#34302c",
+                    "secondary": "#b22b1d",
+                    "surface-tint": "#9a4600",
+                    "inverse-on-surface": "#f8efea",
+                    "on-surface-variant": "#564338",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed": "#e9e2d3",
+                    "on-tertiary-fixed-variant": "#4b463c",
+                    "outline-variant": "#ddc1b3",
+                    "outline": "#8a7266",
+                    "inverse-primary": "#ffb68d",
+                    "background": "#fff8f5",
+                    "tertiary": "#605c50",
+                    "secondary-fixed": "#ffdad4",
+                    "primary-container": "#bb5808",
+                    "surface-container-low": "#fbf2ed",
+                    "on-secondary-fixed-variant": "#8f0f07",
+                    "surface": "#fff8f5",
+                    "surface-bright": "#fff8f5",
+                    "on-secondary-fixed": "#410000",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-background": "#1e1b18"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "gutter": "16px",
+                    "container-margin": "20px",
+                    "stack-lg": "32px",
+                    "stack-sm": "8px",
+                    "stack-md": "16px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Noto Serif"],
+                    "label-sm": ["Be Vietnam Pro"],
+                    "label-lg": ["Be Vietnam Pro"],
+                    "body-lg": ["Be Vietnam Pro"],
+                    "body-md": ["Be Vietnam Pro"],
+                    "headline-md": ["Noto Serif"],
+                    "headline-sm": ["Noto Serif"],
+                    "body-sm": ["Be Vietnam Pro"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #FFFDF5;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-5 h-16 sticky top-0 z-50 bg-[#FFFDF5] dark:bg-stone-950 border-b border-[#800000]/10 dark:border-white/10 shadow-[0_4px_12px_rgba(128,0,0,0.05)]">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-[#D2691E]/5 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-[#D2691E]" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-noto-serif text-xl font-bold text-[#800000] dark:text-[#FFD700]">Digital Sanctuary</h1>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-[#D2691E]/5 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-[#D2691E]" data-icon="settings">settings</span>
+</button>
+</header>
+<main class="px-container-margin pt-stack-lg">
+<!-- User Profile Section -->
+<section class="flex flex-col items-center mb-stack-lg">
+<div class="relative mb-stack-md">
+<div class="w-28 h-28 rounded-full border-4 border-primary/20 p-1">
+<img alt="Arjun Sharma profile" class="w-full h-full rounded-full object-cover" data-alt="A close-up portrait of a serene young man with a slight smile, representing a modern devotee. He is set against a soft-focus background of a traditional Indian temple corridor with warm, golden hour sunlight filtering through. The lighting is high-key and natural, emphasizing a calm and spiritual mood in a contemporary light-mode UI style with warm saffron and cream tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPF4ctF_XOEGiJucOy7OPWUU5_6RAOkMEzviFc9ynTXN-wvW_-sUPZts6j_XgSBwGdgDUpAi46pyhmQY2oi8yw59XeJ4AZAKwEEsGwah3JXEG9-SHETOLkXw2AZJ7A8v1le8mOszXAnwnb8DzpBLFD8Ud4Fashayvk0nN4bPKBvwwnzhGnl6jrjVYB7fwzrneoG5C90dTG6CbXRLh2VZn30uqkVzJezsyj06JtHp5cMSQVyIfW8j-Uybx-JwinfoBLnQAk6A4LwA"/>
+</div>
+<div class="absolute bottom-1 right-1 bg-primary text-white p-1.5 rounded-full shadow-md border-2 border-background">
+<span class="material-symbols-outlined text-[16px]" data-icon="verified" data-weight="fill" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<h2 class="font-headline-md text-on-surface text-center">Arjun Sharma <span class="text-3xl align-middle ml-2">🙏</span></h2>
+<div class="flex items-center gap-1 text-[#D2691E]">
+<span class="material-symbols-outlined text-[18px]" data-icon="location_on">location_on</span>
+<span class="font-label-lg">Madurai, Tamil Nadu</span>
+</div>
+</section>
+<!-- Profile Stats -->
+<section class="bg-surface-container-low rounded-xl p-stack-md flex justify-between items-center mb-stack-lg shadow-[0_4px_12px_rgba(128,0,0,0.05)] border border-primary/5">
+<div class="flex flex-col items-center flex-1 border-r border-primary/10"><span class="text-2xl mb-1">🪷</span>
+<span class="font-headline-sm text-primary">12</span>
+<span class="font-label-sm text-on-surface-variant text-center leading-tight">Sevas Done</span>
+</div>
+<div class="flex flex-col items-center flex-1 border-r border-primary/10"><span class="text-2xl mb-1">🪷</span>
+<span class="font-headline-sm text-primary">3</span>
+<span class="font-label-sm text-on-surface-variant text-center leading-tight">Saved Temples</span>
+</div>
+<div class="flex flex-col items-center flex-1"><span class="text-2xl mb-1">🪷</span>
+<span class="font-headline-sm text-primary">2400</span>
+<span class="font-label-sm text-on-surface-variant text-center leading-tight">Karma Points</span>
+</div>
+</section>
+<!-- Action List -->
+<section class="space-y-unit flex flex-col mb-stack-lg">
+<a class="group flex items-center justify-between p-4 bg-white/50 rounded-lg hover:bg-primary/5 transition-colors duration-200" href="#">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary"><span class="text-2xl">🥥</span></div>
+<span class="font-label-lg text-on-surface">My Bookings</span>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</a>
+<div class="h-px bg-primary/5 mx-4"></div>
+<a class="group flex items-center justify-between p-4 bg-white/50 rounded-lg hover:bg-primary/5 transition-colors duration-200" href="#">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary"><span class="text-2xl">🌼</span></div>
+<span class="font-label-lg text-on-surface">Payment Methods</span>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</a>
+<div class="h-px bg-primary/5 mx-4"></div>
+<a class="group flex items-center justify-between p-4 bg-white/50 rounded-lg hover:bg-primary/5 transition-colors duration-200" href="#">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary"><span class="text-2xl">🥥</span></div>
+<span class="font-label-lg text-on-surface">Donation History</span>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</a>
+<div class="h-px bg-primary/5 mx-4"></div>
+<a class="group flex items-center justify-between p-4 bg-white/50 rounded-lg hover:bg-primary/5 transition-colors duration-200" href="#">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary"><span class="text-2xl">🌼</span></div>
+<span class="font-label-lg text-on-surface">Language Preference</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="font-body-sm text-outline">English</span>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</div>
+</a>
+<div class="h-px bg-primary/5 mx-4"></div>
+<a class="group flex items-center justify-between p-4 bg-white/50 rounded-lg hover:bg-primary/5 transition-colors duration-200" href="#">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary"><span class="text-2xl">🥥</span></div>
+<span class="font-label-lg text-on-surface">Help &amp; Support</span>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</a>
+</section>
+<!-- Logout Button -->
+<button class="w-full py-4 rounded-full border border-secondary text-secondary font-label-lg flex items-center justify-center gap-2 mb-stack-lg active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined text-[20px]" data-icon="logout">logout</span>
+            Logout
+        </button>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full h-20 z-50 flex justify-around items-center px-4 pb-safe bg-[#FFFDF5]/90 dark:bg-stone-950/90 backdrop-blur-md border-t border-[#800000]/10 dark:border-white/10 shadow-[0_-4px_12px_rgba(128,0,0,0.05)] rounded-t-lg">
+<div class="flex flex-col items-center justify-center text-[#800000]/50 dark:text-stone-500 hover:text-[#D2691E] active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-noto-serif text-[10px] font-medium uppercase tracking-widest">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#800000]/50 dark:text-stone-500 hover:text-[#D2691E] active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined" data-icon="temple_hindu">temple_hindu</span>
+<span class="font-noto-serif text-[10px] font-medium uppercase tracking-widest">Discovery</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#800000]/50 dark:text-stone-500 hover:text-[#D2691E] active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-noto-serif text-[10px] font-medium uppercase tracking-widest">My Sevas</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#D2691E] dark:text-[#FFD700] bg-[#D2691E]/10 rounded-xl px-3 py-1 active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined" data-icon="person" data-weight="fill" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-noto-serif text-[10px] font-medium uppercase tracking-widest">Profile</span>
+</div>
+</nav>
+</body></html>

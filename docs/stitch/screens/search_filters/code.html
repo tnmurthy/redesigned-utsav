@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sacred Marketplace - Advanced Search</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&amp;family=Noto+Serif:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#bb5808",
+                        "primary-fixed": "#ffdbc9",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#fffbff",
+                        "on-error-container": "#93000a",
+                        "on-background": "#1e1b18",
+                        "tertiary-fixed-dim": "#cdc6b8",
+                        "outline": "#8a7266",
+                        "primary-fixed-dim": "#ffb68d",
+                        "on-tertiary-container": "#fffbff",
+                        "on-primary-fixed-variant": "#763400",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#564338",
+                        "secondary-fixed-dim": "#ffb4a8",
+                        "on-secondary-fixed-variant": "#8f0f07",
+                        "on-secondary-container": "#650000",
+                        "tertiary": "#605c50",
+                        "surface-container-highest": "#e9e1dc",
+                        "surface-container-high": "#efe6e2",
+                        "on-surface": "#1e1b18",
+                        "on-tertiary-fixed": "#1e1b13",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#4b463c",
+                        "surface-container": "#f5ece7",
+                        "secondary-fixed": "#ffdad4",
+                        "inverse-on-surface": "#f8efea",
+                        "surface-tint": "#9a4600",
+                        "surface-container-low": "#fbf2ed",
+                        "on-secondary-fixed": "#410000",
+                        "inverse-primary": "#ffb68d",
+                        "surface-variant": "#e9e1dc",
+                        "primary": "#974400",
+                        "tertiary-fixed": "#e9e2d3",
+                        "surface-bright": "#fff8f5",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#e1d8d4",
+                        "outline-variant": "#ddc1b3",
+                        "surface": "#fff8f5",
+                        "tertiary-container": "#797468",
+                        "secondary": "#b22b1d",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#fe624e",
+                        "background": "#fff8f5",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#321200",
+                        "inverse-surface": "#34302c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "unit": "4px",
+                        "stack-lg": "32px",
+                        "gutter": "16px",
+                        "container-margin": "20px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Be Vietnam Pro"],
+                        "headline-md": ["Noto Serif"],
+                        "body-sm": ["Be Vietnam Pro"],
+                        "body-md": ["Be Vietnam Pro"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "label-lg": ["Be Vietnam Pro"],
+                        "headline-sm": ["Noto Serif"],
+                        "headline-lg": ["Noto Serif"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .ritual-emoji {
+            filter: drop-shadow(0 2px 4px rgba(128, 0, 0, 0.1));
+        }
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased mb-24">
+<!-- Top App Bar -->
+<header class="bg-stone-50/90 dark:bg-stone-950/90 backdrop-blur-md border-b border-stone-200/50 dark:border-stone-800/50 shadow-sm fixed top-0 z-50 w-full px-5 py-3 flex justify-between items-center">
+<div class="flex items-center gap-3">
+<button class="active:scale-95 transition-transform text-orange-600 dark:text-orange-400">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="text-xl font-serif font-bold text-orange-700 dark:text-orange-300">Sacred Marketplace</h1>
+</div>
+<button class="active:scale-95 transition-transform text-orange-600 dark:text-orange-400">
+<span class="material-symbols-outlined" data-icon="tune">tune</span>
+</button>
+</header>
+<main class="pt-20 px-container-margin space-y-stack-lg">
+<!-- Search Section -->
+<section class="space-y-stack-md">
+<div class="relative group">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-orange-600 material-symbols-outlined" data-icon="search">search</span>
+<input class="w-full pl-12 pr-4 py-4 rounded-full bg-surface-container-low border-none shadow-[0_4px_12px_rgba(128,0,0,0.05)] focus:ring-2 focus:ring-primary text-on-surface font-body-md placeholder:text-stone-400 transition-all" placeholder="Search rituals, temples, or deities..." type="text"/>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-4 py-1.5 rounded-full bg-orange-100 text-primary font-label-lg text-label-sm border border-orange-200">🪔 Morning Pooja</span>
+<span class="px-4 py-1.5 rounded-full bg-stone-100 text-stone-600 font-label-lg text-label-sm border border-stone-200">🔔 Near Me</span>
+<span class="px-4 py-1.5 rounded-full bg-stone-100 text-stone-600 font-label-lg text-label-sm border border-stone-200">🕉️ Ganesha</span>
+</div>
+</section>
+<!-- Filters Section -->
+<section class="space-y-stack-md">
+<div class="flex justify-between items-end">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Refine Rituals</h2>
+<span class="text-label-sm font-label-sm text-primary uppercase tracking-widest">342 results</span>
+</div>
+<!-- Deity Category -->
+<div class="space-y-stack-sm">
+<label class="font-label-lg text-label-lg text-stone-500 uppercase tracking-widest">Select Deity</label>
+<div class="flex gap-gutter overflow-x-auto pb-4 -mx-container-margin px-container-margin">
+<div class="flex-shrink-0 w-20 flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-16 h-16 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shadow-lg transition-transform active:scale-90">
+<span class="material-symbols-outlined text-3xl" data-icon="temple_hindu">temple_hindu</span>
+</div>
+<span class="text-label-sm font-label-sm text-primary-container">Ganesha</span>
+</div>
+<div class="flex-shrink-0 w-20 flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-16 h-16 rounded-full bg-surface-container-highest text-stone-500 flex items-center justify-center hover:border-primary border border-transparent transition-all">
+<span class="material-symbols-outlined text-3xl" data-icon="brightness_7">brightness_7</span>
+</div>
+<span class="text-label-sm font-label-sm text-stone-500">Shiva</span>
+</div>
+<div class="flex-shrink-0 w-20 flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-16 h-16 rounded-full bg-surface-container-highest text-stone-500 flex items-center justify-center hover:border-primary border border-transparent transition-all">
+<span class="material-symbols-outlined text-3xl" data-icon="spa">spa</span>
+</div>
+<span class="text-label-sm font-label-sm text-stone-500">Vishnu</span>
+</div>
+<div class="flex-shrink-0 w-20 flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-16 h-16 rounded-full bg-surface-container-highest text-stone-500 flex items-center justify-center hover:border-primary border border-transparent transition-all">
+<span class="material-symbols-outlined text-3xl" data-icon="flare">flare</span>
+</div>
+<span class="text-label-sm font-label-sm text-stone-500">Devi</span>
+</div>
+<div class="flex-shrink-0 w-20 flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-16 h-16 rounded-full bg-surface-container-highest text-stone-500 flex items-center justify-center hover:border-primary border border-transparent transition-all">
+<span class="material-symbols-outlined text-3xl" data-icon="star">star</span>
+</div>
+<span class="text-label-sm font-label-sm text-stone-500">Hanuman</span>
+</div>
+</div>
+</div>
+<!-- Service Type Bento Grid -->
+<div class="space-y-stack-sm">
+<label class="font-label-lg text-label-lg text-stone-500 uppercase tracking-widest">Service Type</label>
+<div class="grid grid-cols-2 gap-4">
+<div class="relative h-24 rounded-2xl overflow-hidden bg-primary-container p-4 flex flex-col justify-end text-white group cursor-pointer active:scale-95 transition-all">
+<span class="absolute top-2 right-2 opacity-20 text-4xl material-symbols-outlined" data-icon="potted_plant">potted_plant</span>
+<span class="text-label-lg font-label-lg">Pooja</span>
+<span class="text-[10px] uppercase opacity-70">Ritual Worship</span>
+</div>
+<div class="relative h-24 rounded-2xl overflow-hidden bg-secondary-container p-4 flex flex-col justify-end text-white group cursor-pointer active:scale-95 transition-all">
+<span class="absolute top-2 right-2 opacity-20 text-4xl material-symbols-outlined" data-icon="volunteer_activism">volunteer_activism</span>
+<span class="text-label-lg font-label-lg">Seva</span>
+<span class="text-[10px] uppercase opacity-70">Dedicated Service</span>
+</div>
+<div class="col-span-2 relative h-20 rounded-2xl overflow-hidden bg-tertiary-container p-4 flex flex-col justify-center text-white group cursor-pointer active:scale-95 transition-all">
+<span class="absolute right-4 text-4xl opacity-20 material-symbols-outlined" data-icon="restaurant">restaurant</span>
+<span class="text-label-lg font-label-lg">Annadanam</span>
+<span class="text-body-sm text-stone-200">Sacred Food Offering</span>
+</div>
+</div>
+</div>
+<!-- Distance Slider -->
+<div class="space-y-stack-md py-4">
+<div class="flex justify-between items-center">
+<label class="font-label-lg text-label-lg text-stone-500 uppercase tracking-widest">Distance</label>
+<span class="font-body-md text-primary font-semibold">Under 25 km</span>
+</div>
+<div class="relative h-6 flex items-center">
+<div class="absolute w-full h-1 bg-stone-200 rounded-full"></div>
+<div class="absolute w-[45%] h-1 bg-primary rounded-full"></div>
+<div class="absolute left-[45%] -translate-x-1/2 w-6 h-6 bg-white border-2 border-primary rounded-full shadow-md"></div>
+</div>
+<div class="flex justify-between text-label-sm font-label-sm text-stone-400">
+<span>1 km</span>
+<span>100 km+</span>
+</div>
+</div>
+<!-- Temple Tradition Chips -->
+<div class="space-y-stack-sm">
+<label class="font-label-lg text-label-lg text-stone-500 uppercase tracking-widest">Temple Tradition</label>
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-2 rounded-xl bg-orange-50 border border-orange-100 text-orange-800 text-label-sm font-label-lg hover:bg-orange-100 transition-colors">Agama Shastra</button>
+<button class="px-4 py-2 rounded-xl bg-surface-container-low border border-stone-200 text-stone-600 text-label-sm font-label-lg hover:bg-stone-100 transition-colors">Vedic Rituals</button>
+<button class="px-4 py-2 rounded-xl bg-surface-container-low border border-stone-200 text-stone-600 text-label-sm font-label-lg hover:bg-stone-100 transition-colors">Dravidian Style</button>
+<button class="px-4 py-2 rounded-xl bg-surface-container-low border border-stone-200 text-stone-600 text-label-sm font-label-lg hover:bg-stone-100 transition-colors">Shaivaite</button>
+<button class="px-4 py-2 rounded-xl bg-surface-container-low border border-stone-200 text-stone-600 text-label-sm font-label-lg hover:bg-stone-100 transition-colors">Vaishnavite</button>
+</div>
+</div>
+</section>
+<!-- Search Results -->
+<section class="space-y-stack-md pt-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Recommended for You</h2>
+<div class="space-y-gutter">
+<!-- Temple Card 1 -->
+<div class="bg-surface-container-lowest rounded-[2rem] overflow-hidden shadow-[0_4px_12px_rgba(128,0,0,0.05)] border border-stone-100 relative group transition-transform active:scale-[0.98]">
+<div class="h-56 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="An majestic ancient South Indian temple entrance with intricate stone carvings under a golden sunset. The atmosphere is mystical and serene, reflecting the digital reverence theme with warm amber highlights and deep shadows. The stone architecture shows generations of craftsmanship and devotion." src="https://lh3.googleusercontent.com/aida/ADBb0ujLUxjQqX52gx2Ci7IpEuwJ4IMqZ_QhbjktYxWPUh8ZtY2o5FgJ76c4FdKkUlG0yGL-T0oeJbXUfNJLP8QAtH9aO_UMGKh1JJP8aaZ1fL8uGJNe0TjdLwA0baHzdBclzZggE5jO9UL3_cWtj9VBJgolyc2MeQLVBCGzC3cKukL0LLYFSlZ9uwXlE9oX8sNHcVTkoVprgQJK76aqdfncqITe9vvcSa_0Qq71knLemVaQMk-PR3W97HLkWoaKQnvlqKzWXtV-mrhp"/>
+<div class="absolute top-4 right-4 px-3 py-1 bg-white/90 backdrop-blur rounded-full flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-orange-500 text-sm" data-icon="star" data-weight="fill">star</span>
+<span class="text-label-sm font-bold text-stone-800">4.9</span>
+</div>
+<div class="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-black/60 to-transparent"></div>
+</div>
+<div class="p-6 space-y-2">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Shri Varaha Temple</h3>
+<div class="flex items-center gap-1 text-stone-500">
+<span class="material-symbols-outlined text-xs" data-icon="location_on">location_on</span>
+<span class="text-body-sm">Kanchipuram • 12.4 km away</span>
+</div>
+</div>
+<span class="ritual-emoji text-2xl">🕉️</span>
+</div>
+<p class="text-body-sm text-stone-600 line-clamp-2">Known for its ancient morning rituals and the sacred energy of the deity Varaha. Ideal for Shanti Pooja and spiritual seeking.</p>
+<div class="pt-4 flex justify-between items-center border-t border-stone-100">
+<span class="text-label-lg font-bold text-primary">From ₹1,200</span>
+<button class="px-6 py-2 bg-primary text-white rounded-full font-label-lg shadow-md hover:bg-primary-container transition-all">Book Ritual</button>
+</div>
+</div>
+</div>
+<!-- Temple Card 2 -->
+<div class="bg-surface-container-lowest rounded-[2rem] overflow-hidden shadow-[0_4px_12px_rgba(128,0,0,0.05)] border border-stone-100 relative transition-transform active:scale-[0.98]">
+<div class="h-56 relative overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A peaceful temple interior courtyard with marigold flower garlands draped over pillars and a soft, ethereal light streaming through the gaps. The setting is clean and high-end, evoking a sense of calm and ritualistic beauty in light cream and saffron tones. Gentle smoke from incense adds a mystical touch." src="https://lh3.googleusercontent.com/aida/ADBb0ui_7iwO6AR5-XJJmWD4GeNKGNWtV_b_QQF99QLcj_AKO6Qso1KZiROWPw6doOOOSsj6JJcF2Jt9BSvdRaNJTcwCQDq7lDtP1C2YQj9OVn5COsmUBhqFoxYxkUGOpK7x2v1Hwxr-z53rtpodsXaaC-lMGSHT__rXuliT_4mV2aNOXImrqqMsZ8oyh5HYTHYHLmGfyFG-5PVNz5Hu2lhRon4cQOdUyKGy-zIC2l0Hola_NRLooDP6qjQ9PtImnxDNJcvnE01JfQBg"/>
+<div class="absolute top-4 right-4 px-3 py-1 bg-white/90 backdrop-blur rounded-full flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-orange-500 text-sm" data-icon="star" data-weight="fill">star</span>
+<span class="text-label-sm font-bold text-stone-800">4.7</span>
+</div>
+<div class="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-black/60 to-transparent"></div>
+</div>
+<div class="p-6 space-y-2">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Mahadeva Abode</h3>
+<div class="flex items-center gap-1 text-stone-500">
+<span class="material-symbols-outlined text-xs" data-icon="location_on">location_on</span>
+<span class="text-body-sm">Uttarakhand • 45.0 km away</span>
+</div>
+</div>
+<span class="ritual-emoji text-2xl">🔱</span>
+</div>
+<p class="text-body-sm text-stone-600 line-clamp-2">A high-altitude sanctuary offering personalized Rudra Abhishekam. Experience the serenity of the Himalayas through prayer.</p>
+<div class="pt-4 flex justify-between items-center border-t border-stone-100">
+<span class="text-label-lg font-bold text-primary">From ₹5,500</span>
+<button class="px-6 py-2 bg-primary text-white rounded-full font-label-lg shadow-md">Book Ritual</button>
+</div>
+</div>
+</div>
+<!-- Ad Banner / Promotional -->
+<div class="relative rounded-[2rem] overflow-hidden aspect-[2.43] shadow-lg">
+<img class="w-full h-full object-cover" data-alt="An editorial style banner showing sacred offering items like bronze plates, colorful powders, and fresh lotus flowers arranged artistically on a white marble surface. The lighting is soft and daylight-focused, highlighting the high-end digital sanctuary aesthetic with a focus on tactile detail and minimalist beauty." src="https://lh3.googleusercontent.com/aida/ADBb0uiNAhQhNxADjFl1BXf1XDjnnhl11mZSvwwYHOIgjII2Bi0rEkyPtATjqC1ES9h9qyDzS5ES1hlOmxPhSPpfLXA3dAcO2z335_F8ZavJetcTWabdQdHRbyYBJOpIaaf_moe3FpV09N5ziEsRKAUiLtYGg1pXnGxRNpwUCKFMujQWeetwGQ-8VNEYFR7NMf6kJkSZROW2ic2HadYycUcx6OFcEGKiNmmpuByd1180RpcJSbhaf0gYFpMmCGjyblAMew60mWrLn3f_"/>
+<div class="absolute inset-0 bg-black/30 flex flex-col justify-center px-8 text-white">
+<span class="text-label-sm font-bold uppercase tracking-[0.2em] mb-2">Exclusive Seva</span>
+<h4 class="font-headline-md text-headline-md leading-tight mb-4">Maha Lakshmi<br/>Deepa Aradhana</h4>
+<button class="w-fit px-5 py-2 bg-white text-primary rounded-full text-label-sm font-bold uppercase">Learn More</button>
+</div>
+</div>
+<!-- Temple Card 3 -->
+<div class="bg-surface-container-lowest rounded-[2rem] overflow-hidden shadow-[0_4px_12px_rgba(128,0,0,0.05)] border border-stone-100 relative transition-transform active:scale-[0.98]">
+<div class="h-56 relative overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A vertical shot of a sacred ritual fire or Agni Homa in a traditional copper vessel. Bright orange and red flames dance with glowing embers, set against a dark, moody background that creates high contrast and a sense of profound spiritual ceremony. The atmosphere is intense, warm, and authentic." src="https://lh3.googleusercontent.com/aida/ADBb0uhLK2CmBNXnCegHqURRUu0Y4iYBOvlo3pybWLQUmzvNUz7_bfnvElYmYSOCwevUnIdU21QfR6XfKjDX04eWtBRAeYT64PX2q98ok4w9GKNK9ju_GEXRntJOFEUsWFgaSysS_56003YF1j5-xCz4w-nrAXFLGCxOp6XD_RKSUaXuU8uRGuuQs2mtigqTvW9pPcJCYQCweGYXtYiepdZtDP-z-ao46Vh6N7nQc7E3LEkXKoieqXu7VIFd14-bvdptNxuOrmml59R_"/>
+<div class="absolute top-4 right-4 px-3 py-1 bg-white/90 backdrop-blur rounded-full flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-orange-500 text-sm" data-icon="star" data-weight="fill">star</span>
+<span class="text-label-sm font-bold text-stone-800">4.8</span>
+</div>
+<div class="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-black/60 to-transparent"></div>
+</div>
+<div class="p-6 space-y-2">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Agni Kula Temple</h3>
+<div class="flex items-center gap-1 text-stone-500">
+<span class="material-symbols-outlined text-xs" data-icon="location_on">location_on</span>
+<span class="text-body-sm">Varanasi • 8.2 km away</span>
+</div>
+</div>
+<span class="ritual-emoji text-2xl">🔥</span>
+</div>
+<p class="text-body-sm text-stone-600 line-clamp-2">Specializing in traditional Homas and Yagnas for prosperity. A historical center for Vedic fire rituals on the Ganga banks.</p>
+<div class="pt-4 flex justify-between items-center border-t border-stone-100">
+<span class="text-label-lg font-bold text-primary">From ₹2,800</span>
+<button class="px-6 py-2 bg-primary text-white rounded-full font-label-lg shadow-md">Book Ritual</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full bg-stone-50 dark:bg-stone-900 border-t border-stone-200/30 shadow-[0_-4px_12px_rgba(128,0,0,0.05)] flex justify-around items-center px-4 pb-6 pt-3 z-50 rounded-t-3xl">
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 hover:text-orange-500 transition-opacity" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-serif text-[11px] font-medium uppercase tracking-wider mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-orange-100/50 dark:bg-orange-900/30 text-orange-800 dark:text-orange-200 rounded-2xl px-4 py-1 animate-pulse-subtle" href="#">
+<span class="material-symbols-outlined" data-icon="storefront">storefront</span>
+<span class="font-serif text-[11px] font-medium uppercase tracking-wider mt-1">Marketplace</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 hover:text-orange-500 transition-opacity" href="#">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="font-serif text-[11px] font-medium uppercase tracking-wider mt-1">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 hover:text-orange-500 transition-opacity" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-serif text-[11px] font-medium uppercase tracking-wider mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

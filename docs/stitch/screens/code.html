@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&amp;family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-bright": "#fff8f5",
+            "surface": "#fff8f5",
+            "on-background": "#1e1b18",
+            "on-secondary-fixed": "#410000",
+            "on-error": "#ffffff",
+            "on-primary": "#ffffff",
+            "background": "#fff8f5",
+            "inverse-primary": "#ffb68d",
+            "outline-variant": "#ddc1b3",
+            "outline": "#8a7266",
+            "surface-container-low": "#fbf2ed",
+            "on-secondary-fixed-variant": "#8f0f07",
+            "secondary-fixed": "#ffdad4",
+            "tertiary": "#605c50",
+            "primary-container": "#bb5808",
+            "tertiary-fixed": "#e9e2d3",
+            "on-tertiary-fixed-variant": "#4b463c",
+            "inverse-on-surface": "#f8efea",
+            "surface-tint": "#9a4600",
+            "secondary": "#b22b1d",
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#564338",
+            "surface-container-lowest": "#ffffff",
+            "secondary-fixed-dim": "#ffb4a8",
+            "inverse-surface": "#34302c",
+            "primary-fixed-dim": "#ffb68d",
+            "on-secondary-container": "#650000",
+            "on-primary-fixed-variant": "#763400",
+            "on-error-container": "#93000a",
+            "on-secondary": "#ffffff",
+            "tertiary-container": "#797468",
+            "surface-variant": "#e9e1dc",
+            "tertiary-fixed-dim": "#cdc6b8",
+            "error": "#ba1a1a",
+            "on-primary-fixed": "#321200",
+            "on-primary-container": "#fffbff",
+            "primary": "#974400",
+            "surface-container": "#f5ece7",
+            "surface-container-highest": "#e9e1dc",
+            "on-tertiary-container": "#fffbff",
+            "error-container": "#ffdad6",
+            "secondary-container": "#fe624e",
+            "surface-container-high": "#efe6e2",
+            "primary-fixed": "#ffdbc9",
+            "on-tertiary-fixed": "#1e1b13",
+            "surface-dim": "#e1d8d4",
+            "on-surface": "#1e1b18"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "stack-sm": "8px",
+            "stack-md": "16px",
+            "stack-lg": "32px",
+            "container-margin": "20px",
+            "gutter": "16px",
+            "unit": "4px"
+          },
+          "fontFamily": {
+            "body-md": ["Be Vietnam Pro"],
+            "label-lg": ["Be Vietnam Pro"],
+            "body-lg": ["Be Vietnam Pro"],
+            "label-sm": ["Be Vietnam Pro"],
+            "headline-lg": ["Noto Serif"],
+            "headline-sm": ["Noto Serif"],
+            "body-sm": ["Be Vietnam Pro"],
+            "headline-md": ["Noto Serif"]
+          },
+          "fontSize": {
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+            "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+            "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+            "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+            "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+    .spiritual-gradient {
+      background: linear-gradient(135deg, #974400 0%, #b22b1d 100%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(128, 0, 0, 0.05);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-bright text-on-surface font-body-md min-h-screen pb-24">
+<!-- TopAppBar Component -->
+<header class="flex justify-between items-center w-full px-5 h-16 sticky top-0 z-50 bg-[#FFFDF5] dark:bg-stone-950 border-b border-[#800000]/10 dark:border-white/10 shadow-[0_4px_12px_rgba(128,0,0,0.05)]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/20">
+<img alt="Admin" data-alt="A high-quality professional portrait of a modern temple administrator in a minimalist setting. The lighting is soft and warm, reflecting a serene and authoritative atmosphere. The color palette consists of soft creams and deep maroons, maintaining a clean and editorial visual style consistent with a digital sanctuary interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJH8Z8Zh-cZZTIMh-3Hs8Z69Dnk_VD3MzawRzQnx8dlsDvh_mAB865todoRbl0zcemV5ti2-3dNyHu2z9PucSgI121SKj4Oi3ODOFsW_f22NgtNkyuVtfIK0luEZDJ79KLBCfoKUHevbSU77evPaypu-PMT3c1g3Ola5UvLLwK6TOkpyR0APzX9zaCCO3WlqnDUlplV_WnBVRAHN-S1l3HPXExOCCL4Kpi7TF_UIe44HOyZQu4P3jS3P20vElDwUt8W1BZTZ6G8g"/>
+</div>
+<h1 class="font-noto-serif text-xl font-bold text-[#800000] dark:text-[#FFD700]">Digital Sanctuary</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-[#D2691E]/5 transition-colors text-[#D2691E]">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-[#D2691E]/5 transition-colors text-[#D2691E]">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-container-margin pt-stack-lg space-y-stack-lg">
+<!-- Welcome & Quick Actions -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="md:col-span-2 flex flex-col justify-center p-8 rounded-xl spiritual-gradient text-white shadow-lg relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-[120px]">temple_hindu</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg mb-2">Suprabhatam, Admin</h2>
+<p class="font-body-md text-white/90 max-w-md">The 'Redesigned Utsav' dashboard is synchronized. Today expects a 15% increase in footfall for the evening Aarti.</p>
+</div>
+<div class="flex flex-col gap-4">
+<button class="flex items-center gap-4 p-5 bg-surface-container-high rounded-xl hover:bg-primary-fixed transition-all group border border-outline-variant/30">
+<div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-on-primary group-active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="event_available">event_available</span>
+</div>
+<div class="text-left">
+<p class="font-label-lg text-on-surface">Create Event</p>
+<p class="font-body-sm text-outline">Schedule New Pooja</p>
+</div>
+</button>
+<button class="flex items-center gap-4 p-5 bg-surface-container-high rounded-xl hover:bg-primary-fixed transition-all group border border-outline-variant/30">
+<div class="w-12 h-12 rounded-full bg-secondary flex items-center justify-center text-on-secondary group-active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+</div>
+<div class="text-left">
+<p class="font-label-lg text-on-surface">Manage Volunteers</p>
+<p class="font-body-sm text-outline">24 Active Today</p>
+</div>
+</button>
+</div>
+</section>
+<!-- Analytics Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<!-- Footfall Widget -->
+<div class="md:col-span-2 p-6 rounded-xl glass-card flex flex-col justify-between h-64 border border-outline-variant/20 shadow-sm">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-label-lg text-outline uppercase tracking-widest">Footfall Tracking</h3>
+<p class="font-headline-md text-primary mt-1">12,480 <span class="text-label-sm text-secondary">+4.2%</span></p>
+</div>
+<div class="bg-primary/10 p-2 rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="trending_up">trending_up</span>
+</div>
+</div>
+<!-- Simulated Chart -->
+<div class="flex items-end justify-between h-24 gap-1 px-2">
+<div class="w-full bg-primary/20 rounded-t-sm h-[40%]"></div>
+<div class="w-full bg-primary/20 rounded-t-sm h-[60%]"></div>
+<div class="w-full bg-primary/20 rounded-t-sm h-[45%]"></div>
+<div class="w-full bg-primary/20 rounded-t-sm h-[70%]"></div>
+<div class="w-full bg-primary/20 rounded-t-sm h-[90%]"></div>
+<div class="w-full bg-primary h-[55%]"></div>
+<div class="w-full bg-primary/20 rounded-t-sm h-[40%]"></div>
+</div>
+</div>
+<!-- Seva Revenue -->
+<div class="p-6 rounded-xl bg-surface-container border border-outline-variant/20 flex flex-col justify-between">
+<div>
+<h3 class="font-label-lg text-outline uppercase tracking-widest">Seva Revenue</h3>
+<p class="font-headline-md text-on-surface mt-1">₹4.2L</p>
+</div>
+<div class="flex items-center gap-2 text-secondary">
+<span class="material-symbols-outlined text-sm" data-icon="arrow_upward">arrow_upward</span>
+<span class="font-label-sm">8% vs last week</span>
+</div>
+</div>
+<!-- Active Bookings -->
+<div class="p-6 rounded-xl bg-surface-container border border-outline-variant/20 flex flex-col justify-between">
+<div>
+<h3 class="font-label-lg text-outline uppercase tracking-widest">Active Bookings</h3>
+<p class="font-headline-md text-on-surface mt-1">342</p>
+</div>
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-gray-200"></div>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-gray-300"></div>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-gray-400"></div>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-primary/20 flex items-center justify-center text-[10px] font-bold">+12</div>
+</div>
+</div>
+</section>
+<!-- Recent Bookings Table-style List -->
+<section class="space-y-4">
+<div class="flex justify-between items-center">
+<h2 class="font-headline-sm text-on-surface">Recent Bookings</h2>
+<button class="text-primary font-label-lg hover:underline">View All</button>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl overflow-hidden border border-outline-variant/10 shadow-sm">
+<div class="divide-y divide-outline-variant/10">
+<!-- Booking Row 1 -->
+<div class="p-5 flex flex-wrap md:flex-nowrap items-center justify-between gap-4 hover:bg-surface-bright transition-colors">
+<div class="flex items-center gap-4 flex-1 min-w-[200px]">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center text-primary font-bold">RK</div>
+<div>
+<p class="font-label-lg text-on-surface">Rajesh Kumar</p>
+<p class="font-body-sm text-outline">Special Abhishekam • 09:30 AM</p>
+</div>
+</div>
+<div class="hidden md:block flex-1 text-center">
+<p class="font-body-sm text-outline">Transaction ID</p>
+<p class="font-label-sm text-on-surface">#UTS-99210</p>
+</div>
+<div class="flex items-center gap-6">
+<span class="px-3 py-1 rounded-full bg-green-100 text-green-700 font-label-sm uppercase">Confirmed</span>
+<button class="w-8 h-8 flex items-center justify-center text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Booking Row 2 -->
+<div class="p-5 flex flex-wrap md:flex-nowrap items-center justify-between gap-4 hover:bg-surface-bright transition-colors">
+<div class="flex items-center gap-4 flex-1 min-w-[200px]">
+<div class="w-12 h-12 rounded-xl bg-tertiary-fixed flex items-center justify-center text-tertiary font-bold">AS</div>
+<div>
+<p class="font-label-lg text-on-surface">Ananya Sharma</p>
+<p class="font-body-sm text-outline">Annadanam Donation • 11:15 AM</p>
+</div>
+</div>
+<div class="hidden md:block flex-1 text-center">
+<p class="font-body-sm text-outline">Transaction ID</p>
+<p class="font-label-sm text-on-surface">#UTS-99214</p>
+</div>
+<div class="flex items-center gap-6">
+<span class="px-3 py-1 rounded-full bg-orange-100 text-orange-700 font-label-sm uppercase">Pending</span>
+<button class="w-8 h-8 flex items-center justify-center text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Booking Row 3 -->
+<div class="p-5 flex flex-wrap md:flex-nowrap items-center justify-between gap-4 hover:bg-surface-bright transition-colors">
+<div class="flex items-center gap-4 flex-1 min-w-[200px]">
+<div class="w-12 h-12 rounded-xl bg-secondary-fixed flex items-center justify-center text-secondary font-bold">VM</div>
+<div>
+<p class="font-label-lg text-on-surface">Vikram Mehta</p>
+<p class="font-body-sm text-outline">Evening Deepotsav • 06:45 PM</p>
+</div>
+</div>
+<div class="hidden md:block flex-1 text-center">
+<p class="font-body-sm text-outline">Transaction ID</p>
+<p class="font-label-sm text-on-surface">#UTS-99221</p>
+</div>
+<div class="flex items-center gap-6">
+<span class="px-3 py-1 rounded-full bg-green-100 text-green-700 font-label-sm uppercase">Confirmed</span>
+<button class="w-8 h-8 flex items-center justify-center text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar Component -->
+<nav class="fixed bottom-0 left-0 w-full h-20 z-50 flex justify-around items-center px-4 pb-safe bg-[#FFFDF5]/90 dark:bg-stone-950/90 backdrop-blur-md border-t border-[#800000]/10 dark:border-white/10 shadow-[0_-4px_12px_rgba(128,0,0,0.05)]">
+<a class="flex flex-col items-center justify-center text-[#800000]/50 dark:text-stone-500 hover:text-[#D2691E] active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-noto-serif text-[10px] font-medium uppercase tracking-widest mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#800000]/50 dark:text-stone-500 hover:text-[#D2691E] active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="temple_hindu">temple_hindu</span>
+<span class="font-noto-serif text-[10px] font-medium uppercase tracking-widest mt-1">Discovery</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#800000]/50 dark:text-stone-500 hover:text-[#D2691E] active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-noto-serif text-[10px] font-medium uppercase tracking-widest mt-1">My Sevas</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#D2691E] dark:text-[#FFD700] bg-[#D2691E]/10 rounded-xl px-3 py-1 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-noto-serif text-[10px] font-medium uppercase tracking-widest mt-1">Admin</span>
+</a>
+</nav>
+</body></html>
