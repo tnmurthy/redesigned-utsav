@@ -26,11 +26,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0, viewport-fit=cover" />
       </head>
-      <body className={`${notoSerif.variable} ${beVietnamPro.variable} antialiased bg-surface-dim flex justify-center h-screen font-sans`}>
+      <body className={`${notoSerif.variable} ${beVietnamPro.variable} antialiased bg-surface-dim flex justify-center h-screen font-sans`} suppressHydrationWarning>
         <div className="w-full max-w-md bg-surface shadow-level-2 relative overflow-hidden flex flex-col">
           {children}
           <BottomNav />

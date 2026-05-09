@@ -1,155 +1,261 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   ChevronLeft, 
-  ChevronRight,
-  Plus,
-  Minus,
-  Info
+  Sparkles,
+  Calendar,
+  User,
+  ArrowRight,
+  CheckCircle2,
+  Clock,
+  Ticket
 } from 'lucide-react';
 import Link from 'next/link';
-import { useRouter, useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
+import { createClient } from '@/utils/supabase/client';
 
-export default function BookingFlowPage() {
-  const router = useRouter();
+export default function SevaApplicationPage() {
   const { id } = useParams();
-  
-  const [selectedDate, setSelectedDate] = useState(23);
-  const [selectedTime, setSelectedTime] = useState('06:00 AM');
-  const [adults, setAdults] = useState(2);
-  const [children, setChildren] = useState(1);
+  const router = useRouter();
+  const [step, setStep] = useState(1);
+  const [temple, setTemple] = useState<any>(null);
+  const [sevas, setSevas] = useState<any[]>([]);
+  const [selectedSeva, setSelectedSeva] = useState<any>(null);
+  const [formData, setFormData] = useState({
+    devoteeName: '',
+    gothram: '',
+    nakshatram: '',
+    preferredDate: '',
+  });
+  const [loading, setLoading] = useState(true);
+  const supabase = createClient();
 
-  const dates = [
-    { day: 'S', date: 10 },
-    { day: 'M', date: 21 },
-    { day: 'T', date: 18 },
-    { day: 'W', date: 23 },
-    { day: 'T', date: 14 },
-    { day: 'F', date: 16 },
-    { day: 'S', date: 16 },
-    { day: 'S', date: 22 },
-    { day: 'M', date: 23 },
-    { day: 'T', date: 24 },
-    { day: 'W', date: 25 },
-    { day: 'T', date: 26 },
-    { day: 'F', date: 27 },
-    { day: 'S', date: 28 },
-  ];
+  useEffect(() => {
+    const fetchData = async () => {
+      const { data: templeData } = await supabase
+        .from('temples')
+        .select('*')
+        .eq('id', id)
+        .single();
+      setTemple(templeData);
 
-  const handleConfirm = () => {
-    // In a real app, this would call the /api/bookings/hold endpoint
-    router.push('/bookings/TU-241028-001');
+      const { data: sevasData } = await supabase
+        .from('sevas')
+        .select('*')
+        .eq('temple_id', id);
+      setSevas(sevasData || []);
+      setLoading(false);
+    };
+    fetchData();
+  }, [id]);
+
+  const handleBooking = async () => {
+    setLoading(true);
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) {
+        router.push('/login');
+        return;
+    }
+
+    // In a real app, we'd create an event_slot first or select an existing one
+    // For now, we'll simulate the successful booking
+    setTimeout(() => {
+      setStep(4);
+      setLoading(false);
+    }, 1500);
   };
 
+  if (loading && step !== 4) return (
+    <div className="h-full flex items-center justify-center bg-surface">
+      <div className="w-12 h-12 border-4 border-primary/20 border-t-primary rounded-full animate-spin"></div>
+    </div>
+  );
+
   return (
-    <div className="flex flex-col h-full bg-[#FDFCFB] relative overflow-hidden font-inter">
+    <div className="flex flex-col h-full bg-surface overflow-hidden font-sans">
       
       {/* Header */}
-      <header className="px-6 pt-12 pb-6 flex items-center justify-between bg-[#FDFCFB]">
-        <Link href={`/temples/${id}`} className="p-2 rounded-xl bg-gray-50 text-gray-400">
-           <ChevronLeft className="w-5 h-5" />
+      <header className="px-5 h-20 flex items-center justify-between sticky top-0 z-50 bg-surface/90 backdrop-blur-md">
+        <Link href={`/temples/${id}`} className="w-10 h-10 rounded-xl bg-primary/5 flex items-center justify-center text-primary">
+          <ChevronLeft className="w-5 h-5" />
         </Link>
-        <div className="flex items-center gap-1">
-          <span className="text-xl font-black text-brand-maroon font-outfit">Temple</span>
-          <span className="text-xl font-black text-brand-saffron font-outfit">Utsav</span>
+        <div className="text-center">
+          <p className="text-[9px] font-black text-on-surface-variant/40 uppercase tracking-[0.3em]">Step {step} of 3</p>
+          <h1 className="text-sm font-serif font-bold text-secondary">Seva Application</h1>
         </div>
-        <div className="w-10"></div>
+        <div className="w-10 h-10"></div>
       </header>
 
-      <main className="flex-1 overflow-y-auto px-6 pt-2 pb-32">
-        <h2 className="text-lg font-black text-gray-900 mb-6 font-outfit">
-          Confirm Booking - <br/>
-          <span className="text-brand-maroon">Suprabhatam Seva</span>
-        </h2>
-
-        {/* Date Picker Section */}
-        <div className="mb-8">
-           <div className="flex justify-between items-center mb-4">
-              <h3 className="text-sm font-black text-gray-900">Oct 2023</h3>
-              <div className="flex gap-4">
-                 <ChevronLeft className="w-4 h-4 text-gray-400" />
-                 <ChevronRight className="w-4 h-4 text-gray-400" />
-              </div>
-           </div>
-           
-           <div className="flex gap-3 overflow-x-auto hide-scrollbar -mx-2 px-2">
-              {dates.map((d, i) => (
-                 <div 
-                    key={i} 
-                    onClick={() => setSelectedDate(d.date)}
-                    className={`min-w-[40px] flex flex-col items-center gap-2 cursor-pointer transition-all ${selectedDate === d.date ? 'text-white' : 'text-gray-400'}`}
-                 >
-                    <span className="text-[10px] font-black uppercase tracking-tighter">{d.day}</span>
-                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-black text-sm transition-all ${selectedDate === d.date ? 'bg-brand-maroon shadow-lg shadow-brand-maroon/30 scale-110' : 'bg-gray-50 border border-gray-100'}`}>
-                       {d.date}
+      <main className="flex-1 overflow-y-auto px-6 py-4">
+        
+        {/* Step 1: Select Seva */}
+        {step === 1 && (
+          <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <div className="space-y-1">
+              <h2 className="text-2xl font-serif font-bold text-on-surface leading-tight">Choose your Ritual</h2>
+              <p className="text-xs text-on-surface-variant font-medium">Select the seva you wish to perform at {temple?.name}</p>
+            </div>
+            
+            <div className="space-y-4">
+              {sevas.map((seva) => (
+                <button 
+                  key={seva.id}
+                  onClick={() => { setSelectedSeva(seva); setStep(2); }}
+                  className={`w-full p-5 rounded-[2rem] border text-left transition-all ${selectedSeva?.id === seva.id ? 'bg-primary/5 border-primary shadow-level-1' : 'bg-white border-outline/5 hover:border-primary/20'}`}
+                >
+                  <div className="flex justify-between items-start">
+                    <div>
+                      <h4 className="font-serif font-bold text-secondary text-lg">{seva.name}</h4>
+                      <p className="text-[10px] font-bold text-on-surface-variant/40 uppercase tracking-widest mt-1 flex items-center gap-1">
+                        <Clock className="w-3.5 h-3.5" /> Daily • 6:00 AM
+                      </p>
                     </div>
-                 </div>
+                    <span className="text-primary font-bold text-lg">₹{Math.round(seva.default_price)}</span>
+                  </div>
+                </button>
               ))}
-           </div>
-        </div>
+            </div>
+          </div>
+        )}
 
-        {/* Time Slots */}
-        <div className="mb-8">
-           <h3 className="text-sm font-black text-gray-900 mb-4">Time Slots</h3>
-           <div className="flex gap-4">
-              {['06:00 AM', '07:00 AM'].map(time => (
-                 <button 
-                    key={time}
-                    onClick={() => setSelectedTime(time)}
-                    className={`px-6 py-2.5 rounded-xl font-black text-[10px] uppercase tracking-widest transition-all ${selectedTime === time ? 'bg-brand-maroon text-white shadow-lg shadow-brand-maroon/30' : 'bg-gray-50 border border-gray-100 text-gray-400'}`}
-                 >
-                    {time}
-                 </button>
-              ))}
-           </div>
-        </div>
+        {/* Step 2: Devotee Details */}
+        {step === 2 && (
+          <div className="space-y-8 animate-in fade-in slide-in-from-right-4 duration-500">
+            <div className="space-y-1">
+              <h2 className="text-2xl font-serif font-bold text-on-surface leading-tight">Devotee Information</h2>
+              <p className="text-xs text-on-surface-variant font-medium">Enter details for Sankalpam</p>
+            </div>
 
-        {/* Attendees */}
-        <div className="mb-8">
-           <h3 className="text-sm font-black text-gray-900 mb-4">Attendees</h3>
-           <div className="flex items-center justify-between bg-gray-50 p-4 rounded-2xl border border-gray-100">
-              <div className="flex gap-4 text-xs font-black text-gray-800">
-                 <span>{adults} Adults</span>
-                 <span className="text-gray-300">{children} Child</span>
+            <div className="space-y-5">
+              <div className="space-y-2">
+                <label className="text-[10px] font-black text-on-surface-variant/40 uppercase tracking-widest ml-1">Full Name</label>
+                <input 
+                  type="text" 
+                  value={formData.devoteeName}
+                  onChange={(e) => setFormData({...formData, devoteeName: e.target.value})}
+                  placeholder="Name of the person performing ritual"
+                  className="w-full p-4 bg-surface-dim/30 border-none rounded-2xl font-medium outline-none focus:ring-2 focus:ring-primary/20 transition-all"
+                />
               </div>
-              <div className="flex items-center gap-3 bg-white p-1.5 rounded-xl shadow-sm border border-gray-100">
-                 <button onClick={() => setAdults(Math.max(1, adults - 1))} className="p-1 text-gray-400"><Minus className="w-4 h-4" /></button>
-                 <span className="w-1 h-1 rounded-full bg-gray-200"></span>
-                 <button onClick={() => setAdults(adults + 1)} className="p-1 text-brand-maroon"><Plus className="w-4 h-4" /></button>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <label className="text-[10px] font-black text-on-surface-variant/40 uppercase tracking-widest ml-1">Gothram</label>
+                  <input 
+                    type="text" 
+                    value={formData.gothram}
+                    onChange={(e) => setFormData({...formData, gothram: e.target.value})}
+                    placeholder="e.g. Bharadwaja"
+                    className="w-full p-4 bg-surface-dim/30 border-none rounded-2xl font-medium outline-none focus:ring-2 focus:ring-primary/20 transition-all"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-[10px] font-black text-on-surface-variant/40 uppercase tracking-widest ml-1">Nakshatram</label>
+                  <input 
+                    type="text" 
+                    value={formData.nakshatram}
+                    onChange={(e) => setFormData({...formData, nakshatram: e.target.value})}
+                    placeholder="e.g. Rohini"
+                    className="w-full p-4 bg-surface-dim/30 border-none rounded-2xl font-medium outline-none focus:ring-2 focus:ring-primary/20 transition-all"
+                  />
+                </div>
               </div>
-           </div>
-        </div>
+            </div>
 
-        {/* Price Breakdown */}
-        <div className="mb-8">
-           <h3 className="text-sm font-black text-gray-900 mb-4">Price Breakdown</h3>
-           <div className="space-y-3">
-              <div className="flex justify-between text-xs font-bold text-gray-400">
-                 <span>Seva</span>
-                 <span className="text-gray-800">₹500</span>
+            <button 
+              onClick={() => setStep(3)}
+              disabled={!formData.devoteeName}
+              className="w-full py-4 rounded-full bg-primary text-on-primary font-black text-[11px] uppercase tracking-[0.3em] shadow-level-2 active:scale-[0.98] transition-all disabled:opacity-50 disabled:grayscale"
+            >
+              Next Step <ArrowRight className="w-4 h-4 inline-block ml-2" />
+            </button>
+          </div>
+        )}
+
+        {/* Step 3: Date & Confirm */}
+        {step === 3 && (
+          <div className="space-y-8 animate-in fade-in slide-in-from-right-4 duration-500">
+            <div className="space-y-1">
+              <h2 className="text-2xl font-serif font-bold text-on-surface leading-tight">Preferred Date</h2>
+              <p className="text-xs text-on-surface-variant font-medium">Select when you'd like to perform the ritual</p>
+            </div>
+
+            <div className="grid grid-cols-3 gap-3">
+              {[0, 1, 2, 3, 4, 5].map((offset) => {
+                const d = new Date();
+                d.setDate(d.getDate() + offset);
+                const isSelected = formData.preferredDate === d.toISOString().split('T')[0];
+                return (
+                  <button 
+                    key={offset}
+                    onClick={() => setFormData({...formData, preferredDate: d.toISOString().split('T')[0]})}
+                    className={`p-4 rounded-2xl border flex flex-col items-center gap-1 transition-all ${isSelected ? 'bg-secondary text-white border-secondary shadow-level-1' : 'bg-white border-outline/5'}`}
+                  >
+                    <span className="text-[9px] font-black uppercase tracking-tighter opacity-60">
+                      {d.toLocaleString('default', { month: 'short' })}
+                    </span>
+                    <span className="text-lg font-serif font-bold">{d.getDate()}</span>
+                    <span className="text-[9px] font-black uppercase tracking-tighter opacity-60">
+                      {d.toLocaleString('default', { weekday: 'short' })}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="p-6 bg-surface-dim/30 rounded-[2rem] border border-outline/5 space-y-4">
+              <div className="flex justify-between items-center pb-4 border-b border-outline/5">
+                 <span className="text-[10px] font-black text-on-surface-variant/40 uppercase tracking-widest">Ritual</span>
+                 <span className="font-serif font-bold text-secondary">{selectedSeva?.name}</span>
               </div>
-              <div className="flex justify-between text-xs font-bold text-gray-400">
-                 <span>Convenience Fee</span>
-                 <span className="text-gray-800">₹30</span>
+              <div className="flex justify-between items-center">
+                 <span className="text-[10px] font-black text-on-surface-variant/40 uppercase tracking-widest">Total Amount</span>
+                 <span className="text-xl font-serif font-bold text-primary">₹{Math.round(selectedSeva?.default_price)}</span>
               </div>
-              <div className="pt-3 border-t border-dashed border-gray-200 flex justify-between items-center">
-                 <span className="text-base font-black text-gray-900">Total</span>
-                 <span className="text-xl font-black text-brand-maroon">₹530</span>
-              </div>
-           </div>
-        </div>
+            </div>
+
+            <button 
+              onClick={handleBooking}
+              disabled={!formData.preferredDate || loading}
+              className="w-full py-4 rounded-full bg-secondary text-on-secondary font-black text-[11px] uppercase tracking-[0.3em] shadow-level-3 active:scale-[0.98] transition-all disabled:opacity-50"
+            >
+              {loading ? 'Processing...' : 'Confirm & Book'}
+            </button>
+          </div>
+        )}
+
+        {/* Step 4: Success */}
+        {step === 4 && (
+          <div className="h-full flex flex-col items-center justify-center text-center space-y-8 animate-in fade-in zoom-in duration-700">
+            <div className="w-24 h-24 rounded-[2rem] bg-primary/10 flex items-center justify-center text-primary relative">
+               <CheckCircle2 className="w-12 h-12" />
+               <div className="absolute inset-0 bg-primary/20 rounded-[2rem] animate-ping opacity-20"></div>
+            </div>
+            <div className="space-y-2">
+              <h2 className="text-3xl font-serif font-bold text-on-surface">Application Received</h2>
+              <p className="text-sm text-on-surface-variant font-medium leading-relaxed max-w-[240px] mx-auto">
+                Your request for {selectedSeva?.name} has been sent to {temple?.name}.
+              </p>
+            </div>
+            
+            <div className="w-full p-6 bg-white rounded-[2.5rem] border border-outline/5 shadow-level-2 space-y-4 text-left">
+               <div className="flex gap-4 items-center">
+                  <div className="w-12 h-12 rounded-xl bg-secondary/5 flex items-center justify-center text-secondary">
+                     <Ticket className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <p className="text-[9px] font-black text-on-surface-variant/40 uppercase tracking-[0.2em]">Application ID</p>
+                    <p className="font-bold text-secondary tracking-widest">UTS-{Math.random().toString(36).substr(2, 6).toUpperCase()}</p>
+                  </div>
+               </div>
+            </div>
+
+            <Link href="/bookings" className="w-full py-4 rounded-full bg-primary text-on-primary font-black text-[11px] uppercase tracking-[0.3em] shadow-level-1 active:scale-[0.98] transition-all">
+              View My Sevas
+            </Link>
+          </div>
+        )}
       </main>
-
-      {/* Sticky Bottom Bar */}
-      <div className="absolute bottom-0 w-full p-6 bg-white border-t border-gray-100 z-50 pb-safe">
-        <button 
-           onClick={handleConfirm}
-           className="w-full py-4 rounded-2xl bg-brand-maroon text-white font-black text-xs uppercase tracking-[0.2em] shadow-xl shadow-brand-maroon/30 active:scale-[0.98] transition-all"
-        >
-           Confirm Booking (₹530)
-        </button>
-      </div>
     </div>
   );
 }

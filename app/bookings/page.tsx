@@ -66,13 +66,18 @@ export default function MyBookingsPage() {
         
         {/* Tabs */}
         <div className="flex p-1.5 bg-surface-dim rounded-2xl mb-8">
-           {['Upcoming', 'Past', 'Canceled'].map(tab => (
+           {[
+             { label: 'Upcoming', emoji: '🥥' },
+             { label: 'Past', emoji: '🌺' },
+             { label: 'Canceled', emoji: '🔴' }
+           ].map(tab => (
              <button 
-                key={tab}
-                onClick={() => setActiveTab(tab)}
-                className={`flex-1 py-2.5 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all ${activeTab === tab ? 'bg-secondary text-on-secondary shadow-level-1' : 'text-on-surface-variant/40'}`}
+                key={tab.label}
+                onClick={() => setActiveTab(tab.label)}
+                className={`flex-1 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 ${activeTab === tab.label ? 'bg-secondary text-on-secondary shadow-level-1' : 'text-on-surface-variant/40'}`}
              >
-               {tab}
+               <span className="text-sm">{tab.emoji}</span>
+               {tab.label}
              </button>
            ))}
         </div>

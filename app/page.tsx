@@ -1,206 +1,204 @@
-import React from 'react';
+'use client';
+
+import React, { useState, useEffect } from 'react';
 import { 
   Search, 
-  LayoutGrid, 
   MapPin, 
-  ChevronDown, 
-  Star, 
-  Home as HomeIcon, 
-  Compass, 
-  CalendarDays, 
-  User,
-  Settings2
+  Star,
+  ChevronRight,
+  Sparkles,
+  Ticket,
+  Calendar
 } from 'lucide-react';
 import Link from 'next/link';
-
-import { Suspense } from 'react';
 import OfferingBar from './components/OfferingBar';
+import { createClient } from '@/utils/supabase/client';
 
-async function getTemples(benefit?: string) {
-  try {
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
-    let url = `${baseUrl}/api/temples/`;
-    if (benefit) {
-      // In a real scenario, you might filter temples by benefit_tags too
-      // For now, we'll fetch all and show how it could be filtered
-      // Or we could fetch events if the user selected a benefit
-      url += `?benefit=${benefit}`;
-    }
-    
-    const res = await fetch(url, { cache: 'no-store' });
-    if (!res.ok) throw new Error('Failed to fetch temples');
-    const data = await res.json();
-    return Array.isArray(data) ? data : (data.results || []);
-  } catch (err) {
-    console.error(err);
-    return [];
-  }
-}
+export default function Page() {
+  const [temples, setTemples] = useState<any[]>([]);
+  const [activeBooking, setActiveBooking] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+  const [userName, setUserName] = useState('Devotee');
+  const supabase = createClient();
 
-export default async function Page({
-  searchParams,
-}: {
-  searchParams: Promise<{ benefit?: string }>;
-}) {
-  const { benefit } = await searchParams;
-  const temples = await getTemples(benefit);
+  useEffect(() => {
+    const fetchData = async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user) setUserName(user.email?.split('@')[0] || 'Devotee');
+
+      // Fetch temples
+      const { data: templesData } = await supabase
+        .from('temples')
+        .select('*, images:temple_images(*)')
+        .limit(6);
+      setTemples(templesData || []);
+
+      // Fetch active booking
+      if (user) {
+        const { data: bookingData } = await supabase
+          .from('bookings')
+          .select('*, event_slot:event_slots(*, event:events(*))')
+          .eq('user_id', user.id)
+          .eq('status', 'CONFIRMED')
+          .gte('event_slot(start_time)', new Date().toISOString())
+          .order('event_slot(start_time)', { ascending: true })
+          .limit(1)
+          .single();
+        setActiveBooking(bookingData);
+      }
+      setLoading(false);
+    };
+    fetchData();
+  }, []);
 
   return (
-    <div className="flex flex-col h-full relative pb-20 bg-surface overflow-hidden font-sans">
+    <div className="flex flex-col h-full bg-surface overflow-hidden font-sans pb-24">
       
       {/* Top Header */}
-      <header className="px-5 pt-10 pb-4 bg-surface z-20">
-        <div className="flex items-center gap-2 mb-4">
-           <Search className="w-5 h-5 text-on-surface-variant/40 absolute ml-4" />
-           <input 
-              type="text" 
-              placeholder="Search temples, sevas..." 
-              className="w-full pl-12 pr-12 py-3 bg-surface-dim/50 border border-transparent rounded-xl text-sm font-medium text-on-surface placeholder-on-surface-variant/40 outline-none focus:bg-surface-bright focus:border-primary/20 transition-all"
-            />
-            <div className="absolute right-9 flex items-center gap-2">
-               <div className="w-[1px] h-4 bg-outline/20"></div>
-               <LayoutGrid className="w-5 h-5 text-secondary" />
+      <header className="flex justify-between items-center w-full px-5 h-16 sticky top-0 z-50 bg-surface/90 backdrop-blur-md border-b border-outline/5">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/20">
+            <div className="w-full h-full bg-primary/10 flex items-center justify-center text-primary font-bold">
+              {userName[0]?.toUpperCase()}
             </div>
+          </div>
+          <h1 className="font-serif text-xl font-bold text-secondary">Digital Sanctuary</h1>
         </div>
-
-        <div className="flex items-center gap-1 text-xs font-bold text-on-surface-variant px-1">
-          <MapPin className="w-3.5 h-3.5 text-secondary" />
-          <span>Hyderabad, Telangana</span>
-          <ChevronDown className="w-4 h-4 text-on-surface-variant/40" />
-        </div>
+        <button className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-primary/5 transition-colors text-primary">
+          <Search className="w-5 h-5" />
+        </button>
       </header>
 
-      <main className="flex-1 overflow-y-auto px-5 pt-2">
+      <main className="flex-1 overflow-y-auto">
         
-        {/* Hero Banner (Explore Nearby Temples) */}
-        <div className="relative w-full h-44 rounded-[2.5rem] bg-secondary overflow-hidden mb-8 shadow-level-2 flex flex-col justify-end p-8">
-          <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1590731130394-77c8e9c39ac1?auto=format&fit=crop&q=80&w=800')] bg-cover bg-center opacity-30 mix-blend-overlay"></div>
-          <div className="absolute inset-0 bg-gradient-to-t from-secondary via-secondary/40 to-transparent"></div>
-          <div className="relative z-10">
-            <h2 className="text-white font-serif font-bold text-2xl tracking-tight leading-tight mb-2">Sacred Discoveries</h2>
-            <p className="text-on-secondary/70 text-[10px] font-bold uppercase tracking-[0.2em]">Find peace in your neighborhood</p>
+        {/* Personalized Greeting */}
+        <section className="px-5 pt-8 pb-4">
+          <div className="space-y-1">
+            <p className="font-bold text-[10px] text-secondary uppercase tracking-[0.2em] opacity-80">Namaste, {userName} 🙏</p>
+            <h1 className="text-3xl font-serif font-bold text-on-surface leading-tight">Find your peace today</h1>
           </div>
-        </div>
+        </section>
 
-        {/* Offering Bar / Search Tags */}
-        <div className="mb-8">
-           <h3 className="text-[10px] font-bold text-on-surface-variant/40 uppercase tracking-[0.3em] mb-4 ml-1">Rituals by Intent</h3>
-           <Suspense fallback={<div className="h-12 w-full animate-pulse bg-surface-dim rounded-full"></div>}>
-             <OfferingBar />
-           </Suspense>
-        </div>
-
-        {/* Nearby Temples Section */}
-        <div className="mb-4">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-xl font-serif font-bold text-on-surface">Nearby Temples</h3>
-            <button className="text-[10px] font-bold text-secondary uppercase tracking-widest">See All</button>
-          </div>
-          
-          <div className="flex gap-4 overflow-x-auto pb-6 -mx-5 px-5 hide-scrollbar snap-x">
-             {temples.length === 0 ? (
-               <div className="w-full text-center py-12 px-6 text-on-surface-variant/40 text-sm font-medium italic border border-dashed border-outline/20 rounded-[2rem] bg-surface-dim/30">
-                 No temples found matching your preferences.
-               </div>
-             ) : (
-               temples.map((temple: any, index: number) => (
-                 <div key={temple.id} className="min-w-[260px] max-w-[260px] bg-surface-bright rounded-[2.5rem] p-4 shadow-level-1 border border-outline/5 snap-center flex flex-col group transition-all hover:shadow-level-2">
-                   <div className="relative w-full h-40 rounded-[2rem] overflow-hidden mb-4 bg-surface-dim">
-                     <img 
-                       src={temple.images?.[0]?.image || `https://images.unsplash.com/photo-${[
-                         '1582510003544-4d00b7f74220',
-                         '1601058497548-f247dfe3398c',
-                         '1590731130394-77c8e9c39ac1'
-                       ][index % 3]}?auto=format&fit=crop&q=80&w=400`} 
-                       alt={temple.name} 
-                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                     />
-                     <div className="absolute top-3 left-3 bg-surface-bright/90 backdrop-blur-md px-2.5 py-1.5 rounded-full text-[10px] font-bold flex items-center gap-1 shadow-level-1 text-on-surface">
-                       <MapPin className="w-3 h-3 text-secondary" />
-                       1.2 km
-                     </div>
-                     {temple.is_featured && (
-                        <div className="absolute top-3 right-3 bg-secondary/90 backdrop-blur-md px-2.5 py-1.5 rounded-full text-[9px] font-bold text-on-secondary shadow-level-1 uppercase tracking-wider">
-                          Featured
-                        </div>
-                     )}
-                   </div>
-                   <div className="px-1">
-                      <h4 className="font-serif font-bold text-on-surface text-lg mb-1 line-clamp-1 leading-tight">
-                        {temple.name}
-                      </h4>
-                      <p className="text-[10px] text-on-surface-variant font-bold uppercase tracking-wider mb-4 flex items-center gap-2">
-                        <span className="w-1 h-1 rounded-full bg-secondary"></span>
-                        {temple.city}, {temple.state}
-                      </p>
-                      <Link href={`/temples/${temple.id}`} className="block w-full py-3.5 rounded-full bg-primary text-on-primary font-bold text-[10px] uppercase tracking-[0.25em] active:scale-95 transition-all text-center shadow-level-1 hover:shadow-level-2">
-                        View Sevas
-                      </Link>
-                   </div>
-                 </div>
-               ))
-             )}
-          </div>
-        </div>
-
-        {/* Vertical List Section */}
-        <div className="space-y-4 mb-10">
-           {temples.slice(0, 3).map((temple: any, index: number) => (
-              <div key={temple.id + '_list'} className="flex gap-4 bg-surface-bright p-3 rounded-2xl shadow-level-1 border border-outline/5 items-center">
-                 <div className="w-20 h-20 rounded-xl overflow-hidden bg-surface-dim flex-shrink-0">
-                    <img 
-                      src={`https://images.unsplash.com/photo-${[
-                        '1601058497548-f247dfe3398c',
-                        '1590731130394-77c8e9c39ac1',
-                        '1582510003544-4d00b7f74220'
-                      ][index % 3]}?auto=format&fit=crop&q=80&w=200`} 
-                      alt={temple.name} 
-                      className="w-full h-full object-cover"
-                    />
-                 </div>
-                 <div className="flex-1 min-w-0">
-                    <div className="flex justify-between items-start mb-0.5">
-                       <h5 className="font-serif font-bold text-on-surface text-sm truncate">{temple.name}</h5>
-                       <div className="flex items-center gap-1 text-[10px] font-bold text-on-surface">
-                          <Star className="w-3 h-3 text-primary fill-primary" />
-                          4.8
-                       </div>
-                    </div>
-                    <p className="text-[11px] text-on-surface-variant font-medium mb-2 truncate">Hindu {temple.city}, Info</p>
-                    <div className="flex items-center gap-1 text-[11px] font-bold text-on-surface-variant">
-                       <MapPin className="w-3 h-3 text-secondary" />
-                       1.2 km
-                    </div>
-                 </div>
-                 <div className="p-2 text-secondary">
-                    <ChevronDown className="w-5 h-5 -rotate-90" />
-                 </div>
+        {/* Active Sevas Card */}
+        <section className="px-5 mb-8">
+          <div className="relative overflow-hidden rounded-[2.5rem] p-6 spiritual-gradient text-white shadow-level-2">
+            <div className="relative z-10 flex justify-between items-start">
+              <div className="space-y-4">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-primary-fixed" />
+                  <span className="text-[10px] font-black uppercase tracking-[0.2em]">Active Sevas</span>
+                </div>
+                {activeBooking ? (
+                  <div>
+                    <p className="text-xl font-serif font-bold leading-tight">{activeBooking.event_slot.event.title}</p>
+                    <p className="text-[11px] opacity-80 mt-1 font-bold uppercase tracking-wider">
+                      {new Date(activeBooking.event_slot.start_time).toLocaleString('en-IN', { weekday: 'long', hour: 'numeric', minute: '2-digit' })}
+                    </p>
+                  </div>
+                ) : (
+                  <div>
+                    <p className="text-lg font-serif font-bold leading-tight">No upcoming rituals</p>
+                    <p className="text-[11px] opacity-80 mt-1 font-bold">Book a seva to see it here</p>
+                  </div>
+                )}
+                <button className="bg-white/20 backdrop-blur-md px-5 py-2.5 rounded-full text-[10px] font-black uppercase tracking-[0.2em] border border-white/20 active:scale-95 transition-all">
+                  {activeBooking ? 'View Pass' : 'Explore'}
+                </button>
               </div>
-           ))}
-        </div>
+              <div className="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/10">
+                <Ticket className="w-8 h-8 text-white/40" />
+              </div>
+            </div>
+            <div className="absolute -right-8 -bottom-8 w-32 h-32 bg-white/5 rounded-full blur-2xl"></div>
+          </div>
+        </section>
+
+        {/* Divine Calendar */}
+        <section className="mb-10">
+          <div className="px-5 flex justify-between items-end mb-4">
+            <h2 className="text-xl font-serif font-bold text-secondary flex items-center gap-2">
+              Divine Calendar <span className="text-base opacity-50">🌼🥥</span>
+            </h2>
+            <button className="text-[10px] font-black text-primary uppercase tracking-widest flex items-center gap-1">
+              Full View <ChevronRight className="w-3 h-3" />
+            </button>
+          </div>
+          <div className="flex gap-6 overflow-x-auto px-5 pb-4 hide-scrollbar snap-x">
+            {[
+              { name: 'Diwali', date: 'Nov 12', icon: '🪔' },
+              { name: 'Chhath Puja', date: 'Nov 17', icon: '☀️' },
+              { name: 'Ekadashi', date: 'Nov 23', icon: '🌙' },
+            ].map((f, i) => (
+              <div key={f.name} className={`min-w-[120px] flex flex-col items-center gap-3 snap-center transition-opacity ${i === 0 ? '' : 'opacity-50'}`}>
+                <div className={`w-20 h-20 rounded-full flex items-center justify-center text-3xl bg-white shadow-level-1 border-2 ${i === 0 ? 'border-primary/30' : 'border-transparent'}`}>
+                  {f.icon}
+                </div>
+                <div className="text-center">
+                  <p className="text-[11px] font-bold text-secondary uppercase tracking-wider">{f.name}</p>
+                  <p className="text-[9px] font-black text-on-surface-variant/40 uppercase tracking-[0.2em]">{f.date}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Offering Bar */}
+        <section className="mb-10">
+          <div className="px-5 mb-4">
+             <h3 className="text-[10px] font-black text-on-surface-variant/30 uppercase tracking-[0.3em]">Rituals by Intent</h3>
+          </div>
+          <OfferingBar />
+        </section>
+
+        {/* Trending Near You (Bento Grid) */}
+        <section className="px-5 mb-10">
+          <div className="flex justify-between items-end mb-6">
+            <h2 className="text-xl font-serif font-bold text-secondary">Trending Near You <span className="text-xs opacity-40 ml-1">🔴🟡</span></h2>
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            {temples.length > 0 && (
+              <>
+                {/* Large Featured Card */}
+                <Link href={`/temples/${temples[0].id}`} className="col-span-2 relative h-64 rounded-[2.5rem] overflow-hidden group shadow-level-2">
+                  <img src={temples[0].images?.[0]?.image || 'https://images.unsplash.com/photo-1590731130394-77c8e9c39ac1?auto=format&fit=crop&q=80&w=800'} 
+                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt={temples[0].name} />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                  <div className="absolute bottom-6 left-6 right-6 flex justify-between items-end">
+                    <div className="text-white">
+                      <span className="bg-primary/90 px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-wider mb-2 inline-block backdrop-blur-sm shadow-level-1">Most Visited</span>
+                      <h3 className="text-2xl font-serif font-bold leading-tight">{temples[0].name}</h3>
+                      <p className="text-[11px] font-bold opacity-80 uppercase tracking-widest">{temples[0].city}</p>
+                    </div>
+                    <div className="flex items-center gap-1 bg-white/20 backdrop-blur-md px-3 py-2 rounded-2xl border border-white/20 text-white font-bold text-xs">
+                      <Star className="w-3 h-3 fill-primary-fixed text-primary-fixed" />
+                      4.9
+                    </div>
+                  </div>
+                </Link>
+
+                {/* Smaller items */}
+                {temples.slice(1, 3).map((t) => (
+                  <Link key={t.id} href={`/temples/${t.id}`} className="relative h-48 rounded-[2rem] overflow-hidden group shadow-level-1">
+                    <img src={t.images?.[0]?.image || 'https://images.unsplash.com/photo-1590731130394-77c8e9c39ac1?auto=format&fit=crop&q=80&w=400'} 
+                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt={t.name} />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <h4 className="text-sm font-serif font-bold text-white truncate">{t.name}</h4>
+                      <p className="text-[9px] font-bold text-white/70 uppercase tracking-widest">1.2 km away</p>
+                    </div>
+                  </Link>
+                ))}
+              </>
+            )}
+          </div>
+        </section>
 
       </main>
 
-      {/* Bottom Navigation */}
-      <nav className="absolute bottom-0 w-full bg-white border-t border-gray-100 px-6 py-4 flex justify-between items-center pb-safe z-50 shadow-lg">
-        <div className="flex flex-col items-center gap-1 cursor-pointer">
-          <HomeIcon className="w-5 h-5 text-brand-saffron" />
-          <span className="text-[9px] font-bold text-brand-saffron uppercase tracking-widest">Home</span>
-        </div>
-        <Link href="/map" className="flex flex-col items-center gap-1 cursor-pointer opacity-40 hover:opacity-100 transition-opacity">
-          <Search className="w-5 h-5 text-gray-500" />
-          <span className="text-[9px] font-bold text-gray-500 uppercase tracking-widest">Explore</span>
-        </Link>
-        <Link href="/bookings" className="flex flex-col items-center gap-1 cursor-pointer opacity-40 hover:opacity-100 transition-opacity">
-          <CalendarDays className="w-5 h-5 text-gray-500" />
-          <span className="text-[9px] font-bold text-gray-500 uppercase tracking-widest">Bookings</span>
-        </Link>
-
-        <Link href="/profile" className="flex flex-col items-center gap-1 cursor-pointer opacity-40 hover:opacity-100 transition-opacity">
-          <User className="w-5 h-5 text-gray-500" />
-          <span className="text-[9px] font-bold text-gray-500 uppercase tracking-widest">Profile</span>
-        </Link>
-      </nav>
+      {/* Floating Action Button (Map) */}
+      <Link href="/discover" className="fixed bottom-24 right-6 w-14 h-14 bg-secondary text-on-secondary rounded-[1.2rem] shadow-level-3 flex items-center justify-center active:scale-90 transition-transform z-40 border-4 border-surface">
+        <MapPin className="w-6 h-6" />
+      </Link>
     </div>
   );
 }

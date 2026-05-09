@@ -5,10 +5,10 @@ import { useRouter, useSearchParams } from 'next/navigation';
 
 const BENEFITS = [
   { id: 'all', name: 'All Offerings', emoji: '🕉️' },
-  { id: 'Health', name: 'Health', emoji: '🌿' },
-  { id: 'Prosperity', name: 'Wealth', emoji: '💰' },
+  { id: 'Health', name: 'Health', emoji: '🟡' },
+  { id: 'Prosperity', name: 'Wealth', emoji: '🔴' },
   { id: 'Family', name: 'Family', emoji: '🏠' },
-  { id: 'Peace', name: 'Peace', emoji: '🕊️' },
+  { id: 'Peace', name: 'Peace', emoji: '🥥' },
   { id: 'Ancestors', name: 'Ancestors', emoji: '🙏' },
   { id: 'Protection', name: 'Protection', emoji: '🛡️' },
 ];

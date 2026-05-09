@@ -23,7 +23,7 @@ export default function NewEventPage() {
   const supabase = createClient();
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({
-    title: '', type: 'FESTIVAL', description: '',
+    title: '', event_type: 'FESTIVAL', description: '',
     start_datetime: '', end_datetime: '',
     max_capacity_default: 100, status: 'DRAFT',
   });
@@ -66,9 +66,9 @@ export default function NewEventPage() {
           <SectionLabel label="Event Type" />
           <div className="flex flex-wrap gap-2">
             {EVENT_TYPES.map(t => (
-              <button key={t.value} type="button" onClick={() => setForm({ ...form, type: t.value })}
+              <button key={t.value} type="button" onClick={() => setForm({ ...form, event_type: t.value })}
                 className={`px-4 py-2.5 rounded-2xl text-[10px] font-black uppercase tracking-wider transition-all ${
-                  form.type === t.value ? 'bg-brand-maroon text-white shadow-lg' : 'bg-white text-gray-400 border border-gray-100'}`}>
+                  form.event_type === t.value ? 'bg-brand-maroon text-white shadow-lg' : 'bg-white text-gray-400 border border-gray-100'}`}>
                 {t.label}
               </button>
             ))}

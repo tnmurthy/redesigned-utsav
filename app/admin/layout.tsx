@@ -50,10 +50,16 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </div>
           <h2 className="text-xl font-black text-gray-900 font-outfit mb-2">Access Restricted</h2>
           <p className="text-xs text-gray-400 font-bold mb-2">Your account is not linked to any temple as an admin.</p>
-          <p className="text-[10px] text-gray-300 font-bold mb-6">Contact your temple's owner to get added as staff.</p>
-          <Link href="/" className="inline-flex items-center gap-2 px-6 py-3 bg-gray-100 rounded-2xl font-black text-[10px] uppercase tracking-[0.15em] text-gray-600">
-            <Home className="w-4 h-4" /> Back to Home
-          </Link>
+          <p className="text-[10px] text-gray-300 font-bold mb-8">Contact your temple's owner to get added as staff, or register your own temple.</p>
+          
+          <div className="flex flex-col gap-3">
+            <Link href="/admin/register" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-brand-maroon text-white rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] shadow-lg active:scale-95 transition-all">
+              Register Your Temple
+            </Link>
+            <Link href="/" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-gray-100 rounded-2xl font-black text-[10px] uppercase tracking-[0.15em] text-gray-600 active:scale-95 transition-all">
+              <Home className="w-4 h-4" /> Back to Home
+            </Link>
+          </div>
         </div>
       </div>
     );

@@ -3,6 +3,8 @@
 -- Run AFTER 20260504000002_temple_admin_crm.sql
 -- ═══════════════════════════════════════════════════════════════
 
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+
 -- ─── INDEXES ──────────────────────────────────────────────────
 
 -- temple_admins: fast role lookup by user and temple
@@ -82,13 +84,14 @@ CREATE OR REPLACE VIEW public.v_booking_details AS
 SELECT
   b.id AS booking_id, b.temple_id, b.status AS booking_status,
   b.source_channel, b.total_amount, b.created_at AS booked_at,
-  up.full_name AS devotee_name, up.phone AS devotee_phone,
+  up.full_name AS devotee_name, u.phone AS devotee_phone, u.email AS devotee_email,
   s.name AS seva_name, s.default_price AS seva_price,
-  e.title AS event_title, e.type AS event_type,
+  e.title AS event_title, e.event_type,
   es.date AS slot_date, es.start_time, es.end_time,
   p.status AS payment_status, p.gateway, p.paid_at
 FROM public.bookings b
 LEFT JOIN public.user_profiles up ON up.user_id = b.user_id
+LEFT JOIN public.users u ON u.id = b.user_id
 LEFT JOIN public.sevas s ON s.id = b.seva_id
 LEFT JOIN public.event_slots es ON es.id = b.event_slot_id
 LEFT JOIN public.events e ON e.id = es.event_id
@@ -110,7 +113,7 @@ FROM public.temples t;
 -- Event with slot capacity summary
 CREATE OR REPLACE VIEW public.v_event_capacity AS
 SELECT
-  e.id AS event_id, e.temple_id, e.title, e.type, e.status,
+  e.id AS event_id, e.temple_id, e.title, e.event_type, e.status,
   e.start_datetime, e.end_datetime, e.max_capacity_default,
   coalesce(sum(es.capacity_total), 0) AS total_slots_capacity,
   coalesce(sum(es.capacity_reserved), 0) AS total_reserved,
@@ -123,9 +126,10 @@ GROUP BY e.id;
 CREATE OR REPLACE VIEW public.v_temple_staff AS
 SELECT
   ta.id, ta.temple_id, ta.role, ta.created_at,
-  ta.user_id, up.full_name, up.phone, up.email
+  ta.user_id, up.full_name, u.phone, u.email
 FROM public.temple_admins ta
-LEFT JOIN public.user_profiles up ON up.user_id = ta.user_id;
+LEFT JOIN public.user_profiles up ON up.user_id = ta.user_id
+LEFT JOIN public.users u ON u.id = ta.user_id;
 
 
 -- ─── PROCEDURES / FUNCTIONS ──────────────────────────────────

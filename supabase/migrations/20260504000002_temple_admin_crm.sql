@@ -92,18 +92,16 @@ CREATE POLICY "admins_manage_templates" ON public.notification_templates
 
 -- ═══════════════════════════════════════════════════════════════
 -- Content Ingestion Tables (Poster/Schedule Upload & OCR)
--- Uses uploaded_by_id (Django FK convention) for existing tables
+-- Aligned with ingestion/models.py
 -- ═══════════════════════════════════════════════════════════════
 
 CREATE TABLE IF NOT EXISTS public.ingested_assets (
   id uuid DEFAULT gen_random_uuid() PRIMARY KEY,
   temple_id uuid REFERENCES public.temples(id) ON DELETE CASCADE NOT NULL,
-  uploaded_by_id uuid REFERENCES auth.users(id) NOT NULL,
-  image_url text NOT NULL,
-  source_type text DEFAULT 'BOARD',
-  caption text DEFAULT '',
+  uploaded_by_id uuid REFERENCES auth.users(id),
+  image text NOT NULL,
+  source_type text DEFAULT 'POSTER',
   status text DEFAULT 'UPLOADED',
-  extracted_text text DEFAULT '',
   created_at timestamptz DEFAULT now(),
   processed_at timestamptz
 );
@@ -113,17 +111,27 @@ CREATE TABLE IF NOT EXISTS public.ingested_events (
   ingested_asset_id uuid REFERENCES public.ingested_assets(id) ON DELETE CASCADE NOT NULL,
   raw_text text DEFAULT '',
   suggested_title text DEFAULT '',
-  suggested_type text DEFAULT 'OTHER',
+  suggested_type text DEFAULT '',
   suggested_dates jsonb DEFAULT '[]',
-  suggested_price numeric(10,2) DEFAULT 0,
+  suggested_price numeric(10,2),
   confidence_score numeric(3,2) DEFAULT 0,
-  approved boolean DEFAULT false,
-  linked_event_id uuid REFERENCES public.events(id),
+  created_at timestamptz DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS public.ingested_sevas (
+  id uuid DEFAULT gen_random_uuid() PRIMARY KEY,
+  ingested_asset_id uuid REFERENCES public.ingested_assets(id) ON DELETE CASCADE NOT NULL,
+  raw_text text DEFAULT '',
+  suggested_name text DEFAULT '',
+  suggested_price numeric(10,2),
+  suggested_description text DEFAULT '',
+  confidence_score numeric(3,2) DEFAULT 0,
   created_at timestamptz DEFAULT now()
 );
 
 ALTER TABLE public.ingested_assets ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.ingested_events ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.ingested_sevas ENABLE ROW LEVEL SECURITY;
 
 CREATE POLICY "admins_manage_ingested_assets" ON public.ingested_assets
   FOR ALL USING (public.is_temple_admin(temple_id));
@@ -142,16 +150,33 @@ CREATE POLICY "admins_manage_ingested_events" ON public.ingested_events
     )
   );
 
+CREATE POLICY "admins_manage_ingested_sevas" ON public.ingested_sevas
+  FOR ALL USING (
+    EXISTS (
+      SELECT 1 FROM public.ingested_assets a
+      WHERE a.id = ingested_asset_id AND public.is_temple_admin(a.temple_id)
+    )
+  );
+
 -- ═══════════════════════════════════════════════════════════════
 -- Seed Data: Events, Slots, Demo Bookings
 -- ═══════════════════════════════════════════════════════════════
 
 -- Seed events for top 10 temples
-INSERT INTO public.events (temple_id, title, type, description, status, start_datetime, end_datetime, max_capacity_default)
-SELECT t.id, ev.title, ev.type, ev.descr, 'PUBLISHED',
+-- Only using columns verified in catalog/migrations/0001_initial.py
+INSERT INTO public.events (
+  id, temple_id, title, event_type, description, status, 
+  start_datetime, end_datetime, max_capacity_default,
+  venue_area, is_recurring, recurrence_rule,
+  created_at, updated_at
+)
+SELECT 
+  gen_random_uuid(), t.id, ev.title, ev.event_type, ev.descr, 'PUBLISHED',
   (now() + (ev.days_offset || ' days')::interval)::timestamptz,
   (now() + (ev.days_offset || ' days')::interval + '3 hours'::interval)::timestamptz,
-  ev.capacity
+  ev.capacity,
+  '', false, '',
+  now(), now()
 FROM (SELECT id FROM public.temples ORDER BY name LIMIT 10) t
 CROSS JOIN (VALUES
   ('Maha Shivaratri Celebrations', 'FESTIVAL', 'Grand celebration with abhishekam and cultural programs', 7, 500),
@@ -164,19 +189,25 @@ CROSS JOIN (VALUES
   ('Sri Rama Navami', 'FESTIVAL', 'Birth celebration of Lord Rama', 21, 600),
   ('Lakshmi Puja — Dhanteras', 'HOMAM', 'Special Lakshmi worship for wealth', 28, 150),
   ('Pravachanam — Bhagavad Gita', 'LECTURE', 'Weekly discourse on Bhagavad Gita', 4, 200)
-) AS ev(title, type, descr, days_offset, capacity)
+) AS ev(title, event_type, descr, days_offset, capacity)
 ON CONFLICT DO NOTHING;
 
 -- Seed event slots for the first 50 events
-INSERT INTO public.event_slots (event_id, seva_id, date, start_time, end_time, capacity_total, capacity_reserved, status)
-SELECT e.id,
+INSERT INTO public.event_slots (
+  id, event_id, seva_id, date, start_time, end_time, 
+  capacity_total, capacity_reserved, capacity_held, waitlist_capacity, status,
+  created_at, updated_at
+)
+SELECT 
+  gen_random_uuid(), e.id,
   (SELECT s.id FROM public.sevas s WHERE s.temple_id = e.temple_id LIMIT 1),
   (e.start_datetime::date),
   '06:00:00'::time,
   '09:00:00'::time,
   e.max_capacity_default,
   FLOOR(RANDOM() * e.max_capacity_default * 0.6)::int,
-  'OPEN'
+  0, 0, 'OPEN',
+  now(), now()
 FROM public.events e
 LIMIT 50
 ON CONFLICT DO NOTHING;

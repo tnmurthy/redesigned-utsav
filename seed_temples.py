@@ -15,66 +15,80 @@ def seed():
     print("Seeding temples...")
     
     # 1. Birla Mandir
-    birla, _ = Temple.objects.get_or_create(
+    birla, _ = Temple.objects.update_or_create(
         name="Birla Mandir",
-        city="Hyderabad",
-        state="Telangana",
         defaults={
+            "city": "Hyderabad",
+            "state": "Telangana",
             "country": "India",
             "primary_deity": "Lord Venkateswara",
             "main_language": "Telugu",
-            "timezone": "Asia/Kolkata"
+            "timezone": "Asia/Kolkata",
+            "is_featured": True,
+            "popularity_score": 95
         }
     )
     
     # 2. ISKCON Hyderabad
-    iskcon, _ = Temple.objects.get_or_create(
+    iskcon, _ = Temple.objects.update_or_create(
         name="ISKCON Hyderabad",
-        city="Hyderabad",
-        state="Telangana",
         defaults={
+            "city": "Hyderabad",
+            "state": "Telangana",
             "country": "India",
             "primary_deity": "Radha Madanmohan",
             "main_language": "English",
-            "timezone": "Asia/Kolkata"
+            "timezone": "Asia/Kolkata",
+            "is_featured": True,
+            "popularity_score": 88
         }
     )
 
     # 3. Chilkur Balaji Temple
-    chilkur, _ = Temple.objects.get_or_create(
+    chilkur, _ = Temple.objects.update_or_create(
         name="Chilkur Balaji Temple",
-        city="Hyderabad",
-        state="Telangana",
         defaults={
+            "city": "Hyderabad",
+            "state": "Telangana",
             "country": "India",
             "primary_deity": "Balaji",
             "main_language": "Telugu",
-            "timezone": "Asia/Kolkata"
+            "timezone": "Asia/Kolkata",
+            "is_featured": False,
+            "popularity_score": 82
         }
     )
 
     print("Seeding sevas...")
-    archana, _ = Seva.objects.get_or_create(
+    archana, _ = Seva.objects.update_or_create(
         temple=birla,
         name="Archana",
-        defaults={"default_price": Decimal("50.00")}
+        defaults={
+            "default_price": Decimal("50.00"),
+            "benefit_tags": ["Peace", "Prosperity"]
+        }
     )
     
-    abhishekam, _ = Seva.objects.get_or_create(
+    abhishekam, _ = Seva.objects.update_or_create(
         temple=birla,
         name="Abhishekam",
-        defaults={"default_price": Decimal("500.00")}
+        defaults={
+            "default_price": Decimal("500.00"),
+            "benefit_tags": ["Health", "Protection"]
+        }
     )
 
     print("Seeding events...")
-    suprabhatam, _ = Event.objects.get_or_create(
+    suprabhatam, _ = Event.objects.update_or_create(
         temple=birla,
         title="Suprabhatam",
         defaults={
             "event_type": "POOJA",
             "start_datetime": timezone.now().replace(hour=5, minute=0, second=0),
             "end_datetime": timezone.now().replace(hour=6, minute=0, second=0),
-            "status": "PUBLISHED"
+            "status": "PUBLISHED",
+            "benefit_tags": ["Peace"],
+            "editorial_description": "A soul-stirring morning ritual to awaken the divine presence within and without."
         }
     )
 

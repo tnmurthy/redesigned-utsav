@@ -2,75 +2,124 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { CalendarCheck, IndianRupee, BookOpen, CalendarDays, Camera, Users, Plus, ArrowRight } from 'lucide-react';
+import { 
+  IndianRupee, 
+  CalendarDays, 
+  Camera, 
+  Users, 
+  Plus, 
+  ArrowRight,
+  TrendingUp,
+  Activity,
+  Sparkles,
+  Ticket
+} from 'lucide-react';
 import { useTempleAdmin } from '@/app/hooks/useTempleAdmin';
 import { useAdminStats } from '@/app/hooks/useAdminStats';
-import StatCard from './components/StatCard';
 
 export default function AdminDashboard() {
   const { activeTempleId, activeTemple } = useTempleAdmin();
   const { stats, loading } = useAdminStats(activeTempleId);
 
   return (
-    <div className="p-6 lg:p-10 max-w-5xl">
-      {/* Welcome */}
-      <div className="mb-8">
-        <h1 className="text-2xl lg:text-3xl font-black text-gray-900 font-outfit">
-          Namaskaram 🙏
-        </h1>
-        <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mt-1">
-          {activeTemple?.name || 'Select a temple'} — Today&apos;s Overview
-        </p>
-      </div>
-
-      {/* Stats Grid */}
-      <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
-        <StatCard icon={<CalendarCheck />} value={loading ? '—' : stats.todayBookings} label="Today's Bookings" accent="maroon" />
-        <StatCard icon={<IndianRupee />} value={loading ? '—' : `₹${formatAmount(stats.monthRevenue)}`} label="This Month" accent="green" />
-        <StatCard icon={<BookOpen />} value={loading ? '—' : stats.activeSevas} label="Active Sevas" accent="saffron" />
-        <StatCard icon={<CalendarDays />} value={loading ? '—' : stats.upcomingEvents} label="Upcoming Events" accent="blue" />
-        <StatCard icon={<Camera />} value={loading ? '—' : stats.pendingIngestions} label="Pending Review" accent="purple" />
-        <StatCard icon={<Users />} value={loading ? '—' : stats.totalStaff} label="Staff Members" accent="red" />
-      </div>
-
-      {/* Quick Actions */}
-      <div className="mb-10">
-        <h3 className="text-[10px] font-black text-gray-300 uppercase tracking-[0.3em] mb-4 ml-1">Quick Actions</h3>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <QuickAction href="/admin/sevas" icon={<Plus />} label="Add Seva" color="saffron" />
-          <QuickAction href="/admin/events/new" icon={<CalendarDays />} label="New Event" color="blue" />
-          <QuickAction href="/admin/ingest" icon={<Camera />} label="Upload Schedule" color="purple" />
-          <QuickAction href="/admin/bookings" icon={<CalendarCheck />} label="View Bookings" color="maroon" />
+    <div className="flex flex-col h-full bg-surface-bright overflow-hidden font-sans pb-24">
+      
+      {/* Top Bar */}
+      <header className="px-6 pt-12 pb-6">
+        <div className="space-y-1">
+          <p className="text-[10px] font-black text-primary uppercase tracking-[0.3em] opacity-60">Suprabhatam, Admin 🕉️</p>
+          <h1 className="text-3xl font-serif font-bold text-secondary leading-tight">
+            {activeTemple?.name || 'Temple Dashboard'}
+          </h1>
+          <p className="text-[11px] font-bold text-on-surface-variant/40 flex items-center gap-1.5 uppercase tracking-widest mt-1">
+            <Activity className="w-3.5 h-3.5 text-secondary" />
+            Live Analytics — {new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
+          </p>
         </div>
-      </div>
+      </header>
 
-      {/* Recent Activity Placeholder */}
-      <div>
-        <div className="flex items-center justify-between mb-4">
-          <h3 className="text-[10px] font-black text-gray-300 uppercase tracking-[0.3em] ml-1">Recent Bookings</h3>
-          <Link href="/admin/bookings" className="text-[10px] font-black text-brand-maroon uppercase tracking-wider flex items-center gap-1">
-            View All <ArrowRight className="w-3 h-3" />
-          </Link>
-        </div>
-        <RecentBookings templeId={activeTempleId} />
-      </div>
+      <main className="flex-1 overflow-y-auto px-6 space-y-10">
+        
+        {/* Analytics Bento Grid */}
+        <section className="grid grid-cols-2 grid-rows-2 gap-4 h-[320px]">
+          {/* Revenue (Large) */}
+          <div className="col-span-1 row-span-2 p-6 spiritual-gradient rounded-[2.5rem] text-white flex flex-col justify-between shadow-level-2 relative overflow-hidden">
+            <div className="relative z-10">
+              <div className="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/20 mb-4">
+                <IndianRupee className="w-5 h-5" />
+              </div>
+              <p className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60">This Month</p>
+              <h2 className="text-3xl font-serif font-bold mt-1">₹{loading ? '—' : formatAmount(stats.monthRevenue)}</h2>
+            </div>
+            <div className="relative z-10 flex items-center gap-2 text-[10px] font-bold bg-white/10 w-fit px-3 py-1.5 rounded-full border border-white/10">
+               <TrendingUp className="w-3.5 h-3.5" />
+               +12.4%
+            </div>
+            <div className="absolute -right-8 -bottom-8 w-32 h-32 bg-white/5 rounded-full blur-2xl"></div>
+          </div>
+
+          {/* Today's Bookings */}
+          <div className="p-5 bg-white rounded-[2rem] border border-outline/5 shadow-level-1 flex flex-col justify-between group hover:shadow-level-2 transition-all">
+             <div className="flex justify-between items-start">
+               <div className="w-9 h-9 rounded-xl bg-primary/5 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                 <Ticket className="w-4.5 h-4.5" />
+               </div>
+               <span className="text-[9px] font-black text-on-surface-variant/20 uppercase tracking-widest">Today</span>
+             </div>
+             <div>
+                <h3 className="text-2xl font-serif font-bold text-secondary">{loading ? '—' : stats.todayBookings}</h3>
+                <p className="text-[9px] font-black text-on-surface-variant/40 uppercase tracking-widest">Active Sevas</p>
+             </div>
+          </div>
+
+          {/* Pending Reviews */}
+          <div className="p-5 bg-white rounded-[2rem] border border-outline/5 shadow-level-1 flex flex-col justify-between group hover:shadow-level-2 transition-all">
+             <div className="flex justify-between items-start">
+               <div className="w-9 h-9 rounded-xl bg-secondary/5 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-colors">
+                 <Camera className="w-4.5 h-4.5" />
+               </div>
+               <span className="text-[9px] font-black text-on-surface-variant/20 uppercase tracking-widest">Queue</span>
+             </div>
+             <div>
+                <h3 className="text-2xl font-serif font-bold text-secondary">{loading ? '—' : stats.pendingIngestions}</h3>
+                <p className="text-[9px] font-black text-on-surface-variant/40 uppercase tracking-widest">OCR Verifications</p>
+             </div>
+          </div>
+        </section>
+
+        {/* Quick Actions Tiles */}
+        <section className="space-y-4">
+           <h3 className="text-[10px] font-black text-on-surface-variant/30 uppercase tracking-[0.3em] ml-1">Quick Management</h3>
+           <div className="grid grid-cols-2 gap-3">
+              {[
+                { href: '/admin/sevas', icon: Sparkles, label: 'Add Seva', bg: 'bg-primary/5', text: 'text-primary' },
+                { href: '/admin/events/new', icon: CalendarDays, label: 'New Event', bg: 'bg-secondary/5', text: 'text-secondary' },
+                { href: '/admin/ingest', icon: Camera, label: 'Upload Board', bg: 'bg-primary/5', text: 'text-primary' },
+                { href: '/admin/staff', icon: Users, label: 'Staff Hub', bg: 'bg-secondary/5', text: 'text-secondary' },
+              ].map((action) => (
+                <Link key={action.label} href={action.href} className="flex items-center gap-3 p-4 bg-white rounded-2xl border border-outline/5 hover:shadow-level-1 transition-all active:scale-95 group">
+                  <div className={`w-10 h-10 rounded-xl ${action.bg} ${action.text} flex items-center justify-center group-hover:bg-on-surface-variant group-hover:text-white transition-colors`}>
+                    <action.icon className="w-5 h-5" />
+                  </div>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-on-surface-variant/80">{action.label}</span>
+                </Link>
+              ))}
+           </div>
+        </section>
+
+        {/* Recent Bookings Hub */}
+        <section className="space-y-4 pb-12">
+          <div className="flex items-center justify-between px-1">
+            <h3 className="text-[10px] font-black text-on-surface-variant/30 uppercase tracking-[0.3em]">Recent Bookings</h3>
+            <Link href="/admin/bookings" className="text-[10px] font-black text-primary uppercase tracking-widest flex items-center gap-1">
+              Hub <ArrowRight className="w-3 h-3" />
+            </Link>
+          </div>
+          <RecentBookings templeId={activeTempleId} />
+        </section>
+
+      </main>
     </div>
-  );
-}
-
-function QuickAction({ href, icon, label, color }: { href: string; icon: React.ReactElement; label: string; color: string }) {
-  const colorMap: Record<string, string> = {
-    saffron: 'bg-brand-saffron/10 text-brand-saffron hover:bg-brand-saffron/20',
-    blue: 'bg-blue-50 text-blue-600 hover:bg-blue-100',
-    purple: 'bg-purple-50 text-purple-600 hover:bg-purple-100',
-    maroon: 'bg-brand-maroon/5 text-brand-maroon hover:bg-brand-maroon/10',
-  };
-
-  return (
-    <Link href={href} className={`flex items-center gap-3 p-4 rounded-2xl transition-all active:scale-95 ${colorMap[color] || colorMap.maroon}`}>
-      {React.cloneElement(icon as React.ReactElement<any>, { className: 'w-5 h-5' })}
-      <span className="text-[10px] font-black uppercase tracking-widest">{label}</span>
-    </Link>
   );
 }
 
@@ -84,7 +133,7 @@ function RecentBookings({ templeId }: { templeId: string | null }) {
     const supabase = createClient();
     supabase
       .from('bookings')
-      .select('id, status, total_amount, created_at, source_channel, user:user_profiles!bookings_user_id_fkey(full_name), seva:sevas(name)')
+      .select('id, status, total_amount, created_at, user:user_profiles!bookings_user_id_fkey(full_name), seva:sevas(name)')
       .eq('temple_id', templeId)
       .order('created_at', { ascending: false })
       .limit(5)
@@ -92,8 +141,12 @@ function RecentBookings({ templeId }: { templeId: string | null }) {
       .catch(() => setLoading(false));
   }, [templeId]);
 
-  if (loading) return <div className="p-8 text-center"><div className="animate-spin rounded-full h-6 w-6 border-b-2 border-brand-maroon mx-auto"></div></div>;
-  if (!bookings.length) return <div className="p-8 text-center text-xs font-bold text-gray-300 uppercase tracking-widest">No bookings yet</div>;
+  if (loading) return <div className="p-8 flex justify-center"><div className="w-6 h-6 border-2 border-primary/20 border-t-primary rounded-full animate-spin"></div></div>;
+  if (!bookings.length) return (
+    <div className="p-12 text-center bg-white rounded-[2rem] border border-dashed border-outline/10">
+      <p className="text-[10px] font-black text-on-surface-variant/30 uppercase tracking-widest">No recent applications</p>
+    </div>
+  );
 
   const statusColors: Record<string, string> = {
     CONFIRMED: 'bg-green-100 text-green-700',
@@ -105,16 +158,16 @@ function RecentBookings({ templeId }: { templeId: string | null }) {
   return (
     <div className="space-y-2">
       {bookings.map((b: any) => (
-        <div key={b.id} className="flex items-center justify-between p-4 bg-white rounded-2xl border border-gray-50 shadow-sm">
+        <div key={b.id} className="flex items-center justify-between p-4 bg-white rounded-2xl border border-outline/5 shadow-sm active:scale-[0.99] transition-all">
           <div className="flex-1 min-w-0">
-            <p className="text-xs font-black text-gray-800 truncate">{b.user?.full_name || 'Devotee'}</p>
-            <p className="text-[10px] font-bold text-gray-400">{b.seva?.name || 'Seva'}</p>
+            <h5 className="font-serif font-bold text-secondary text-sm truncate">{b.user?.full_name || 'Anonymous Devotee'}</h5>
+            <p className="text-[10px] font-bold text-on-surface-variant/40 uppercase tracking-wider">{b.seva?.name || 'Sacred Ritual'}</p>
           </div>
           <div className="text-right ml-4">
-            <span className={`inline-block px-2 py-0.5 rounded-full text-[8px] font-black uppercase tracking-wider ${statusColors[b.status] || 'bg-gray-100 text-gray-500'}`}>
+            <span className={`inline-block px-2 py-0.5 rounded-lg text-[8px] font-black uppercase tracking-wider ${statusColors[b.status] || 'bg-surface-dim text-on-surface-variant/40'}`}>
               {b.status?.replace('_', ' ')}
             </span>
-            <p className="text-[10px] font-black text-gray-600 mt-1">₹{b.total_amount || 0}</p>
+            <p className="text-[11px] font-black text-primary mt-1">₹{Math.round(b.total_amount || 0)}</p>
           </div>
         </div>
       ))}
