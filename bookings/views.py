@@ -7,6 +7,7 @@ from .serializers import (
     BookingListSerializer,
     BookingResponseSerializer,
     ConfirmBookingSerializer,
+    CreateBookingSerializer,
     CreateHoldSerializer,
     HoldResponseSerializer,
     QRCodeSerializer,
@@ -23,7 +24,22 @@ from .services import (
 class BookingConfirmView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
+    def get(self, request):
+        bookings = BookingService.get_user_bookings(
+            user=request.user,
+            status=request.query_params.get('status'),
+        )
+        serializer = BookingListSerializer(bookings, many=True)
+        return Response(serializer.data)
+
     def post(self, request):
+        if 'hold_token' not in request.data:
+            serializer = CreateBookingSerializer(data=request.data)
+            serializer.is_valid(raise_exception=True)
+            booking = serializer.save(user=request.user)
+            response_serializer = BookingResponseSerializer(booking)
+            return Response(response_serializer.data, status=status.HTTP_201_CREATED)
+
         serializer = ConfirmBookingSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
 

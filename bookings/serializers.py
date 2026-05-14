@@ -45,7 +45,8 @@ class CreateBookingSerializer(serializers.ModelSerializer):
 
     def create(self, validated_data):
         attendees_data = validated_data.pop('attendees', [])
-        booking = Booking.objects.create(**validated_data)
+        user = validated_data.pop('user', None) or self.context['request'].user
+        booking = Booking.objects.create(user=user, **validated_data)
         for attendee_data in attendees_data:
             BookingAttendee.objects.create(booking=booking, **attendee_data)
         return booking
