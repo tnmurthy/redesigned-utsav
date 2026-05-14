@@ -71,7 +71,7 @@ class NotificationService:
 
         payload = {
             'booking_id': str(booking_obj.id),
-            'seva_name': booking_obj.seva.name if booking_obj.seva else booking_obj.event_slot.event.name,
+            'seva_name': self._booking_display_name(booking_obj),
             'temple_name': booking_obj.temple.name,
             'event_date': booking_obj.event_slot.date.strftime('%Y-%m-%d'),
             'event_time': booking_obj.event_slot.start_time.strftime('%H:%M') if booking_obj.event_slot.start_time else '',
@@ -92,7 +92,7 @@ class NotificationService:
 
         payload = {
             'booking_id': str(booking_obj.id),
-            'seva_name': booking_obj.seva.name if booking_obj.seva else booking_obj.event_slot.event.name,
+            'seva_name': self._booking_display_name(booking_obj),
             'temple_name': booking_obj.temple.name,
             'event_date': booking_obj.event_slot.date.strftime('%Y-%m-%d'),
             'event_time': booking_obj.event_slot.start_time.strftime('%H:%M') if booking_obj.event_slot.start_time else '',
@@ -106,7 +106,7 @@ class NotificationService:
 
         if not isinstance(checkin, Checkin):
             try:
-                checkin_obj = Checkin.objects.select_related('checkin_point', 'booking_id').get(id=checkin)
+                checkin_obj = Checkin.objects.select_related('checkin_point').get(id=checkin)
             except Checkin.DoesNotExist:
                 return []
         else:
@@ -138,7 +138,7 @@ class NotificationService:
 
         payload = {
             'booking_id': str(booking_obj.id),
-            'seva_name': booking_obj.seva.name if booking_obj.seva else booking_obj.event_slot.event.name,
+            'seva_name': self._booking_display_name(booking_obj),
             'temple_name': booking_obj.temple.name,
             'total_amount': str(booking_obj.total_amount),
             'payment_date': timezone.now().strftime('%Y-%m-%d'),
@@ -156,7 +156,7 @@ class NotificationService:
 
         payload = {
             'booking_id': str(booking_obj.id),
-            'seva_name': booking_obj.seva.name if booking_obj.seva else booking_obj.event_slot.event.name,
+            'seva_name': self._booking_display_name(booking_obj),
             'temple_name': booking_obj.temple.name,
             'event_date': booking_obj.event_slot.date.strftime('%Y-%m-%d') if booking_obj.event_slot else '',
             'cancellation_date': timezone.now().strftime('%Y-%m-%d'),
@@ -164,15 +164,15 @@ class NotificationService:
 
         return self.send(booking_obj.user, 'BOOKING_CANCELLED', payload, booking_obj.temple_id)
 
-    def _send_sms(self, user, rendered_body):
-        logger.info(f'[MOCK SMS] To: {user.phone_number if hasattr(user, "phone_number") else "N/A"} | Body: {rendered_body[:100]}...')
+    def _send_sms(self, user, subject, body):
+        logger.info(f'[MOCK SMS] To: {getattr(user, "phone", "N/A")} | Body: {body[:100]}...')
 
     def _send_email(self, user, subject, body):
-        email = user.email if hasattr(user, 'email') else 'N/A'
+        email = getattr(user, 'email', 'N/A')
         logger.info(f'[MOCK EMAIL] To: {email} | Subject: {subject}')
 
-    def _send_whatsapp(self, user, body):
-        logger.info(f'[MOCK WHATSAPP] To: {user.phone_number if hasattr(user, "phone_number") else "N/A"} | Body: {body[:100]}...')
+    def _send_whatsapp(self, user, subject, body):
+        logger.info(f'[MOCK WHATSAPP] To: {getattr(user, "phone", "N/A")} | Body: {body[:100]}...')
 
     def _send_push(self, user, title, body):
         logger.info(f'[MOCK PUSH] To: {user.id} | Title: {title} | Body: {body[:100]}...')
@@ -189,3 +189,11 @@ class NotificationService:
             return str(payload.get(key, match.group(0)))
 
         return pattern.sub(replace_match, template)
+
+    @staticmethod
+    def _booking_display_name(booking):
+        if booking.seva:
+            return booking.seva.name
+        if booking.event_slot and booking.event_slot.event:
+            return booking.event_slot.event.title
+        return ''

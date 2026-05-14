@@ -69,7 +69,7 @@ class DonationCreateView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
     def post(self, request):
-        campaign_id = request.data.get('campaign_id')
+        campaign_id = request.data.get('campaign_id') or request.data.get('campaign')
         amount = request.data.get('amount')
         mode = request.data.get('mode', 'ONLINE')
 
@@ -93,6 +93,7 @@ class DonationCreateView(APIView):
             campaign=campaign,
             amount=amount,
             mode=mode,
+            receipt_number=f'RCP-{uuid.uuid4().hex[:10].upper()}',
             status='PENDING',
         )
 
@@ -101,13 +102,14 @@ class DonationCreateView(APIView):
             return Response(
                 {
                     'donation_id': donation.id,
+                    'receipt_number': donation.receipt_number,
+                    'status': donation.status,
                     'payment': payment_data,
                 },
                 status=status.HTTP_201_CREATED
             )
         else:
             donation.status = 'COMPLETED'
-            donation.receipt_number = f'RCP-{uuid.uuid4().hex[:10].upper()}'
             donation.save()
             return Response(
                 {
