@@ -19,8 +19,13 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 
+from .views import AdminAnalyticsView, DiscoveryHomeView, HealthView
+
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/health/', HealthView.as_view(), name='health'),
+    path('api/discovery/home/', DiscoveryHomeView.as_view(), name='discovery-home'),
+    path('api/admin/analytics/', AdminAnalyticsView.as_view(), name='admin-analytics'),
     path('api/auth/', include('rest_framework.urls')),
     path('api/', include('identity.urls')),
     path('api/temples/', include('temples.urls')),
