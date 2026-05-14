@@ -10,6 +10,7 @@ from rest_framework.test import APIClient
 from catalog.models import Event
 from temples.models import Temple
 from .models import EventSlot, SlotHold
+from .services import expire_slot_holds
 
 User = get_user_model()
 
@@ -99,3 +100,47 @@ class SlotHoldsAPITest(TestCase):
             format='json',
         )
         self.assertEqual(response.status_code, status.HTTP_409_CONFLICT)
+
+
+class ExpireSlotHoldsServiceTest(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user(email='hold_expiry@temple.org', password='pass123')
+        self.temple = Temple.objects.create(
+            name='Expiry Temple',
+            address_line1='Expiry St',
+            city='Mysore',
+            state='Karnataka',
+        )
+        now = timezone.now()
+        self.event = Event.objects.create(
+            temple=self.temple,
+            title='Expiry Event',
+            start_datetime=now,
+            end_datetime=now,
+        )
+        self.slot = EventSlot.objects.create(
+            event=self.event,
+            date=timezone.now().date(),
+            start_time='07:00',
+            end_time='08:00',
+            capacity_total=10,
+            capacity_held=2,
+        )
+
+    def test_expire_slot_holds_releases_capacity(self):
+        hold = SlotHold.objects.create(
+            event_slot=self.slot,
+            user=self.user,
+            quantity=2,
+            hold_token='expired-token',
+            expires_at=timezone.now() - timedelta(minutes=1),
+        )
+
+        result = expire_slot_holds()
+
+        hold.refresh_from_db()
+        self.slot.refresh_from_db()
+        self.assertEqual(result['expired_holds'], 1)
+        self.assertEqual(result['released_capacity'], 2)
+        self.assertEqual(hold.status, 'EXPIRED')
+        self.assertEqual(self.slot.capacity_held, 0)
