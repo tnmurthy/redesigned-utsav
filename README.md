@@ -83,13 +83,6 @@ docs + *.md     Product, architecture, roadmap, and UI reference docs
 
 Use these files for deeper context:
 
-- `/home/runner/work/redesigned-utsav/redesigned-utsav/01-product-vision-and-scope.md`
-- `/home/runner/work/redesigned-utsav/redesigned-utsav/02-user-personas-and-journeys.md`
-- `/home/runner/work/redesigned-utsav/redesigned-utsav/03-system-architecture-hld.md`
-- `/home/runner/work/redesigned-utsav/redesigned-utsav/04-domain-model-and-db-schema.md`
-- `/home/runner/work/redesigned-utsav/redesigned-utsav/05-api-design.md`
-- `/home/runner/work/redesigned-utsav/redesigned-utsav/09-roadmap-and-team-structure.md`
-- `/home/runner/work/redesigned-utsav/redesigned-utsav/10-temple-utsav-ui-screens.md`
 - `./01-product-vision-and-scope.md`
 - `./02-user-personas-and-journeys.md`
 - `./03-system-architecture-hld.md`
