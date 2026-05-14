@@ -1,70 +1,164 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Redesigned Utsav HUB
 
-## Getting Started
+TempleUtsav is a multi-tenant platform for discovering temples, booking sevas, managing temple operations, and tracking live performance through a product-owner/admin dashboard.
 
-First, run the development server:
+It combines a mobile-first devotee experience with a temple operations workspace for bookings, events, staff, OCR-based board ingestion, notifications, and analytics.
+
+## What this project includes
+
+### Devotee experience
+- Discover nearby temples and trending sevas
+- View temple profiles, events, and seva catalogs
+- Book ritual slots and view booking passes
+- Manage profile, favourites, family members, and notification preferences
+
+### Temple operations and product-owner tooling
+- Temple admin dashboard with live analytics
+- Booking and revenue visibility
+- Event and seva management
+- Staff management
+- OCR ingestion workflow for temple boards and posters
+- Notifications and engagement flows
+
+### Platform foundations
+- Multi-tenant data model for temples, sevas, events, bookings, donations, and staff
+- Supabase-backed auth, storage, and Postgres data layer
+- Django API layer for business logic
+- Next.js App Router frontend for devotee and admin journeys
+
+## Product scope
+
+The MVP is designed to digitize temple participation end to end:
+
+- Temple listings and profiles
+- Event and seva catalogs
+- Slot-based bookings
+- Donations
+- QR-based confirmations and attendance workflows
+- Temple admin console
+- Volunteer and check-in support
+- OCR-assisted content ingestion
+
+Primary user groups:
+- Devotees
+- Temple admins / trust members
+- Volunteers / gate staff
+- Platform operators
+
+## Architecture
+
+The repository follows a serverless-first shape:
+
+- **Frontend:** Next.js 16 + React 19 in `app/`
+- **Backend API:** Django 6 apps exposed through Vercel Python routes
+- **Data layer:** Supabase / Postgres with migrations in `supabase/migrations/`
+- **Deployment:** Vercel routes Next.js pages and `/api/*` traffic
+
+High-level flow:
+
+1. Next.js renders the devotee and admin experiences.
+2. Supabase powers authentication and read-heavy queries.
+3. Django handles complex write flows and domain logic.
+4. Supabase/Postgres stores operational and analytics data.
+
+## Repository map
+
+```text
+app/            Next.js app router UI for devotee, admin, booking, profile, and discovery flows
+identity/       Django identity and auth domain
+temples/        Temple domain models and APIs
+catalog/        Seva and event catalog domain
+inventory/      Capacity and inventory logic
+bookings/       Booking flows, QR, and confirmation domain
+payments/       Payment and donation flows
+notifications/  Notification templates and delivery domain
+checkin/        Volunteer / check-in domain
+ingestion/      OCR ingestion review pipeline
+supabase/       SQL migrations, views, and procedures
+agents/         Agent scaffolding and Notion update helpers
+docs + *.md     Product, architecture, roadmap, and UI reference docs
+```
+
+## Key product documents
+
+Use these files for deeper context:
+
+- `./01-product-vision-and-scope.md`
+- `./02-user-personas-and-journeys.md`
+- `./03-system-architecture-hld.md`
+- `./04-domain-model-and-db-schema.md`
+- `./05-api-design.md`
+- `./09-roadmap-and-team-structure.md`
+- `./10-temple-utsav-ui-screens.md`
+
+## Getting started
+
+### Frontend prerequisites
+- Node.js 20+
+- npm
+
+### Backend prerequisites
+- Python 3.12+
+- pip / virtualenv
+
+### Environment variables
+
+Frontend:
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+
+Backend:
+- `DATABASE_URL`
+- `SUPABASE_JWT_SECRET`
+- `DJANGO_SECRET_KEY`
+- `DJANGO_DEBUG`
+- `ALLOWED_HOSTS`
+
+### Install dependencies
+
+```bash
+npm install
+python -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+```
+
+### Run the frontend
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-## Phase 1 Agent Task List
-
-This project includes an agent scaffolding layer under `redesigned-utsav/agents/` for Phase 1 work.
-
-### Task summary
-
-- IdentityAgent: review auth flows, signup/login, session handling, and Phase 1 user onboarding.
-- TempleCatalogAgent: audit temple catalog and inventory models, verify schema alignment, and define content seeding tasks.
-- BookingAgent: document booking flow, slot hold retry behavior, confirmation rules, and status transitions.
-- PaymentAgent: define mock payment flow, checkout callbacks, payment statuses, and reconciliation rules.
-- NotificationAgent: define confirmation/reminder triggers, channel fallbacks, scheduler requirements, and localization.
-- UIUXAgent: design visual workflows, wireframes, screen mocks, and launch-ready asset inventory.
-- DocumentationAgent: generate progress reports and Notion-ready updates for team tracking.
-
-### Run the automation runner
-
-A reusable automation runner is available at `redesigned-utsav/agents/runner.py`.
-
-Run a one-shot pass:
+### Run the Django backend locally
 
 ```bash
-cd redesigned-utsav
-python agents/runner.py --once
+. .venv/bin/activate
+python manage.py migrate
+python manage.py runserver
 ```
 
-Run periodic supervision every 10 minutes:
+### Useful commands
 
 ```bash
-cd redesigned-utsav
-python agents/runner.py --interval 10
+npm run lint
+npm run build
+python manage.py check
 ```
 
-This runner prints each agent’s task list and a timestamped progress summary on every cycle.
-### Notion Integration
+## Data and analytics
 
-The DocumentationAgent automatically generates Notion-ready updates in `agents/notion-update.md` on each cycle. Copy this content to your Notion page for team visibility and task tracking.## Deploy on Vercel
+The Supabase SQL layer includes:
+- CRM-style tables for devotees and temple admins
+- dashboard views such as booking details and temple stats
+- helper procedures for booking trends, status breakdowns, top sevas, and event availability
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Roadmap snapshot
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Phase 1:** MVP for a small number of temples in one city
+- **Phase 2:** Pilot scale with OCR, volunteer tooling, donations, and analytics
+- **Phase 3:** City-scale growth with service decomposition and partner integrations
+
+## Notes
+
+- The current UI is mobile-first and heavily focused on the devotee and temple-admin journeys.
+- The repository also contains agent scaffolding used for structured execution and Notion-ready updates.
