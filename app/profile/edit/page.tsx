@@ -195,10 +195,16 @@ export default function ProfileEditPage() {
   );
 }
 
-function SectionHeader({ dot, label }: { dot: 'saffron' | 'maroon'; label: string }) {
+function SectionHeader({ dot, label }: { dot: 'saffron' | 'maroon' | 'primary' | 'secondary'; label: string }) {
+  const colorMap = {
+    saffron: 'bg-brand-saffron',
+    maroon: 'bg-brand-maroon',
+    primary: 'bg-primary',
+    secondary: 'bg-secondary',
+  };
   return (
     <div className="flex items-center gap-2 mb-6 ml-2">
-      <div className={`w-1.5 h-1.5 rounded-full ${dot === 'saffron' ? 'bg-brand-saffron' : 'bg-brand-maroon'}`}></div>
+      <div className={`w-1.5 h-1.5 rounded-full ${colorMap[dot]}`}></div>
       <h4 className="text-[10px] font-black text-gray-300 uppercase tracking-[0.3em]">{label}</h4>
     </div>
   );

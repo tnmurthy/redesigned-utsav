@@ -3,6 +3,10 @@ import { Noto_Serif, Be_Vietnam_Pro } from "next/font/google";
 import "./globals.css";
 import BottomNav from "./components/BottomNav";
 
+// This app uses Supabase auth/SSR — prevent static pre-rendering
+export const dynamic = 'force-dynamic';
+
+
 const notoSerif = Noto_Serif({ 
   subsets: ["latin"], 
   variable: "--font-serif",
