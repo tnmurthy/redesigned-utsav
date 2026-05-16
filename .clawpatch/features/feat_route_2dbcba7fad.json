@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "featureId": "feat_route_2dbcba7fad",
+  "title": "Route /profile/favourites",
+  "summary": "Web route implemented by app/profile/favourites/page.tsx.",
+  "kind": "route",
+  "source": "next-app-route",
+  "confidence": "high",
+  "entrypoints": [
+    {
+      "path": "app/profile/favourites/page.tsx",
+      "symbol": null,
+      "route": "/profile/favourites",
+      "command": null
+    }
+  ],
+  "ownedFiles": [
+    {
+      "path": "app/profile/favourites/page.tsx",
+      "reason": "entrypoint"
+    }
+  ],
+  "contextFiles": [],
+  "tests": [],
+  "tags": [
+    "next",
+    "web"
+  ],
+  "trustBoundaries": [
+    "user-input",
+    "network",
+    "serialization"
+  ],
+  "status": "pending",
+  "lock": null,
+  "findingIds": [],
+  "patchAttemptIds": [],
+  "analysisHistory": [],
+  "createdAt": "2026-05-16T15:42:45.118Z",
+  "updatedAt": "2026-05-16T15:42:45.118Z"
+}

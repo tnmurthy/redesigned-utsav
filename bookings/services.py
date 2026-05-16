@@ -133,6 +133,7 @@ class BookingService:
 
     @classmethod
     def cancel_booking(cls, booking_id, user):
+        from bookings.models import Booking, BookingAuditLog
         with transaction.atomic():
             booking = Booking.objects.select_for_update().filter(
                 id=booking_id,
@@ -158,7 +159,6 @@ class BookingService:
             booking.status = 'CANCELLED'
             booking.save(update_fields=['status', 'updated_at'])
 
-            from bookings.models import BookingAuditLog
             BookingAuditLog.objects.create(
                 booking=booking,
                 action='STATUS_CHANGE',
@@ -186,6 +186,7 @@ class BookingService:
 
     @classmethod
     def get_user_bookings(cls, user, status=None):
+        from bookings.models import Booking
         queryset = Booking.objects.filter(user=user).select_related(
             'temple', 'event_slot', 'seva'
         ).prefetch_related('attendees')
