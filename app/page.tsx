@@ -14,6 +14,12 @@ import Link from 'next/link';
 import OfferingBar from './components/OfferingBar';
 import { createClient } from '@/utils/supabase/client';
 
+const getImageUrl = (imagePath: string | undefined, defaultUrl: string) => {
+  if (!imagePath) return defaultUrl;
+  if (imagePath.startsWith('http')) return imagePath;
+  return defaultUrl;
+};
+
 export default function Page() {
   const [temples, setTemples] = useState<any[]>([]);
   const [activeBooking, setActiveBooking] = useState<any>(null);
@@ -160,7 +166,7 @@ export default function Page() {
               <>
                 {/* Large Featured Card */}
                 <Link href={`/temples/${temples[0].id}`} className="col-span-2 relative h-64 rounded-[2.5rem] overflow-hidden group shadow-level-2">
-                  <img src={temples[0].images?.[0]?.image || 'https://images.unsplash.com/photo-1590731130394-77c8e9c39ac1?auto=format&fit=crop&q=80&w=800'} 
+                  <img src={getImageUrl(temples[0].images?.[0]?.image, 'https://images.unsplash.com/photo-1590731130394-77c8e9c39ac1?auto=format&fit=crop&q=80&w=800')} 
                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt={temples[0].name} />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
                   <div className="absolute bottom-6 left-6 right-6 flex justify-between items-end">
@@ -179,7 +185,7 @@ export default function Page() {
                 {/* Smaller items */}
                 {temples.slice(1, 3).map((t) => (
                   <Link key={t.id} href={`/temples/${t.id}`} className="relative h-48 rounded-[2rem] overflow-hidden group shadow-level-1">
-                    <img src={t.images?.[0]?.image || 'https://images.unsplash.com/photo-1590731130394-77c8e9c39ac1?auto=format&fit=crop&q=80&w=400'} 
+                    <img src={getImageUrl(t.images?.[0]?.image, 'https://images.unsplash.com/photo-1590731130394-77c8e9c39ac1?auto=format&fit=crop&q=80&w=400')} 
                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt={t.name} />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
                     <div className="absolute bottom-4 left-4 right-4">
