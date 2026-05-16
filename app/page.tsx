@@ -12,7 +12,14 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import OfferingBar from './components/OfferingBar';
+import GuidedTour from './components/GuidedTour';
 import { createClient } from '@/utils/supabase/client';
+
+const getImageUrl = (imagePath: string | undefined, defaultUrl: string) => {
+  if (!imagePath) return defaultUrl;
+  if (imagePath.startsWith('http')) return imagePath;
+  return defaultUrl;
+};
 
 export default function Page() {
   const [temples, setTemples] = useState<any[]>([]);
@@ -53,6 +60,7 @@ export default function Page() {
 
   return (
     <div className="flex flex-col h-full bg-surface overflow-hidden font-sans pb-24">
+      <GuidedTour />
       
       {/* Top Header */}
       <header className="flex justify-between items-center w-full px-5 h-16 sticky top-0 z-50 bg-surface/90 backdrop-blur-md border-b border-outline/5">
@@ -80,7 +88,7 @@ export default function Page() {
         </section>
 
         {/* Active Sevas Card */}
-        <section className="px-5 mb-8">
+        <section id="tour-active-sevas" className="px-5 mb-8">
           <div className="relative overflow-hidden rounded-[2.5rem] p-6 spiritual-gradient text-white shadow-level-2">
             <div className="relative z-10 flex justify-between items-start">
               <div className="space-y-4">
@@ -114,7 +122,7 @@ export default function Page() {
         </section>
 
         {/* Divine Calendar */}
-        <section className="mb-10">
+        <section id="tour-calendar" className="mb-10">
           <div className="px-5 flex justify-between items-end mb-4">
             <h2 className="text-xl font-serif font-bold text-secondary flex items-center gap-2">
               Divine Calendar <span className="text-base opacity-50">🌼🥥</span>
@@ -143,7 +151,7 @@ export default function Page() {
         </section>
 
         {/* Offering Bar */}
-        <section className="mb-10">
+        <section id="tour-intent" className="mb-10">
           <div className="px-5 mb-4">
              <h3 className="text-[10px] font-black text-on-surface-variant/30 uppercase tracking-[0.3em]">Rituals by Intent</h3>
           </div>
@@ -160,7 +168,7 @@ export default function Page() {
               <>
                 {/* Large Featured Card */}
                 <Link href={`/temples/${temples[0].id}`} className="col-span-2 relative h-64 rounded-[2.5rem] overflow-hidden group shadow-level-2">
-                  <img src={temples[0].images?.[0]?.image || 'https://images.unsplash.com/photo-1590731130394-77c8e9c39ac1?auto=format&fit=crop&q=80&w=800'} 
+                  <img src={getImageUrl(temples[0].images?.[0]?.image, 'https://images.unsplash.com/photo-1590731130394-77c8e9c39ac1?auto=format&fit=crop&q=80&w=800')} 
                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt={temples[0].name} />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
                   <div className="absolute bottom-6 left-6 right-6 flex justify-between items-end">
@@ -179,7 +187,7 @@ export default function Page() {
                 {/* Smaller items */}
                 {temples.slice(1, 3).map((t) => (
                   <Link key={t.id} href={`/temples/${t.id}`} className="relative h-48 rounded-[2rem] overflow-hidden group shadow-level-1">
-                    <img src={t.images?.[0]?.image || 'https://images.unsplash.com/photo-1590731130394-77c8e9c39ac1?auto=format&fit=crop&q=80&w=400'} 
+                    <img src={getImageUrl(t.images?.[0]?.image, 'https://images.unsplash.com/photo-1590731130394-77c8e9c39ac1?auto=format&fit=crop&q=80&w=400')} 
                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt={t.name} />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
                     <div className="absolute bottom-4 left-4 right-4">
@@ -196,7 +204,7 @@ export default function Page() {
       </main>
 
       {/* Floating Action Button (Map) */}
-      <Link href="/discover" className="fixed bottom-24 right-6 w-14 h-14 bg-secondary text-on-secondary rounded-[1.2rem] shadow-level-3 flex items-center justify-center active:scale-90 transition-transform z-40 border-4 border-surface">
+      <Link id="tour-fab" href="/discover" className="fixed bottom-24 right-6 w-14 h-14 bg-secondary text-on-secondary rounded-[1.2rem] shadow-level-3 flex items-center justify-center active:scale-90 transition-transform z-40 border-4 border-surface">
         <MapPin className="w-6 h-6" />
       </Link>
     </div>
