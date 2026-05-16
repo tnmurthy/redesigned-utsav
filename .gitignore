@@ -60,3 +60,11 @@ graphify-out/cache/
 
 # Archived planning/context docs kept out of active agent scans
 .agent-context-archive/
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
