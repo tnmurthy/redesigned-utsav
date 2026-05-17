@@ -11,6 +11,12 @@ import {
 import Link from 'next/link';
 import { createClient } from '@/utils/supabase/client';
 
+const getImageUrl = (imagePath: string | undefined, defaultUrl: string) => {
+  if (!imagePath) return defaultUrl;
+  if (imagePath.startsWith('http')) return imagePath;
+  return defaultUrl;
+};
+
 export default function DiscoveryPage() {
   const [temples, setTemples] = useState<any[]>([]);
   const [sevas, setSevas] = useState<any[]>([]);
@@ -86,7 +92,7 @@ export default function DiscoveryPage() {
               <>
                 {/* Hero Card */}
                 <Link href={`/temples/${temples[0].id}`} className="col-span-2 row-span-1 relative rounded-[2.5rem] overflow-hidden shadow-level-2 group">
-                  <img src={temples[0].images?.[0]?.image || 'https://images.unsplash.com/photo-1590731130394-77c8e9c39ac1?auto=format&fit=crop&q=80&w=800'} 
+                  <img src={getImageUrl(temples[0].images?.[0]?.image, 'https://images.unsplash.com/photo-1590731130394-77c8e9c39ac1?auto=format&fit=crop&q=80&w=800')} 
                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
                   <div className="absolute bottom-6 left-6 right-6">
@@ -105,7 +111,7 @@ export default function DiscoveryPage() {
                 {/* Small Card 1 */}
                 {temples[1] && (
                   <Link href={`/temples/${temples[1].id}`} className="relative rounded-[2rem] overflow-hidden shadow-level-1 group">
-                    <img src={temples[1].images?.[0]?.image || 'https://images.unsplash.com/photo-1601058497548-f247dfe3398c?auto=format&fit=crop&q=80&w=400'} 
+                    <img src={getImageUrl(temples[1].images?.[0]?.image, 'https://images.unsplash.com/photo-1601058497548-f247dfe3398c?auto=format&fit=crop&q=80&w=400')} 
                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
                     <div className="absolute bottom-4 left-4">
@@ -118,7 +124,7 @@ export default function DiscoveryPage() {
                 {/* Small Card 2 */}
                 {temples[2] && (
                   <Link href={`/temples/${temples[2].id}`} className="relative rounded-[2rem] overflow-hidden shadow-level-1 group">
-                    <img src={temples[2].images?.[0]?.image || 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&q=80&w=400'} 
+                    <img src={getImageUrl(temples[2].images?.[0]?.image, 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&q=80&w=400')} 
                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
                     <div className="absolute bottom-4 left-4">
@@ -139,7 +145,7 @@ export default function DiscoveryPage() {
             {sevas.map((seva) => (
               <div key={seva.id} className="bg-surface-dim/30 rounded-[2.5rem] p-4 flex gap-4 border border-outline/5 hover:bg-surface transition-all group">
                 <div className="w-24 h-24 rounded-[1.8rem] overflow-hidden flex-shrink-0 shadow-level-1">
-                  <img src={seva.image || 'https://images.unsplash.com/photo-1601058497548-f247dfe3398c?auto=format&fit=crop&q=80&w=200'} className="w-full h-full object-cover" alt="" />
+                  <img src={getImageUrl(seva.image, 'https://images.unsplash.com/photo-1601058497548-f247dfe3398c?auto=format&fit=crop&q=80&w=200')} className="w-full h-full object-cover" alt="" />
                 </div>
                 <div className="flex-grow flex flex-col justify-between py-1">
                   <div>

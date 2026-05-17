@@ -92,6 +92,7 @@ class BookingService:
                 user=user,
                 temple=slot.event.temple,
                 event_slot=slot,
+                seva=slot.seva,
                 source_channel=source_channel,
                 status='CONFIRMED',
                 total_amount=total_amount,
@@ -126,14 +127,13 @@ class BookingService:
                 base_price = event_seva.price_override
             elif slot.seva.default_price:
                 base_price = slot.seva.default_price
-        elif slot.event.max_capacity_default:
-            base_price = slot.event.max_capacity_default
-
         return base_price * quantity
 
     @classmethod
     def cancel_booking(cls, booking_id, user):
         from bookings.models import Booking, BookingAuditLog
+        from bookings.models import Booking
+
         with transaction.atomic():
             booking = Booking.objects.select_for_update().filter(
                 id=booking_id,
@@ -153,7 +153,8 @@ class BookingService:
 
             slot = EventSlot.objects.select_for_update().get(id=booking.event_slot_id)
 
-            slot.capacity_reserved = max(0, slot.capacity_reserved - 1)
+            attendee_count = booking.attendees.count() or 1
+            slot.capacity_reserved = max(0, slot.capacity_reserved - attendee_count)
             slot.save(update_fields=['capacity_reserved', 'updated_at'])
 
             booking.status = 'CANCELLED'

@@ -9,7 +9,8 @@ import {
   Sparkles,
   ArrowRight,
   Star,
-  Users
+  Users,
+  Share2
 } from 'lucide-react';
 import Link from 'next/link';
 import { createClient } from '@/utils/supabase/client';
@@ -24,6 +25,22 @@ export default function TempleDetailPage() {
   const [activeTab, setActiveTab] = useState('Sevas');
   const [loading, setLoading] = useState(true);
   const supabase = createClient();
+
+  const handleShare = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: `Discover ${temple?.name || 'this temple'}`,
+          text: `Join me for darshan at ${temple?.name}. You can book your digital pass now!`,
+          url: window.location.href,
+        });
+      } catch (err) {
+        console.log('Error sharing:', err);
+      }
+    } else {
+      window.open(`https://wa.me/?text=Join me for darshan at ${temple?.name}! ${encodeURIComponent(window.location.href)}`, '_blank');
+    }
+  };
 
   useEffect(() => {
     const fetchData = async () => {
@@ -75,9 +92,14 @@ export default function TempleDetailPage() {
           <Link href="/" className="w-11 h-11 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white border border-white/20 shadow-level-2 active:scale-95 transition-all">
             <ChevronLeft className="w-6 h-6" />
           </Link>
-          <button className="w-11 h-11 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white border border-white/20 shadow-level-2 active:scale-95 transition-all">
-            <Heart className="w-5 h-5" />
-          </button>
+          <div className="flex gap-2">
+            <button onClick={handleShare} className="w-11 h-11 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white border border-white/20 shadow-level-2 active:scale-95 transition-all">
+              <Share2 className="w-5 h-5" />
+            </button>
+            <button className="w-11 h-11 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white border border-white/20 shadow-level-2 active:scale-95 transition-all">
+              <Heart className="w-5 h-5" />
+            </button>
+          </div>
         </div>
 
         <div className="absolute bottom-12 left-6 right-6 z-10">
