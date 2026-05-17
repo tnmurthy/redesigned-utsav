@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check": "npm run build",
+    "check:strict": "npm run lint && npm run build",
+    "smoke": "python smoke_test.py"
   },
   "dependencies": {
     "@supabase/ssr": "^0.10.0",

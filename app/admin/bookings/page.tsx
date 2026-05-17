@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Filter, Search, Download } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { useTempleAdmin } from '@/app/hooks/useTempleAdmin';
 import { createClient } from '@/utils/supabase/client';
 

@@ -1,14 +1,13 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { Suspense, useState, useEffect } from 'react';
 import { 
   Search, 
   MapPin, 
   Star,
   ChevronRight,
   Sparkles,
-  Ticket,
-  Calendar
+  Ticket
 } from 'lucide-react';
 import Link from 'next/link';
 import OfferingBar from './components/OfferingBar';
@@ -24,7 +23,6 @@ const getImageUrl = (imagePath: string | undefined, defaultUrl: string) => {
 export default function Page() {
   const [temples, setTemples] = useState<any[]>([]);
   const [activeBooking, setActiveBooking] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
   const [userName, setUserName] = useState('Devotee');
   const supabase = createClient();
 
@@ -53,7 +51,6 @@ export default function Page() {
           .single();
         setActiveBooking(bookingData);
       }
-      setLoading(false);
     };
     fetchData();
   }, []);
@@ -162,7 +159,9 @@ export default function Page() {
           <div className="px-5 mb-4">
              <h3 className="text-[10px] font-black text-on-surface-variant/30 uppercase tracking-[0.3em]">Rituals by Intent</h3>
           </div>
-          <OfferingBar />
+          <Suspense fallback={<div className="h-14" />}>
+            <OfferingBar />
+          </Suspense>
         </section>
 
         {/* Trending Near You (Bento Grid) */}

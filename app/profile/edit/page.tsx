@@ -1,9 +1,8 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { ChevronLeft, Save, Camera, Check } from 'lucide-react';
+import { ChevronLeft, Save, Check } from 'lucide-react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { useDevoteeProfile } from '@/app/hooks/useDevoteeProfile';
 
 const GOTHRA_OPTIONS = ['Bharadwaja', 'Kashyapa', 'Vasishta', 'Vishwamitra', 'Gautama', 'Jamadagni', 'Atri', 'Agastya', 'Angirasa', 'Shandilya'];
@@ -11,7 +10,6 @@ const NAKSHATRA_OPTIONS = ['Ashwini', 'Bharani', 'Krittika', 'Rohini', 'Mrigashi
 const RASHI_OPTIONS = ['Mesha (Aries)', 'Vrishabha (Taurus)', 'Mithuna (Gemini)', 'Karka (Cancer)', 'Simha (Leo)', 'Kanya (Virgo)', 'Tula (Libra)', 'Vrischika (Scorpio)', 'Dhanu (Sagittarius)', 'Makara (Capricorn)', 'Kumbha (Aquarius)', 'Meena (Pisces)'];
 
 export default function ProfileEditPage() {
-  const router = useRouter();
   const { profile, loading, updateProfile } = useDevoteeProfile();
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -195,6 +193,10 @@ export default function ProfileEditPage() {
   );
 }
 
+function SectionHeader({ dot, label }: { dot: 'primary' | 'secondary'; label: string }) {
+  return (
+    <div className="flex items-center gap-2 mb-6 ml-2">
+      <div className={`w-1.5 h-1.5 rounded-full ${dot === 'primary' ? 'bg-primary' : 'bg-secondary'}`}></div>
 function SectionHeader({ dot, label }: { dot: 'saffron' | 'maroon' | 'primary' | 'secondary'; label: string }) {
   const colorMap = {
     saffron: 'bg-brand-saffron',

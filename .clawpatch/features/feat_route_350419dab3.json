@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "featureId": "feat_route_350419dab3",
+  "title": "Route /admin/ingest",
+  "summary": "Web route implemented by app/admin/ingest/page.tsx.",
+  "kind": "route",
+  "source": "next-app-route",
+  "confidence": "high",
+  "entrypoints": [
+    {
+      "path": "app/admin/ingest/page.tsx",
+      "symbol": null,
+      "route": "/admin/ingest",
+      "command": null
+    }
+  ],
+  "ownedFiles": [
+    {
+      "path": "app/admin/ingest/page.tsx",
+      "reason": "entrypoint"
+    }
+  ],
+  "contextFiles": [],
+  "tests": [],
+  "tags": [
+    "next",
+    "web"
+  ],
+  "trustBoundaries": [
+    "user-input",
+    "network",
+    "serialization"
+  ],
+  "status": "pending",
+  "lock": null,
+  "findingIds": [],
+  "patchAttemptIds": [],
+  "analysisHistory": [],
+  "createdAt": "2026-05-16T15:42:45.118Z",
+  "updatedAt": "2026-05-16T15:42:45.118Z"
+}

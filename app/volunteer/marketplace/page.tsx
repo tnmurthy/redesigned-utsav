@@ -3,18 +3,11 @@
 import React, { useState } from 'react';
 import { 
   ChevronLeft, 
-  Search, 
-  Filter, 
-  HandHeart,
   Clock,
   Users,
   Calendar,
-  Sparkles,
   ArrowRight,
-  Verified,
-  Trash2,
-  Utensils,
-  MapPin
+  Verified
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -163,7 +156,7 @@ export default function SevaMarketplacePage() {
            </div>
            <h4 className="text-lg font-serif font-bold text-secondary">Service is its own Reward</h4>
            <p className="text-xs text-on-surface-variant font-medium leading-relaxed max-w-[240px] mx-auto">
-              "Seva is not just work; it is an offering of the heart." Join 4,200+ volunteers.
+              &quot;Seva is not just work; it is an offering of the heart.&quot; Join 4,200+ volunteers.
            </p>
         </section>
 

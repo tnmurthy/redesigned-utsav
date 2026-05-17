@@ -1,10 +1,10 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { 
   ChevronLeft, Settings, User, Heart, Bell, Shield, LogOut,
   ChevronRight, Edit3, Sparkles, CalendarCheck, Gift,
-  MapPin, Star, Activity, Users
+  MapPin, Star, Users
 } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';

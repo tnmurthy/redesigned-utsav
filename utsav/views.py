@@ -1,3 +1,8 @@
+from django.http import JsonResponse
+
+
+def health_check(request):
+    return JsonResponse({'status': 'ok'})
 from django.contrib.auth import get_user_model
 from django.db import connection
 from django.db.models import DecimalField, Sum, Value

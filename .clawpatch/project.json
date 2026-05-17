@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "projectId": "prj_https-github-com-tnmurthy-redesi_c4abb81ed9",
+  "name": "utsav-app",
+  "rootPath": "C:/TT_AI_Stack/redesigned-utsav",
+  "git": {
+    "remoteUrl": "https://github.com/tnmurthy/redesigned-utsav.git",
+    "defaultBranch": "main",
+    "currentBranch": "copilot/rewrite-readme-dashboard",
+    "headSha": "22d81536887e0eeab6b0662609ff0c83a4355a58"
+  },
+  "detected": {
+    "languages": [
+      "typescript",
+      "javascript"
+    ],
+    "frameworks": [
+      "next"
+    ],
+    "packageManagers": [
+      "npm"
+    ],
+    "commands": {
+      "typecheck": null,
+      "lint": "npm run lint",
+      "format": null,
+      "test": null
+    }
+  },
+  "createdAt": "2026-05-16T15:42:37.421Z",
+  "updatedAt": "2026-05-16T15:42:37.421Z"
+}

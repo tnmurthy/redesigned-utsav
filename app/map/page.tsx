@@ -6,7 +6,6 @@ import {
   Search, 
   SlidersHorizontal,
   Navigation,
-  MapPin,
   Star,
   RefreshCw
 } from 'lucide-react';
@@ -19,8 +18,6 @@ const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
 export default function MapViewPage() {
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<maplibregl.Map | null>(null);
-  const [temples, setTemples] = useState<any[]>([]);
-  const [osmTemples, setOsmTemples] = useState<any[]>([]);
   const [selectedTemple, setSelectedTemple] = useState<any>(null);
   const [scanning, setScanning] = useState(false);
   const [lng] = useState(78.4867); // Hyderabad center
@@ -28,11 +25,6 @@ export default function MapViewPage() {
   const [zoom] = useState(11);
 
   const markersRef = useRef<maplibregl.Marker[]>([]);
-
-  const clearMarkers = () => {
-    markersRef.current.forEach(m => m.remove());
-    markersRef.current = [];
-  };
 
   const addMarker = (temple: any, isExternal: boolean = false) => {
     if (map.current && temple.latitude !== undefined && temple.longitude !== undefined) {
@@ -83,8 +75,6 @@ export default function MapViewPage() {
       if (response.ok) {
         const data = await response.json();
         const templeList = data.results || data;
-        setTemples(templeList);
-        
         // Render DB markers
         templeList.forEach((t: any) => addMarker(t, false));
       }
@@ -110,7 +100,6 @@ export default function MapViewPage() {
           isExternal: true
         }));
         
-        setOsmTemples(externalTemples);
         externalTemples.forEach((t: any) => addMarker(t, true));
       }
     } catch (error) {

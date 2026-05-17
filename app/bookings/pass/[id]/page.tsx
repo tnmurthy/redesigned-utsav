@@ -7,10 +7,6 @@ import {
   Wallet,
   Info,
   MapPin,
-  Calendar,
-  Clock,
-  Ticket,
-  CheckCircle2,
   AlertCircle
 } from 'lucide-react';
 import Link from 'next/link';

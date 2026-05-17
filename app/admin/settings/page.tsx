@@ -1,12 +1,12 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Save, Globe, Phone, MessageCircle, Calendar, Percent } from 'lucide-react';
+import { Save, Globe, MessageCircle, Calendar, Percent } from 'lucide-react';
 import { useTempleAdmin } from '@/app/hooks/useTempleAdmin';
 import { createClient } from '@/utils/supabase/client';
 
 export default function SettingsPage() {
-  const { activeTempleId, activeTemple, isOwner, isManager } = useTempleAdmin();
+  const { activeTempleId, activeTemple } = useTempleAdmin();
   const [settings, setSettings] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);

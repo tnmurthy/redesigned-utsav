@@ -8,11 +8,7 @@ import {
   Heart, 
   Camera, 
   Sparkles,
-  Info,
-  Calendar,
-  Users,
-  MoreVertical,
-  ArrowRight
+  MoreVertical
 } from 'lucide-react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';

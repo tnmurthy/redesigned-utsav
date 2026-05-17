@@ -18,10 +18,12 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
+from utsav.views import health_check
 
 from .views import AdminAnalyticsView, DiscoveryHomeView, HealthView
 
 urlpatterns = [
+    path('api/health/', health_check, name='health_check'),
     path('admin/', admin.site.urls),
     path('api/health/', HealthView.as_view(), name='health'),
     path('api/discovery/home/', DiscoveryHomeView.as_view(), name='discovery-home'),
