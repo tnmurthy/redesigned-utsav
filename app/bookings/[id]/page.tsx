@@ -4,7 +4,6 @@ import React from 'react';
 import { 
   ChevronLeft, 
   Download, 
-  Share2,
   Calendar,
   MessageCircle,
   MapPin,

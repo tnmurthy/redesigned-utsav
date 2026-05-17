@@ -44,11 +44,12 @@ export function useDevoteeProfile() {
       setUser(authUser);
 
       // Fetch or create profile
-      let { data, error: profileError } = await supabase
+      const { data, error: profileError } = await supabase
         .from('user_profiles')
         .select('*')
         .eq('user_id', authUser.id)
         .single();
+      let profileData = data;
 
       if (profileError && profileError.code === 'PGRST116') {
         // Profile doesn't exist, create one
@@ -66,14 +67,14 @@ export function useDevoteeProfile() {
           .single();
 
         if (createError) throw createError;
-        data = created;
+        profileData = created;
       } else if (profileError) {
         throw profileError;
       }
 
-      setProfile(data as DevoteeProfile);
-    } catch (err: any) {
-      setError(err.message);
+      setProfile(profileData as DevoteeProfile);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Failed to load profile');
     } finally {
       setLoading(false);
     }
@@ -95,8 +96,8 @@ export function useDevoteeProfile() {
       if (error) throw error;
       setProfile(data as DevoteeProfile);
       return data;
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Failed to update profile');
       throw err;
     }
   };

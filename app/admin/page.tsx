@@ -7,7 +7,6 @@ import {
   CalendarDays, 
   Camera, 
   Users, 
-  Plus, 
   ArrowRight,
   TrendingUp,
   Activity,
@@ -16,6 +15,15 @@ import {
 } from 'lucide-react';
 import { useTempleAdmin } from '@/app/hooks/useTempleAdmin';
 import { useAdminStats } from '@/app/hooks/useAdminStats';
+import { createClient } from '@/utils/supabase/client';
+
+interface RecentBooking {
+  id: string;
+  status: string;
+  total_amount: number | null;
+  user?: { full_name?: string | null } | null;
+  seva?: { name?: string | null } | null;
+}
 
 export default function AdminDashboard() {
   const { activeTempleId, activeTemple } = useTempleAdmin();
@@ -124,21 +132,24 @@ export default function AdminDashboard() {
 }
 
 function RecentBookings({ templeId }: { templeId: string | null }) {
-  const [bookings, setBookings] = React.useState<any[]>([]);
+  const [bookings, setBookings] = React.useState<RecentBooking[]>([]);
   const [loading, setLoading] = React.useState(true);
 
   React.useEffect(() => {
     if (!templeId) return;
-    const { createClient } = require('@/utils/supabase/client');
-    const supabase = createClient();
-    supabase
-      .from('bookings')
-      .select('id, status, total_amount, created_at, user:user_profiles!bookings_user_id_fkey(full_name), seva:sevas(name)')
-      .eq('temple_id', templeId)
-      .order('created_at', { ascending: false })
-      .limit(5)
-      .then(({ data }: any) => { setBookings(data || []); setLoading(false); })
-      .catch(() => setLoading(false));
+    const fetchBookings = async () => {
+      const supabase = createClient();
+      const { data } = await supabase
+        .from('bookings')
+        .select('id, status, total_amount, created_at, user:user_profiles!bookings_user_id_fkey(full_name), seva:sevas(name)')
+        .eq('temple_id', templeId)
+        .order('created_at', { ascending: false })
+        .limit(5);
+      setBookings((data as RecentBooking[]) || []);
+      setLoading(false);
+    };
+
+    fetchBookings().catch(() => setLoading(false));
   }, [templeId]);
 
   if (loading) return <div className="p-8 flex justify-center"><div className="w-6 h-6 border-2 border-primary/20 border-t-primary rounded-full animate-spin"></div></div>;
@@ -157,7 +168,7 @@ function RecentBookings({ templeId }: { templeId: string | null }) {
 
   return (
     <div className="space-y-2">
-      {bookings.map((b: any) => (
+      {bookings.map((b) => (
         <div key={b.id} className="flex items-center justify-between p-4 bg-white rounded-2xl border border-outline/5 shadow-sm active:scale-[0.99] transition-all">
           <div className="flex-1 min-w-0">
             <h5 className="font-serif font-bold text-secondary text-sm truncate">{b.user?.full_name || 'Anonymous Devotee'}</h5>

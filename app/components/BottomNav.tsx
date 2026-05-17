@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Map, Sparkles, LayoutDashboard } from 'lucide-react';
+import { CalendarDays, Home, Map, Sparkles, LayoutDashboard } from 'lucide-react';
 import { useTempleAdmin } from '@/app/hooks/useTempleAdmin';
 
 export default function BottomNav() {
@@ -16,6 +16,7 @@ export default function BottomNav() {
   const NAV_ITEMS = [
     { href: '/', icon: Home, label: 'Home' },
     { href: '/discover', icon: Map, label: 'Discovery' },
+    { href: '/panchang', icon: CalendarDays, label: 'Panchang' },
     { href: '/bookings', icon: Sparkles, label: 'My Sevas' },
   ];
 

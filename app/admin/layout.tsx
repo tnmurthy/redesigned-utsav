@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { Menu, X, LogOut, Home } from 'lucide-react';
 import Link from 'next/link';
 import { useTempleAdmin } from '@/app/hooks/useTempleAdmin';
@@ -11,7 +10,6 @@ import TempleSelector from './components/TempleSelector';
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const { user, roles, activeTempleId, isAdmin, loading, switchTemple, role } = useTempleAdmin();
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const router = useRouter();
 
   if (loading) {
     return (
@@ -50,7 +48,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </div>
           <h2 className="text-xl font-black text-gray-900 font-outfit mb-2">Access Restricted</h2>
           <p className="text-xs text-gray-400 font-bold mb-2">Your account is not linked to any temple as an admin.</p>
-          <p className="text-[10px] text-gray-300 font-bold mb-8">Contact your temple's owner to get added as staff, or register your own temple.</p>
+          <p className="text-[10px] text-gray-300 font-bold mb-8">Contact your temple&apos;s owner to get added as staff, or register your own temple.</p>
           
           <div className="flex flex-col gap-3">
             <Link href="/admin/register" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-brand-maroon text-white rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] shadow-lg active:scale-95 transition-all">

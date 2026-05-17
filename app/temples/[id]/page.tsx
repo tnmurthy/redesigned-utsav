@@ -6,7 +6,6 @@ import {
   Heart, 
   MapPin, 
   Clock,
-  Info,
   Sparkles,
   ArrowRight,
   Star,
@@ -15,6 +14,8 @@ import {
 import Link from 'next/link';
 import { createClient } from '@/utils/supabase/client';
 import { useParams } from 'next/navigation';
+
+const SEVA_ICONS = ['🪔', '🌺', '🥥', '📿'];
 
 export default function TempleDetailPage() {
   const { id } = useParams();
@@ -146,11 +147,11 @@ export default function TempleDetailPage() {
                  <p className="font-serif italic text-on-surface-variant/40">No rituals currently scheduled.</p>
                </div>
              ) : (
-               sevas.map((seva: any) => (
+               sevas.map((seva: any, index: number) => (
                   <div key={seva.id} className="p-5 bg-white rounded-[2.2rem] border border-outline/5 shadow-[0_8px_24px_rgba(128,0,0,0.03)] flex justify-between items-center group active:scale-[0.98] transition-all">
                      <div className="flex items-center gap-4">
                         <div className="w-14 h-14 rounded-2xl bg-primary/5 flex items-center justify-center text-2xl border border-primary/5 shadow-inner">
-                           {['🪔', '🌺', '🥥', '📿'][Math.floor(Math.random() * 4)]}
+                           {SEVA_ICONS[index % SEVA_ICONS.length]}
                         </div>
                         <div>
                            <h5 className="font-serif font-bold text-secondary text-base mb-1">{seva.name}</h5>

@@ -3,9 +3,6 @@
 import React, { useState, useEffect } from 'react';
 import { 
   ChevronLeft, 
-  Sparkles,
-  Calendar,
-  User,
   ArrowRight,
   CheckCircle2,
   Clock,
@@ -19,6 +16,7 @@ export default function SevaApplicationPage() {
   const { id } = useParams();
   const router = useRouter();
   const [step, setStep] = useState(1);
+  const [applicationId, setApplicationId] = useState('');
   const [temple, setTemple] = useState<any>(null);
   const [sevas, setSevas] = useState<any[]>([]);
   const [selectedSeva, setSelectedSeva] = useState<any>(null);
@@ -61,6 +59,7 @@ export default function SevaApplicationPage() {
     // In a real app, we'd create an event_slot first or select an existing one
     // For now, we'll simulate the successful booking
     setTimeout(() => {
+      setApplicationId(`UTS-${Date.now().toString(36).toUpperCase().slice(-6)}`);
       setStep(4);
       setLoading(false);
     }, 1500);
@@ -177,7 +176,7 @@ export default function SevaApplicationPage() {
           <div className="space-y-8 animate-in fade-in slide-in-from-right-4 duration-500">
             <div className="space-y-1">
               <h2 className="text-2xl font-serif font-bold text-on-surface leading-tight">Preferred Date</h2>
-              <p className="text-xs text-on-surface-variant font-medium">Select when you'd like to perform the ritual</p>
+              <p className="text-xs text-on-surface-variant font-medium">Select when you&apos;d like to perform the ritual</p>
             </div>
 
             <div className="grid grid-cols-3 gap-3">
@@ -245,7 +244,7 @@ export default function SevaApplicationPage() {
                   </div>
                   <div>
                     <p className="text-[9px] font-black text-on-surface-variant/40 uppercase tracking-[0.2em]">Application ID</p>
-                    <p className="font-bold text-secondary tracking-widest">UTS-{Math.random().toString(36).substr(2, 6).toUpperCase()}</p>
+                    <p className="font-bold text-secondary tracking-widest">{applicationId}</p>
                   </div>
                </div>
             </div>

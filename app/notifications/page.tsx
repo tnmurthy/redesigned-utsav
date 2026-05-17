@@ -3,17 +3,11 @@
 import React, { useState } from 'react';
 import { 
   ChevronLeft, 
-  Search, 
   Filter, 
   Bell,
   Ticket,
   Sparkles,
-  Calendar,
-  MessageSquare,
-  ArrowRight,
-  Info,
-  MapPin,
-  Clock
+  MapPin
 } from 'lucide-react';
 import Link from 'next/link';
 

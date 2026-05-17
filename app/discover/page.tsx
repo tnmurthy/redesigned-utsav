@@ -6,8 +6,7 @@ import {
   MapPin, 
   Star,
   Map as MapIcon,
-  Filter,
-  ArrowRight
+  Filter
 } from 'lucide-react';
 import Link from 'next/link';
 import { createClient } from '@/utils/supabase/client';
@@ -15,7 +14,6 @@ import { createClient } from '@/utils/supabase/client';
 export default function DiscoveryPage() {
   const [temples, setTemples] = useState<any[]>([]);
   const [sevas, setSevas] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
   const supabase = createClient();
 
   useEffect(() => {
@@ -34,7 +32,6 @@ export default function DiscoveryPage() {
         .limit(4);
       setSevas(sevasData || []);
 
-      setLoading(false);
     };
     fetchData();
   }, []);

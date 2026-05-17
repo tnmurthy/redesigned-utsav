@@ -5,12 +5,10 @@ import {
   ChevronLeft, 
   Search, 
   ShoppingBag, 
-  Filter, 
   Star, 
   Heart,
   ArrowRight,
-  Sparkles,
-  ShoppingBasket
+  Sparkles
 } from 'lucide-react';
 import Link from 'next/link';
 

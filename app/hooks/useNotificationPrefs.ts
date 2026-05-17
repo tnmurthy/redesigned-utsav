@@ -37,11 +37,12 @@ export function useNotificationPrefs() {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) { setLoading(false); return; }
 
-      let { data, error } = await supabase
+      const { data, error } = await supabase
         .from('notification_preferences')
         .select('*')
         .eq('user_id', user.id)
         .single();
+      let prefsData = data;
 
       if (error && error.code === 'PGRST116') {
         // Create default preferences
@@ -51,12 +52,12 @@ export function useNotificationPrefs() {
           .select()
           .single();
         if (createError) throw createError;
-        data = created;
+        prefsData = created;
       } else if (error) {
         throw error;
       }
 
-      setPrefs(data as NotificationPrefs);
+      setPrefs(prefsData as NotificationPrefs);
     } catch (err) {
       console.error('Error fetching notification prefs:', err);
     } finally {

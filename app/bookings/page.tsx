@@ -5,7 +5,6 @@ import {
   ChevronLeft, 
   CheckCircle2, 
   Clock, 
-  MapPin,
   ChevronRight
 } from 'lucide-react';
 import Link from 'next/link';
@@ -97,7 +96,7 @@ export default function MyBookingsPage() {
                </div>
                <h3 className="text-lg font-serif font-bold text-on-surface mb-2">No {activeTab} Bookings</h3>
                <p className="text-[11px] font-bold text-on-surface-variant uppercase tracking-tight max-w-[200px] leading-relaxed">
-                 You haven't made any {activeTab.toLowerCase()} ritual bookings yet.
+                 You haven&apos;t made any {activeTab.toLowerCase()} ritual bookings yet.
                </p>
              </div>
            ) : (

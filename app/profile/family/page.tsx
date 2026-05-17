@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { 
-  ChevronLeft, Plus, User, Trash2, Edit2, Users, Star
+  ChevronLeft, Plus, Trash2, Edit2, Users
 } from 'lucide-react';
 import Link from 'next/link';
 import { createClient } from '@/utils/supabase/client';

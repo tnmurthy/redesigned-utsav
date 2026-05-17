@@ -3,7 +3,7 @@
 import React from 'react';
 
 interface StatCardProps {
-  icon: React.ReactElement;
+  icon: React.ReactElement<{ className?: string }>;
   value: string | number;
   label: string;
   trend?: string;
@@ -26,7 +26,7 @@ export default function StatCard({ icon, value, label, trend, accent = 'maroon' 
     <div className={`${colors.bg} rounded-3xl p-5 transition-all hover:shadow-sm`}>
       <div className="flex items-start justify-between mb-4">
         <div className={`p-2.5 rounded-2xl ${colors.iconBg} ${colors.text}`}>
-          {React.cloneElement(icon as React.ReactElement<any>, { className: 'w-5 h-5' })}
+          {React.cloneElement(icon, { className: 'w-5 h-5' })}
         </div>
         {trend && (
           <span className={`text-[9px] font-black uppercase tracking-wider ${

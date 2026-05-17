@@ -3,8 +3,6 @@
 import React from 'react';
 import { 
   ArrowRight, 
-  HandsPraying, 
-  MapPin, 
   Sparkles,
   UserPlus,
   Building2

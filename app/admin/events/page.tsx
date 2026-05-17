@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Plus, CalendarDays, Eye, Archive, Filter } from 'lucide-react';
+import { Plus, Eye, Archive } from 'lucide-react';
 import { useTempleAdmin } from '@/app/hooks/useTempleAdmin';
 import { createClient } from '@/utils/supabase/client';
 
