@@ -197,3 +197,23 @@ if not DEBUG:
     SECURE_HSTS_INCLUDE_SUBDOMAINS = env_bool('DJANGO_SECURE_HSTS_INCLUDE_SUBDOMAINS', True)
     SECURE_HSTS_PRELOAD = env_bool('DJANGO_SECURE_HSTS_PRELOAD', True)
     SECURE_REFERRER_POLICY = 'same-origin'
+
+NOTIFICATION_PROVIDERS = {
+    'SMS': {
+        'BACKEND': 'notifications.providers.MockSMSProvider',
+        'OPTIONS': {}
+    },
+    'EMAIL': {
+        'BACKEND': 'notifications.providers.MockEmailProvider',
+        'OPTIONS': {}
+    },
+    'WHATSAPP': {
+        'BACKEND': 'notifications.providers.MockWhatsAppProvider',
+        'OPTIONS': {}
+    },
+    'PUSH': {
+        'BACKEND': 'notifications.providers.MockPushProvider',
+        'OPTIONS': {}
+    }
+}
+

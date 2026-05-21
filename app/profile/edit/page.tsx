@@ -193,10 +193,6 @@ export default function ProfileEditPage() {
   );
 }
 
-function SectionHeader({ dot, label }: { dot: 'primary' | 'secondary'; label: string }) {
-  return (
-    <div className="flex items-center gap-2 mb-6 ml-2">
-      <div className={`w-1.5 h-1.5 rounded-full ${dot === 'primary' ? 'bg-primary' : 'bg-secondary'}`}></div>
 function SectionHeader({ dot, label }: { dot: 'saffron' | 'maroon' | 'primary' | 'secondary'; label: string }) {
   const colorMap = {
     saffron: 'bg-brand-saffron',

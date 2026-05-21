@@ -13,6 +13,7 @@ import Link from 'next/link';
 import OfferingBar from './components/OfferingBar';
 import GuidedTour from './components/GuidedTour';
 import { createClient } from '@/utils/supabase/client';
+import { useTempleDiscovery } from '@/app/hooks/useTempleDiscovery';
 
 const getImageUrl = (imagePath: string | undefined, defaultUrl: string) => {
   if (!imagePath) return defaultUrl;
@@ -21,10 +22,13 @@ const getImageUrl = (imagePath: string | undefined, defaultUrl: string) => {
 };
 
 export default function Page() {
-  const [temples, setTemples] = useState<any[]>([]);
+  const [dbTemples, setDbTemples] = useState<any[]>([]);
   const [activeBooking, setActiveBooking] = useState<any>(null);
   const [userName, setUserName] = useState('Devotee');
+  const [selectedLocation, setSelectedLocation] = useState('current');
   const supabase = createClient();
+
+  const { state, startDiscovery, searchByCityName } = useTempleDiscovery();
 
   useEffect(() => {
     const fetchData = async () => {
@@ -36,7 +40,7 @@ export default function Page() {
         .from('temples')
         .select('*, images:temple_images(*)')
         .limit(6);
-      setTemples(templesData || []);
+      setDbTemples(templesData || []);
 
       // Fetch active booking
       if (user) {
@@ -55,13 +59,46 @@ export default function Page() {
     fetchData();
   }, []);
 
+  // Browser geolocation coordinate tracking on load
+  useEffect(() => {
+    startDiscovery();
+  }, [startDiscovery]);
+
+  const handleLocationChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const val = e.target.value;
+    setSelectedLocation(val);
+    if (val === 'current') {
+      startDiscovery();
+    } else {
+      searchByCityName(val);
+    }
+  };
+
+  const isLoading = state.status === 'requesting_geolocation' || 
+                    state.status === 'fetching_nearby' || 
+                    state.status === 'fetching_city';
+
+  let displayTemples = dbTemples;
+  let isFallback = false;
+  let bannerMessage = '';
+
+  if (state.status === 'success') {
+    displayTemples = state.temples;
+  } else if (state.status === 'error') {
+    displayTemples = state.fallbackTemples;
+    if (state.errorType === 'api') {
+      isFallback = true;
+      bannerMessage = state.message;
+    }
+  }
+
   return (
     <div className="flex flex-col h-full bg-surface overflow-hidden font-sans pb-24">
       <GuidedTour />
       
       {/* Top Header */}
       <header className="flex justify-between items-center w-full px-5 h-16 sticky top-0 z-50 bg-surface/90 backdrop-blur-md border-b border-outline/5">
-          <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/20">
             <div className="w-full h-full bg-primary/10 flex items-center justify-center text-primary font-bold">
               {userName[0]?.toUpperCase()}
@@ -69,10 +106,15 @@ export default function Page() {
           </div>
           <div className="flex flex-col justify-center">
             <span className="text-[9px] font-black uppercase tracking-[0.2em] text-on-surface-variant/60">Location</span>
-            <select className="bg-transparent font-serif text-lg font-bold text-secondary outline-none appearance-none cursor-pointer">
-              <option>Cyberabad</option>
-              <option>Hyderabad</option>
-              <option>Malkajgiri</option>
+            <select 
+              value={selectedLocation}
+              onChange={handleLocationChange}
+              className="bg-transparent font-serif text-lg font-bold text-secondary outline-none appearance-none cursor-pointer"
+            >
+              <option value="current">Current Location</option>
+              <option value="Cyberabad">Cyberabad</option>
+              <option value="Hyderabad">Hyderabad</option>
+              <option value="Malkajgiri">Malkajgiri</option>
             </select>
           </div>
         </div>
@@ -164,24 +206,51 @@ export default function Page() {
           </Suspense>
         </section>
 
+        {/* Warning Banner if Fallback is Active */}
+        {isFallback && (
+          <div className="mx-5 mb-6 p-4 bg-amber-50 border border-amber-200 rounded-[2rem] flex items-center gap-3 text-amber-800 text-xs font-medium animate-fadeIn">
+            <span className="text-lg">⚠️</span>
+            <div>
+              <p className="font-bold">Live search is currently offline</p>
+              <p className="text-amber-700/80">{bannerMessage}</p>
+            </div>
+          </div>
+        )}
+
         {/* Trending Near You (Bento Grid) */}
         <section className="px-5 mb-10">
           <div className="flex justify-between items-end mb-6">
-            <h2 className="text-xl font-serif font-bold text-secondary">Trending Near You <span className="text-xs opacity-40 ml-1">🔴🟡</span></h2>
+            <h2 className="text-xl font-serif font-bold text-secondary">
+              {selectedLocation === 'current' ? 'Trending Near You' : `Temples in ${selectedLocation}`}{' '}
+              <span className="text-xs opacity-40 ml-1">🔴🟡</span>
+            </h2>
           </div>
+          
           <div className="grid grid-cols-2 gap-4">
-            {temples.length > 0 && (
+            {isLoading ? (
+              <div className="col-span-2 space-y-4">
+                <div className="h-64 w-full rounded-[2.5rem] bg-on-surface-variant/10 animate-pulse flex items-center justify-center text-sm font-semibold text-on-surface-variant/40">
+                  Seeking nearby temples...
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="h-48 rounded-[2rem] bg-on-surface-variant/10 animate-pulse"></div>
+                  <div className="h-48 rounded-[2rem] bg-on-surface-variant/10 animate-pulse"></div>
+                </div>
+              </div>
+            ) : displayTemples.length > 0 ? (
               <>
                 {/* Large Featured Card */}
-                <Link href={`/temples/${temples[0].id}`} className="col-span-2 relative h-64 rounded-[2.5rem] overflow-hidden group shadow-level-2">
-                  <img src={getImageUrl(temples[0].images?.[0]?.image, 'https://images.unsplash.com/photo-1590731130394-77c8e9c39ac1?auto=format&fit=crop&q=80&w=800')} 
-                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt={temples[0].name} />
+                <Link href={`/temples/${displayTemples[0].id}`} className="col-span-2 relative h-64 rounded-[2.5rem] overflow-hidden group shadow-level-2">
+                  <img src={getImageUrl(displayTemples[0].images?.[0]?.image, 'https://images.unsplash.com/photo-1590731130394-77c8e9c39ac1?auto=format&fit=crop&q=80&w=800')} 
+                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt={displayTemples[0].name} />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
                   <div className="absolute bottom-6 left-6 right-6 flex justify-between items-end">
                     <div className="text-white">
-                      <span className="bg-primary/90 px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-wider mb-2 inline-block backdrop-blur-sm shadow-level-1">Most Visited</span>
-                      <h3 className="text-2xl font-serif font-bold leading-tight">{temples[0].name}</h3>
-                      <p className="text-[11px] font-bold opacity-80 uppercase tracking-widest">{temples[0].city}</p>
+                      <span className="bg-primary/90 px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-wider mb-2 inline-block backdrop-blur-sm shadow-level-1">
+                        {displayTemples[0].isExternal ? 'OSM Discovery' : 'Most Visited'}
+                      </span>
+                      <h3 className="text-2xl font-serif font-bold leading-tight">{displayTemples[0].name}</h3>
+                      <p className="text-[11px] font-bold opacity-80 uppercase tracking-widest">{displayTemples[0].city || displayTemples[0].addr_city || 'India'}</p>
                     </div>
                     <div className="flex items-center gap-1 bg-white/20 backdrop-blur-md px-3 py-2 rounded-2xl border border-white/20 text-white font-bold text-xs">
                       <Star className="w-3 h-3 fill-primary-fixed text-primary-fixed" />
@@ -191,18 +260,24 @@ export default function Page() {
                 </Link>
 
                 {/* Smaller items */}
-                {temples.slice(1, 3).map((t) => (
-                  <Link key={t.id} href={`/temples/${t.id}`} className="relative h-48 rounded-[2rem] overflow-hidden group shadow-level-1">
+                {displayTemples.slice(1, 5).map((t) => (
+                  <Link key={t.id || t.osm_id || t.name} href={t.id ? `/temples/${t.id}` : '#'} className="relative h-48 rounded-[2rem] overflow-hidden group shadow-level-1">
                     <img src={getImageUrl(t.images?.[0]?.image, 'https://images.unsplash.com/photo-1590731130394-77c8e9c39ac1?auto=format&fit=crop&q=80&w=400')} 
                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt={t.name} />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
                     <div className="absolute bottom-4 left-4 right-4">
                       <h4 className="text-sm font-serif font-bold text-white truncate">{t.name}</h4>
-                      <p className="text-[9px] font-bold text-white/70 uppercase tracking-widest">1.2 km away</p>
+                      <p className="text-[9px] font-bold text-white/70 uppercase tracking-widest">
+                        {t.isExternal ? 'OSM Discovery' : 'Registered Temple'}
+                      </p>
                     </div>
                   </Link>
                 ))}
               </>
+            ) : (
+              <div className="col-span-2 py-8 text-center text-on-surface-variant/40 font-semibold text-sm bg-surface-dim/30 rounded-[2.5rem]">
+                No temples found in this area.
+              </div>
             )}
           </div>
         </section>

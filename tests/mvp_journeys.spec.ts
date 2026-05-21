@@ -1,8 +1,17 @@
 import { test, expect } from '@playwright/test';
 
-const BASE_URL = 'https://redesigned-utsav.vercel.app';
+const BASE_URL = process.env.BASE_URL || 'http://127.0.0.1:3000';
 
 test.describe('MVP Core Journeys', () => {
+
+  test.beforeEach(async ({ page }) => {
+    page.on('console', msg => {
+      if (msg.type() === 'error') console.log(`Browser console error: ${msg.text()}`);
+    });
+    page.on('pageerror', err => {
+      console.log(`Browser page crash: ${err.stack || err.message}`);
+    });
+  });
 
   test('Home Page should load and display Trending Temples', async ({ page }) => {
     await page.goto(BASE_URL);
@@ -24,7 +33,7 @@ test.describe('MVP Core Journeys', () => {
     
     // Verify we landed on Discovery page
     await expect(page).toHaveURL(`${BASE_URL}/discover`);
-    await expect(page.locator('h1:has-text("Discovery")')).toBeVisible();
+    await expect(page.locator('text=Discovery Location').first()).toBeVisible();
   });
 
   test('Booking Journey - Navigate to Temple Details and view Sevas', async ({ page }) => {
