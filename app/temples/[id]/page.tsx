@@ -1,22 +1,25 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { 
-  ChevronLeft, 
-  Heart, 
-  MapPin, 
-  Clock,
+import {
+  ChevronLeft,
+  Heart,
+  MapPin,
   Sparkles,
   ArrowRight,
   Star,
   Users,
-  Share2
+  Share2,
 } from 'lucide-react';
 import Link from 'next/link';
 import { createClient } from '@/utils/supabase/client';
 import { useParams } from 'next/navigation';
+import SevaCard from '@/app/components/SevaCard';
+import EmptyState from '@/app/components/EmptyState';
+import { SevaCardSkeleton } from '@/app/components/LoadingSkeleton';
+import FavouriteButton from '@/app/components/FavouriteButton';
 
-const SEVA_ICONS = ['🪔', '🌺', '🥥', '📿'];
+const SEVA_ICONS = ['🪔', '🌺', '🥥', '📿', '🌸'];
 
 export default function TempleDetailPage() {
   const { id } = useParams();
@@ -38,13 +41,15 @@ export default function TempleDetailPage() {
         console.log('Error sharing:', err);
       }
     } else {
-      window.open(`https://wa.me/?text=Join me for darshan at ${temple?.name}! ${encodeURIComponent(window.location.href)}`, '_blank');
+      window.open(
+        `https://wa.me/?text=Join me for darshan at ${temple?.name}! ${encodeURIComponent(window.location.href)}`,
+        '_blank'
+      );
     }
   };
 
   useEffect(() => {
     const fetchData = async () => {
-      // Fetch temple details
       const { data: templeData } = await supabase
         .from('temples')
         .select('*, images:temple_images(*)')
@@ -52,7 +57,6 @@ export default function TempleDetailPage() {
         .single();
       setTemple(templeData);
 
-      // Fetch sevas
       const { data: sevasData } = await supabase
         .from('sevas')
         .select('*')
@@ -64,142 +68,198 @@ export default function TempleDetailPage() {
     fetchData();
   }, [id]);
 
-  if (loading) return <div className="h-full flex items-center justify-center bg-surface">
-    <div className="w-12 h-12 border-4 border-primary/20 border-t-primary rounded-full animate-spin"></div>
-  </div>;
+  if (loading) {
+    return (
+      <div className="h-full flex items-center justify-center bg-surface">
+        <div className="w-12 h-12 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
+      </div>
+    );
+  }
 
-  if (!temple) return (
-    <div className="flex flex-col items-center justify-center h-full p-8 text-center bg-surface">
-      <div className="text-5xl mb-4">🕉️</div>
-      <h2 className="text-xl font-serif font-bold text-on-surface mb-2">Temple Not Found</h2>
-      <Link href="/" className="px-8 py-3 bg-secondary text-on-secondary rounded-full font-bold text-sm uppercase tracking-widest">Return Home</Link>
-    </div>
-  );
+  if (!temple) {
+    return (
+      <div className="flex flex-col items-center justify-center h-full p-8 text-center bg-surface">
+        <div className="text-5xl mb-4">🕉️</div>
+        <h2 className="text-xl font-serif font-bold text-on-surface mb-2">Temple Not Found</h2>
+        <Link href="/" className="px-8 py-3 bg-secondary text-on-secondary rounded-full font-bold text-sm uppercase tracking-widest">
+          Return Home
+        </Link>
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col h-full bg-surface relative overflow-hidden font-sans">
-      
-      {/* Hero Header */}
-      <div className="relative w-full h-[380px] flex-shrink-0">
-        <img 
-          src={temple.images?.[0]?.image || "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&q=80&w=800"}
+
+      {/* ── Hero Header ──────────────────────────────── */}
+      <div className="relative w-full h-[360px] flex-shrink-0">
+        <img
+          src={
+            temple.images?.[0]?.image ||
+            'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&q=80&w=800'
+          }
           alt={temple.name}
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-black/30"></div>
-        
+        <div className="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-black/30" />
+
+        {/* Nav bar */}
         <div className="absolute top-12 left-5 right-5 flex justify-between items-center z-20">
-          <Link href="/" className="w-11 h-11 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white border border-white/20 shadow-level-2 active:scale-95 transition-all">
+          <Link
+            href="/"
+            className="w-11 h-11 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white border border-white/20 shadow-level-2 active:scale-95 transition-all"
+          >
             <ChevronLeft className="w-6 h-6" />
           </Link>
           <div className="flex gap-2">
-            <button onClick={handleShare} className="w-11 h-11 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white border border-white/20 shadow-level-2 active:scale-95 transition-all">
+            <button
+              onClick={handleShare}
+              className="w-11 h-11 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white border border-white/20 shadow-level-2 active:scale-95 transition-all"
+            >
               <Share2 className="w-5 h-5" />
             </button>
-            <button className="w-11 h-11 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white border border-white/20 shadow-level-2 active:scale-95 transition-all">
-              <Heart className="w-5 h-5" />
-            </button>
+            {/* Wired favourite button */}
+            <FavouriteButton templeId={String(id)} className="w-11 h-11 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/20 shadow-level-2 active:scale-95 transition-all" />
           </div>
         </div>
 
-        <div className="absolute bottom-12 left-6 right-6 z-10">
-           <div className="flex items-center gap-2 mb-3">
-             <span className="bg-primary/90 backdrop-blur-sm px-3 py-1 rounded-lg text-[9px] font-black text-white uppercase tracking-[0.2em] shadow-level-1">
-               {temple.primary_deity || 'Sacred Space'}
-             </span>
-             <div className="flex items-center gap-1 bg-white/20 backdrop-blur-md px-2 py-1 rounded-lg border border-white/20 text-white text-[10px] font-bold">
-               <Star className="w-3 h-3 fill-primary-fixed text-primary-fixed" />
-               4.9
-             </div>
-           </div>
-           <h1 className="text-3xl font-serif font-bold text-white mb-2 leading-tight drop-shadow-lg">{temple.name}</h1>
-           <div className="flex items-center gap-1.5 text-white/80 text-[11px] font-bold uppercase tracking-widest">
-             <MapPin className="w-3.5 h-3.5 text-primary-fixed" />
-             <span>{temple.city} • 1.2 km away</span>
-           </div>
+        {/* Temple info overlay */}
+        <div className="absolute bottom-10 left-6 right-6 z-10">
+          <div className="flex items-center gap-2 mb-3">
+            <span className="bg-primary/90 backdrop-blur-sm px-3 py-1 rounded-lg text-[9px] font-black text-white uppercase tracking-[0.2em] shadow-level-1">
+              {temple.primary_deity || 'Sacred Space'}
+            </span>
+            <div className="flex items-center gap-1 bg-white/20 backdrop-blur-md px-2 py-1 rounded-lg border border-white/20 text-white text-[10px] font-bold">
+              <Star className="w-3 h-3 fill-primary-fixed text-primary-fixed" />
+              4.9
+            </div>
+          </div>
+          <h1 className="text-3xl font-serif font-bold text-white mb-2 leading-tight drop-shadow-lg">
+            {temple.name}
+          </h1>
+          <div className="flex items-center gap-1.5 text-white/80 text-[11px] font-bold uppercase tracking-widest">
+            <MapPin className="w-3.5 h-3.5 text-primary-fixed" />
+            <span>{temple.city} · 1.2 km away</span>
+          </div>
         </div>
       </div>
 
+      {/* ── Main content ─────────────────────────────── */}
       <main className="flex-1 overflow-y-auto bg-surface-bright rounded-t-[3.5rem] -mt-8 relative z-20 px-6 pt-10">
-        
+
         {/* Divine Attributes */}
-        <div className="flex gap-3 mb-10 overflow-x-auto hide-scrollbar">
-           {['Ancient Heritage', 'Quiet Contemplation', 'Evening Arati'].map((attr) => (
-             <div key={attr} className="flex-shrink-0 px-4 py-2.5 rounded-2xl bg-surface-dim/30 border border-outline/5 flex items-center gap-2 shadow-sm">
-                <Sparkles className="w-3.5 h-3.5 text-primary/40" />
-                <span className="text-[10px] font-bold text-secondary uppercase tracking-widest whitespace-nowrap">{attr}</span>
-             </div>
-           ))}
+        <div className="flex gap-3 mb-8 overflow-x-auto hide-scrollbar">
+          {['Ancient Heritage', 'Quiet Contemplation', 'Evening Arati'].map((attr) => (
+            <div
+              key={attr}
+              className="flex-shrink-0 px-4 py-2.5 rounded-2xl bg-surface-dim/30 border border-outline/5 flex items-center gap-2 shadow-sm"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-primary/40" />
+              <span className="text-[10px] font-bold text-secondary uppercase tracking-widest whitespace-nowrap">
+                {attr}
+              </span>
+            </div>
+          ))}
         </div>
 
-        {/* Digital Sangha Entry */}
-        <Link href={`/temples/${id}/social`} className="mb-10 block group">
-            <div className="bg-secondary p-6 rounded-[2.5rem] text-on-secondary shadow-level-2 relative overflow-hidden flex items-center justify-between">
-               <div className="relative z-10 space-y-1">
-                  <span className="text-[8px] font-black uppercase tracking-[0.3em] opacity-60">Spiritual Community</span>
-                  <h3 className="text-xl font-serif font-bold">Digital Sangha</h3>
-                  <p className="text-[10px] font-medium opacity-80">Join 1.2k devotees in shared moments.</p>
-               </div>
-               <div className="relative z-10 w-12 h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/20 group-hover:scale-110 transition-transform">
-                  <Users className="w-6 h-6 text-white" />
-               </div>
-               <div className="absolute -right-4 -bottom-4 w-24 h-24 bg-white/5 rounded-full blur-2xl"></div>
+        {/* Digital Sangha card */}
+        <Link href={`/temples/${id}/social`} className="mb-8 block group">
+          <div className="bg-secondary p-6 rounded-[2.5rem] text-on-secondary shadow-level-2 relative overflow-hidden flex items-center justify-between">
+            <div className="relative z-10 space-y-1">
+              <span className="text-[8px] font-black uppercase tracking-[0.3em] opacity-60">
+                Spiritual Community
+              </span>
+              <h3 className="text-xl font-serif font-bold">Digital Sangha</h3>
+              <p className="text-[10px] font-medium opacity-80">
+                Join 1.2k devotees in shared moments.
+              </p>
             </div>
+            <div className="relative z-10 w-12 h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/20 group-hover:scale-110 transition-transform">
+              <Users className="w-6 h-6 text-white" />
+            </div>
+            <div className="absolute -right-4 -bottom-4 w-24 h-24 bg-white/5 rounded-full blur-2xl" />
+          </div>
         </Link>
 
-        {/* Custom Tabs */}
+        {/* Tabs */}
         <div className="flex gap-8 mb-8 border-b border-outline/5 overflow-x-auto hide-scrollbar">
-           {['Sevas', 'Events', 'History', 'Gallery'].map((tab) => (
-             <button 
-               key={tab}
-               onClick={() => setActiveTab(tab)}
-               className={`pb-3 text-[11px] font-black uppercase tracking-[0.2em] transition-all relative ${activeTab === tab ? 'text-secondary' : 'text-on-surface-variant/30'}`}
-             >
-               {tab}
-               {activeTab === tab && <div className="absolute bottom-0 left-0 w-full h-0.5 bg-secondary rounded-full"></div>}
-             </button>
-           ))}
+          {['Sevas', 'Events', 'History', 'Gallery'].map((tab) => (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              className={`pb-3 text-[11px] font-black uppercase tracking-[0.2em] transition-all relative flex-shrink-0 ${
+                activeTab === tab ? 'text-secondary' : 'text-on-surface-variant/30'
+              }`}
+            >
+              {tab}
+              {activeTab === tab && (
+                <div className="absolute bottom-0 left-0 w-full h-0.5 bg-secondary rounded-full" />
+              )}
+            </button>
+          ))}
         </div>
 
-        {/* Rituals List */}
-        <div className="space-y-4 mb-32">
-           {activeTab === 'Sevas' && (
-             sevas.length === 0 ? (
-               <div className="py-20 text-center bg-surface-dim/20 rounded-[2.5rem] border-2 border-dashed border-outline/5">
-                 <p className="font-serif italic text-on-surface-variant/40">No rituals currently scheduled.</p>
-               </div>
-             ) : (
-               sevas.map((seva: any, index: number) => (
-                  <div key={seva.id} className="p-5 bg-white rounded-[2.2rem] border border-outline/5 shadow-[0_8px_24px_rgba(128,0,0,0.03)] flex justify-between items-center group active:scale-[0.98] transition-all">
-                     <div className="flex items-center gap-4">
-                        <div className="w-14 h-14 rounded-2xl bg-primary/5 flex items-center justify-center text-2xl border border-primary/5 shadow-inner">
-                           {SEVA_ICONS[index % SEVA_ICONS.length]}
-                        </div>
-                        <div>
-                           <h5 className="font-serif font-bold text-secondary text-base mb-1">{seva.name}</h5>
-                           <div className="flex items-center gap-3 text-[10px] font-black text-on-surface-variant/40 uppercase tracking-widest">
-                              <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> Daily</span>
-                              <span className="flex items-center gap-1"><Sparkles className="w-3.5 h-3.5" /> Most Booked</span>
-                           </div>
-                        </div>
-                     </div>
-                     <div className="text-right">
-                        <span className="block font-serif font-bold text-secondary text-xl mb-1">₹{Math.round(seva.default_price)}</span>
-                        <div className="flex items-center justify-end gap-1 text-[9px] font-black text-primary uppercase tracking-widest opacity-60">
-                           Details <ArrowRight className="w-3 h-3" />
-                        </div>
-                     </div>
-                  </div>
-               ))
-             )
-           )}
+        {/* Tab content */}
+        <div className="space-y-3 mb-36">
+          {activeTab === 'Sevas' && (
+            sevas.length === 0 ? (
+              <EmptyState
+                icon="🪔"
+                title="No rituals scheduled"
+                description="This temple hasn't added sevas yet. Check back soon."
+              />
+            ) : (
+              sevas.map((seva: any, index: number) => (
+                <SevaCard
+                  key={seva.id}
+                  id={seva.id}
+                  name={seva.name}
+                  price={seva.default_price}
+                  icon={SEVA_ICONS[index % SEVA_ICONS.length]}
+                  isPopular={index === 0}
+                  onClick={() => {
+                    window.location.href = `/temples/${id}/book?seva=${seva.id}`;
+                  }}
+                  className={`stagger-${index}`}
+                />
+              ))
+            )
+          )}
+
+          {activeTab === 'Events' && (
+            <EmptyState
+              icon="📅"
+              title="No upcoming events"
+              description="Temple events will appear here when scheduled."
+            />
+          )}
+
+          {activeTab === 'History' && (
+            <div className="glow-card rounded-[2rem] p-6">
+              <p className="text-white/60 text-sm font-medium leading-relaxed italic font-serif">
+                {temple.description ||
+                  'This sacred space carries centuries of devotion and tradition. Its history is deeply woven into the spiritual fabric of the region.'}
+              </p>
+            </div>
+          )}
+
+          {activeTab === 'Gallery' && (
+            <EmptyState
+              icon="🖼️"
+              title="Gallery coming soon"
+              description="Photos from this temple will appear here."
+            />
+          )}
         </div>
       </main>
 
-      {/* Sticky Bottom Bar */}
-      <div className="absolute bottom-0 w-full p-8 bg-surface/90 backdrop-blur-xl border-t border-outline/5 flex items-center justify-between z-30 pb-safe shadow-[0_-10px_40px_rgba(0,0,0,0.05)]">
-        <Link href={`/temples/${id}/book`} className="w-full py-4 rounded-full bg-secondary text-on-secondary font-black text-[11px] uppercase tracking-[0.3em] shadow-level-3 active:scale-[0.98] transition-all text-center flex items-center justify-center gap-3">
-           Book Sacred Ritual <ArrowRight className="w-4 h-4" />
+      {/* ── Sticky Book Bar ──────────────────────────── */}
+      <div className="absolute bottom-0 w-full p-6 bg-surface/92 backdrop-blur-xl border-t border-outline/5 flex items-center z-30 pb-safe shadow-[0_-10px_40px_rgba(0,0,0,0.05)]">
+        <Link
+          href={`/temples/${id}/book`}
+          className="w-full py-4 rounded-full bg-secondary text-on-secondary font-black text-[11px] uppercase tracking-[0.3em] shadow-level-3 active:scale-[0.98] transition-all text-center flex items-center justify-center gap-3"
+        >
+          Book Sacred Ritual <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
     </div>
