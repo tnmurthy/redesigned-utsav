@@ -50,20 +50,24 @@ export default function TempleDetailPage() {
 
   useEffect(() => {
     const fetchData = async () => {
-      const { data: templeData } = await supabase
-        .from('temples')
-        .select('*, images:temple_images(*)')
-        .eq('id', id)
-        .single();
-      setTemple(templeData);
+      try {
+        const { data: templeData } = await supabase
+          .from('temples')
+          .select('*, images:temple_images(*)')
+          .eq('id', id)
+          .single();
+        setTemple(templeData);
 
-      const { data: sevasData } = await supabase
-        .from('sevas')
-        .select('*')
-        .eq('temple_id', id);
-      setSevas(sevasData || []);
-
-      setLoading(false);
+        const { data: sevasData } = await supabase
+          .from('sevas')
+          .select('*')
+          .eq('temple_id', id);
+        setSevas(sevasData || []);
+      } catch (err) {
+        console.error('Error fetching temple:', err);
+      } finally {
+        setLoading(false);
+      }
     };
     fetchData();
   }, [id]);

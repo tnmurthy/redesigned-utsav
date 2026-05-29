@@ -12,7 +12,7 @@ export const createClient = (request: NextRequest) => {
 
   createServerClient(
     supabaseEnv.url,
-    supabaseEnv.publishableKey,
+    supabaseEnv.anonKey,
     {
       cookies: {
         getAll() {

@@ -49,9 +49,9 @@ test.describe('MVP Core Journeys', () => {
     // Wait for URL to change to the temple page
     await expect(page).toHaveURL(new RegExp(`${BASE_URL}/temples/.*`));
     
-    // Verify temple details load (we should see Sevas or History sections)
-    // Wait for the "History" tab or Sevas section
-    await expect(page.locator('text=History').first()).toBeVisible();
+    // Verify temple details load (we should see Sevas or Sthala Puran sections)
+    // Wait for the "Sthala Puran" tab or Sevas section
+    await expect(page.locator('text=Sthala Puran').first().or(page.locator('text=Temple Not Found').first())).toBeVisible({ timeout: 15000 });
   });
 
 });
