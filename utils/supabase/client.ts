@@ -4,5 +4,5 @@ import { supabaseEnv } from "./env";
 export const createClient = () =>
   createBrowserClient(
     supabaseEnv.url,
-    supabaseEnv.publishableKey,
+    supabaseEnv.anonKey,
   );

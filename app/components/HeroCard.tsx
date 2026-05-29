@@ -34,7 +34,7 @@ export default function HeroCard({
   return (
     <Link
       href={linkHref}
-      className={`block relative ${heightClass} rounded-[2.5rem] overflow-hidden group shadow-level-2 mb-1 w-full col-span-2`}
+      className={`block relative ${heightClass} rounded-[2.5rem] overflow-hidden group shadow-level-2 w-full`}
     >
       <Image
         src={getImageUrl(

@@ -20,6 +20,7 @@ export default function MapViewPage() {
   const map = useRef<maplibregl.Map | null>(null);
   const [selectedTemple, setSelectedTemple] = useState<any>(null);
   const [scanning, setScanning] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
   const [lng] = useState(78.4867); // Hyderabad center
   const [lat] = useState(17.3850);
   const [zoom] = useState(11);
@@ -109,6 +110,23 @@ export default function MapViewPage() {
     }
   };
 
+  const handleSearch = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!searchQuery || !map.current) return;
+    try {
+      const response = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(searchQuery)}`);
+      if (response.ok) {
+        const data = await response.json();
+        if (data && data.length > 0) {
+          const { lat, lon } = data[0];
+          map.current.flyTo({ center: [parseFloat(lon), parseFloat(lat)], zoom: 14 });
+        }
+      }
+    } catch (error) {
+      console.error('Geocoding error:', error);
+    }
+  };
+
   useEffect(() => {
     if (map.current) {
        map.current.on('load', fetchTemples);
@@ -128,15 +146,18 @@ export default function MapViewPage() {
         </div>
         
         <div className="flex gap-3">
-           <div className="flex-1 bg-surface-bright shadow-level-2 rounded-2xl px-5 py-3.5 flex items-center gap-3">
+           <form onSubmit={handleSearch} className="flex-1 bg-surface-bright shadow-level-2 rounded-2xl px-5 py-3.5 flex items-center gap-3">
               <Search className="w-5 h-5 text-on-surface-variant/40" />
               <input 
                 type="text" 
-                placeholder="Search filters" 
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search location (e.g., Miyapur)" 
                 className="flex-1 bg-transparent border-none outline-none text-sm font-semibold text-on-surface placeholder-on-surface-variant/20"
               />
+              <button type="submit" className="hidden">Search</button>
               <SlidersHorizontal className="w-4 h-4 text-on-surface-variant/20" />
-           </div>
+           </form>
            <button className="bg-secondary p-4 rounded-2xl shadow-level-2 text-on-secondary flex items-center justify-center active:scale-95 transition-all" onClick={handleScanArea}>
               <RefreshCw className={`w-5 h-5 ${scanning ? 'animate-spin' : ''}`} />
            </button>

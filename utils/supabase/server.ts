@@ -5,7 +5,7 @@ import { supabaseEnv } from "./env";
 export const createClient = (cookieStore: Awaited<ReturnType<typeof cookies>>) => {
   return createServerClient(
     supabaseEnv.url,
-    supabaseEnv.publishableKey,
+    supabaseEnv.anonKey,
     {
       cookies: {
         getAll() {

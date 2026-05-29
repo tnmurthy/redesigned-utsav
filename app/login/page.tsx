@@ -22,7 +22,10 @@ export default function LoginPage() {
     setLoading(true); setError('');
     try {
       if (isEmail) {
-        const { error } = await supabase.auth.signInWithOtp({ email: contact });
+        const { error } = await supabase.auth.signInWithOtp({ 
+          email: contact,
+          options: { emailRedirectTo: `${window.location.origin}/auth/callback` }
+        });
         if (error) throw error;
       } else {
         const phone = contact.startsWith('+') ? contact : `+91${contact.replace(/\D/g, '')}`;
@@ -102,7 +105,9 @@ export default function LoginPage() {
         <p className="text-sm font-medium leading-relaxed max-w-[230px]" style={{ color: 'rgba(255,255,255,0.4)' }}>
           {step === 'request'
             ? 'Enter your mobile number or email to enter the sacred space.'
-            : `A secret code has been whispered to ${contact}.`}
+            : isEmail 
+              ? `A magic link has been sent to ${contact}. Please check your email and click the link to verify.` 
+              : `A secret code has been whispered to ${contact}.`}
         </p>
       </div>
 
@@ -183,8 +188,8 @@ export default function LoginPage() {
 
         ) : (
           <form onSubmit={handleVerifyOTP} className="space-y-4">
-            {/* OTP input */}
-            <div className="space-y-2">
+            {!isEmail && (
+              <div className="space-y-2">
               <label className="text-[10px] font-black uppercase tracking-widest ml-1" style={{ color: 'rgba(255,255,255,0.3)' }}>
                 Secret Code
               </label>
@@ -215,7 +220,7 @@ export default function LoginPage() {
             >
               {isLoading ? (
                 <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-              ) : 'Verify & Enter'}
+              ) : isEmail ? 'Check Email' : 'Verify & Enter'}
             </button>
 
             <button type="button" onClick={() => { setStep('request'); setOtp(''); setError(''); }}
