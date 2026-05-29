@@ -183,7 +183,7 @@ export default function TempleDetailPage() {
 
         {/* Tabs */}
         <div className="flex gap-8 mb-8 border-b border-outline/5 overflow-x-auto hide-scrollbar">
-          {['Sevas', 'Events', 'History', 'Gallery'].map((tab) => (
+          {['Sevas', 'Events', 'Sthala Puran', 'Gallery'].map((tab) => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
@@ -234,11 +234,17 @@ export default function TempleDetailPage() {
             />
           )}
 
-          {activeTab === 'History' && (
-            <div className="glow-card rounded-[2rem] p-6">
-              <p className="text-white/60 text-sm font-medium leading-relaxed italic font-serif">
+          {activeTab === 'Sthala Puran' && (
+            <div className="glow-card rounded-[2.5rem] p-8 relative overflow-hidden shadow-level-2">
+              <div className="absolute -top-4 -right-4 p-6 opacity-10 pointer-events-none">
+                <span className="text-9xl font-serif">🕉️</span>
+              </div>
+              <h3 className="text-lg font-serif font-bold text-[#ffb77d] mb-4 relative z-10 uppercase tracking-widest text-[11px]">
+                Ancient Legend
+              </h3>
+              <p className="text-white/80 text-[13px] font-medium leading-relaxed font-serif relative z-10 first-letter:text-5xl first-letter:font-bold first-letter:text-[#ffb77d] first-letter:mr-3 first-letter:float-left first-line:uppercase first-line:tracking-widest">
                 {temple.description ||
-                  'This sacred space carries centuries of devotion and tradition. Its history is deeply woven into the spiritual fabric of the region.'}
+                  'According to ancient scriptures, this sacred space carries centuries of devotion and tradition. The sthala puran (legend of the place) is deeply woven into the spiritual fabric of the region, blessing all devotees who seek solace here.'}
               </p>
             </div>
           )}

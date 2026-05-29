@@ -120,6 +120,39 @@ export default function ProfilePage() {
           </div>
         </div>
 
+        {/* Spiritual Streaks & Karma (New Community & Engagement Feature) */}
+        <div className="mb-8 p-6 bg-gradient-to-br from-[#ffb77d]/10 to-primary/5 rounded-[2.5rem] border border-[#ffb77d]/20 relative overflow-hidden">
+          <div className="absolute top-0 right-0 p-4 opacity-10 pointer-events-none">
+             <span className="text-6xl font-serif">🕉️</span>
+          </div>
+          <div className="flex justify-between items-center mb-4 relative z-10">
+             <div className="flex items-center gap-2">
+                <Sparkles className="w-5 h-5 text-[#ffb77d]" />
+                <h3 className="font-serif font-bold text-lg text-secondary">Spiritual Journey</h3>
+             </div>
+             <span className="text-[9px] font-black uppercase tracking-widest text-primary bg-primary/10 px-3 py-1 rounded-full border border-primary/20">
+                Level 3 Devotee
+             </span>
+          </div>
+          
+          <div className="grid grid-cols-2 gap-4 relative z-10">
+             <div className="bg-surface-bright rounded-[1.5rem] p-4 flex flex-col justify-center items-center text-center shadow-sm border border-outline/5">
+                <span className="text-3xl font-serif font-black text-secondary mb-1">12</span>
+                <span className="text-[9px] font-bold text-on-surface-variant/60 uppercase tracking-widest flex items-center gap-1">Day Streak <span className="text-sm">🔥</span></span>
+             </div>
+             <div className="bg-surface-bright rounded-[1.5rem] p-4 flex flex-col justify-center items-center text-center shadow-sm border border-outline/5">
+                <span className="text-3xl font-serif font-black text-[#ffb77d] mb-1">450</span>
+                <span className="text-[9px] font-bold text-on-surface-variant/60 uppercase tracking-widest flex items-center gap-1">Karma Points <span className="text-sm">✨</span></span>
+             </div>
+          </div>
+          <div className="mt-4 pt-4 border-t border-[#ffb77d]/20 flex justify-between items-center relative z-10">
+             <span className="text-[10px] font-medium text-secondary/70">50 points away from Level 4</span>
+             <Link href="/volunteer" className="text-[10px] font-black uppercase tracking-widest text-primary hover:text-secondary transition-colors">
+                Earn Karma &rarr;
+             </Link>
+          </div>
+        </div>
+
         {/* Engagement Stats */}
         <div className="grid grid-cols-4 gap-3 mb-8">
           <StatCard value={statsLoading ? '—' : stats.totalBookings} label="Sevas" icon={<CalendarCheck className="w-4 h-4" />} />
@@ -158,9 +191,26 @@ export default function ProfilePage() {
            </div>
 
            <div>
-              <h4 className="text-[10px] font-bold text-on-surface-variant/40 uppercase tracking-[0.25em] mb-4 ml-2">Application</h4>
+              <h4 className="text-[10px] font-bold text-on-surface-variant/40 uppercase tracking-[0.25em] mb-4 ml-2 flex items-center justify-between pr-2">
+                 Application
+              </h4>
               <div className="space-y-2">
                  <Link href="/profile/notifications"><MenuItem icon={<Bell />} label="Notifications" /></Link>
+                 <div className="flex items-center justify-between p-5 bg-surface-bright rounded-[2rem] shadow-level-1 border border-outline/5 hover:border-primary/20 transition-all">
+                    <div className="flex items-center gap-4">
+                       <div className="p-2.5 rounded-2xl bg-[#ffb77d]/10 text-[#ffb77d]">
+                          <CalendarCheck className="w-5 h-5" />
+                       </div>
+                       <div>
+                          <span className="font-bold text-on-surface text-sm uppercase tracking-widest block">Smart Panchang</span>
+                          <span className="text-[9px] text-on-surface-variant/60 font-medium">Daily auspicious alerts</span>
+                       </div>
+                    </div>
+                    {/* Simple toggle switch UI */}
+                    <div className="w-10 h-6 bg-primary rounded-full relative shadow-inner cursor-pointer">
+                       <div className="absolute right-1 top-1 w-4 h-4 bg-white rounded-full shadow-sm"></div>
+                    </div>
+                 </div>
                  <MenuItem icon={<Settings />} label="Language" />
               </div>
            </div>

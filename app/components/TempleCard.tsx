@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { MapPin, Star } from 'lucide-react';
 
 interface TempleCardProps {
@@ -49,9 +50,11 @@ export default function TempleCard({
 
         {/* Thumbnail */}
         <div className="relative w-[72px] h-[72px] rounded-[1.1rem] overflow-hidden flex-shrink-0">
-          <img
+          <Image
             src={imageUrl || DEFAULT_IMAGE}
             alt={name}
+            width={72}
+            height={72}
             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
           />
           {/* Inner border glow */}

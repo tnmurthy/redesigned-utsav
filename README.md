@@ -1,164 +1,114 @@
-# Redesigned Utsav HUB
+# Redesigned Utsav: The Modern Spiritual OS
 
-TempleUtsav is a multi-tenant platform for discovering temples, booking sevas, managing temple operations, and tracking live performance through a product-owner/admin dashboard.
+Welcome to **Redesigned Utsav**—a premium, modern platform bridging the ancient and the digital. Our mission is to elevate the spiritual journey for devotees while providing an elegant, powerful operating system for temple administrators. 
 
-It combines a mobile-first devotee experience with a temple operations workspace for bookings, events, staff, OCR-based board ingestion, notifications, and analytics.
+By seamlessly blending timeless devotion with cutting-edge technology, we offer a serene mobile-first experience for discovering divine spaces, participating in sacred rituals (Sevas), and engaging with the community.
 
-## What this project includes
+---
 
-### Devotee experience
-- Discover nearby temples and trending sevas
-- View temple profiles, events, and seva catalogs
-- Book ritual slots and view booking passes
-- Manage profile, favourites, family members, and notification preferences
+## 🕉️ Mission & Core Features
 
-### Temple operations and product-owner tooling
-- Temple admin dashboard with live analytics
-- Booking and revenue visibility
-- Event and seva management
-- Staff management
-- OCR ingestion workflow for temple boards and posters
-- Notifications and engagement flows
+Our goal is to digitize end-to-end temple participation without losing the sanctity of the experience. 
 
-### Platform foundations
-- Multi-tenant data model for temples, sevas, events, bookings, donations, and staff
-- Supabase-backed auth, storage, and Postgres data layer
-- Django API layer for business logic
-- Next.js App Router frontend for devotee and admin journeys
+Recent architectural refinements leverage the latest web technologies to deliver an immersive, lightning-fast experience:
 
-## Product scope
+- **Next.js App Router & Server Components**: A fully modernized frontend architecture in the `app/` directory ensures instantaneous page loads, superior SEO, and seamless transitions across devotee journeys.
+- **Advanced Image Optimization**: Crisp, beautifully optimized imagery of deities and temples, loaded efficiently to provide a premium visual experience even on slower networks.
+- **Sthala Puran Tabs**: Deeply engaging, beautifully structured tabs for exploring the sacred history, lore, and significance (Sthala Purana) of every listed temple.
+- **Karma Tracking UI**: An interactive, thoughtfully designed interface that allows devotees to reflect on their spiritual milestones, past sevas, donations, and volunteer activities.
+- **Streamlined Temple Operations**: A comprehensive dashboard for temple admins to manage staff, inventory, booking passes, live analytics, and OCR-assisted board/poster ingestion.
 
-The MVP is designed to digitize temple participation end to end:
+---
 
-- Temple listings and profiles
-- Event and seva catalogs
-- Slot-based bookings
-- Donations
-- QR-based confirmations and attendance workflows
-- Temple admin console
-- Volunteer and check-in support
-- OCR-assisted content ingestion
+## 🛠️ Tech Stack
 
-Primary user groups:
-- Devotees
-- Temple admins / trust members
-- Volunteers / gate staff
-- Platform operators
+Built for scale, speed, and serenity.
 
-## Architecture
+*   **Frontend**: Next.js (App Router, Server Components), React 19, Tailwind CSS. Delivers a snappy, mobile-optimized devotee experience with a clean, modern design system.
+*   **Data & Auth**: Supabase / PostgreSQL. Handles multi-tenant data modeling, Row Level Security (RLS), real-time subscriptions, and robust authentication.
+*   **Backend & Domain Logic**: Django (Python 3.12+). Manages complex business workflows, inventory algorithms, payment orchestration, and OCR data processing pipelines.
+*   **Deployment**: Vercel. Serverless routing for Next.js pages and Python API routes.
 
-The repository follows a serverless-first shape:
+---
 
-- **Frontend:** Next.js 16 + React 19 in `app/`
-- **Backend API:** Django 6 apps exposed through Vercel Python routes
-- **Data layer:** Supabase / Postgres with migrations in `supabase/migrations/`
-- **Deployment:** Vercel routes Next.js pages and `/api/*` traffic
+## 🚀 Setup Instructions
 
-High-level flow:
+Follow these steps to set up your local development environment.
 
-1. Next.js renders the devotee and admin experiences.
-2. Supabase powers authentication and read-heavy queries.
-3. Django handles complex write flows and domain logic.
-4. Supabase/Postgres stores operational and analytics data.
+### 1. Prerequisites
+- **Node.js**: v20+ and `npm`
+- **Python**: v3.12+ and `pip` / `virtualenv`
 
-## Repository map
+### 2. Environment Variables
+Clone `.env.example` to `.env.local` and populate the necessary keys.
 
-```text
-app/            Next.js app router UI for devotee, admin, booking, profile, and discovery flows
-identity/       Django identity and auth domain
-temples/        Temple domain models and APIs
-catalog/        Seva and event catalog domain
-inventory/      Capacity and inventory logic
-bookings/       Booking flows, QR, and confirmation domain
-payments/       Payment and donation flows
-notifications/  Notification templates and delivery domain
-checkin/        Volunteer / check-in domain
-ingestion/      OCR ingestion review pipeline
-supabase/       SQL migrations, views, and procedures
-agents/         Agent scaffolding and Notion update helpers
-docs + *.md     Product, architecture, roadmap, and UI reference docs
+**Frontend (`.env.local`):**
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_supabase_anon_key
 ```
 
-## Key product documents
+**Backend (`.env` or exported in shell):**
+```env
+DATABASE_URL=your_postgres_db_url
+SUPABASE_JWT_SECRET=your_jwt_secret
+DJANGO_SECRET_KEY=your_django_secret
+DJANGO_DEBUG=True
+ALLOWED_HOSTS=localhost,127.0.0.1
+```
 
-Use these files for deeper context:
-
-- `./01-product-vision-and-scope.md`
-- `./02-user-personas-and-journeys.md`
-- `./03-system-architecture-hld.md`
-- `./04-domain-model-and-db-schema.md`
-- `./05-api-design.md`
-- `./09-roadmap-and-team-structure.md`
-- `./10-temple-utsav-ui-screens.md`
-
-## Getting started
-
-### Frontend prerequisites
-- Node.js 20+
-- npm
-
-### Backend prerequisites
-- Python 3.12+
-- pip / virtualenv
-
-### Environment variables
-
-Frontend:
-- `NEXT_PUBLIC_SUPABASE_URL`
-- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
-
-Backend:
-- `DATABASE_URL`
-- `SUPABASE_JWT_SECRET`
-- `DJANGO_SECRET_KEY`
-- `DJANGO_DEBUG`
-- `ALLOWED_HOSTS`
-
-### Install dependencies
+### 3. Installation
+Install the required dependencies for both frontend and backend.
 
 ```bash
+# 1. Install frontend dependencies
 npm install
+
+# 2. Set up Python virtual environment
 python -m venv .venv
-. .venv/bin/activate
+
+# 3. Activate virtual environment
+# On macOS/Linux:
+source .venv/bin/activate
+# On Windows:
+.venv\Scripts\activate
+
+# 4. Install backend dependencies
 pip install -r requirements.txt
 ```
 
-### Run the frontend
+### 4. Running the Application
 
+You'll need two terminal windows to run the frontend and backend concurrently.
+
+**Terminal 1 (Frontend):**
 ```bash
 npm run dev
 ```
+*The app will be available at `http://localhost:3000`.*
 
-### Run the Django backend locally
-
+**Terminal 2 (Backend):**
 ```bash
-. .venv/bin/activate
+# Ensure virtual environment is activated
+source .venv/bin/activate  # or .venv\Scripts\activate on Windows
 python manage.py migrate
 python manage.py runserver
 ```
 
-### Useful commands
+---
 
-```bash
-npm run lint
-npm run build
-python manage.py check
+## 🗺️ Project Structure
+
+```text
+app/            Next.js App Router UI (devotee, admin, bookings, discover)
+identity/       Django: Identity and auth domain
+temples/        Django: Temple domain models and APIs
+catalog/        Django: Seva and event catalog
+inventory/      Django: Capacity and inventory logic
+bookings/       Django: Booking flows, QR passes
+supabase/       SQL migrations, views, and stored procedures
 ```
 
-## Data and analytics
+---
 
-The Supabase SQL layer includes:
-- CRM-style tables for devotees and temple admins
-- dashboard views such as booking details and temple stats
-- helper procedures for booking trends, status breakdowns, top sevas, and event availability
-
-## Roadmap snapshot
-
-- **Phase 1:** MVP for a small number of temples in one city
-- **Phase 2:** Pilot scale with OCR, volunteer tooling, donations, and analytics
-- **Phase 3:** City-scale growth with service decomposition and partner integrations
-
-## Notes
-
-- The current UI is mobile-first and heavily focused on the devotee and temple-admin journeys.
-- The repository also contains agent scaffolding used for structured execution and Notion-ready updates.
+*“Bridging the gap between the ancient and the future.”*
