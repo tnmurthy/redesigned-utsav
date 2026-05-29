@@ -215,6 +215,18 @@ export default function ProfilePage() {
               </div>
            </div>
 
+           <div>
+              <h4 className="text-[10px] font-bold text-on-surface-variant/40 uppercase tracking-[0.25em] mb-4 ml-2 mt-8">Spiritual Engagement</h4>
+              <div className="space-y-2">
+                 <Link href="/japa"><MenuItem icon={<Sparkles />} label="Digital Japa Counter" /></Link>
+                 <Link href="/darshan"><MenuItem icon={<Heart />} label="Virtual Darshan" /></Link>
+                 <Link href="/sadhana"><MenuItem icon={<Shield />} label="Micro-Sadhana" /></Link>
+                 <Link href="/shorts"><MenuItem icon={<Users />} label="Divine Shorts" /></Link>
+                 <Link href="/share"><MenuItem icon={<Gift />} label="Share Milestone" /></Link>
+                 <Link href="/admin/pos"><MenuItem icon={<Settings />} label="Admin POS (Demo)" /></Link>
+              </div>
+           </div>
+
            <button 
              onClick={handleSignOut}
              className="w-full flex items-center justify-between p-5 bg-secondary/5 rounded-[2.5rem] group active:scale-[0.98] transition-all border border-secondary/5"
