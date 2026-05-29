@@ -18,6 +18,7 @@ export default async function DiscoveryPage() {
 
   const [{ data: templesData }, { data: sevasData }] = await Promise.all([templesPromise, sevasPromise]);
   
+  const initialTemples = templesData || [];
   const initialSevas = sevasData || [];
 
   return (
