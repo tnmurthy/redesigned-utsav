@@ -213,8 +213,9 @@ export default function LoginPage() {
                 />
               </div>
             </div>
+            )}
 
-            <button disabled={isLoading || otp.length !== 6}
+            <button disabled={isLoading || (!isEmail && otp.length !== 6)}
               className="w-full py-4 rounded-2xl font-black text-[11px] uppercase tracking-[0.22em] flex items-center justify-center gap-3 transition-all active:scale-[0.98] disabled:opacity-40"
               style={{ background: 'linear-gradient(135deg, #974400 0%, #b22b1d 100%)', color: 'white', boxShadow: '0 8px 32px rgba(151,68,0,0.4)' }}
             >
