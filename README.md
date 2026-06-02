@@ -1,114 +1,190 @@
-# Redesigned Utsav: The Modern Spiritual OS
+# Redesigned Utsav — The Modern Spiritual OS
 
-Welcome to **Redesigned Utsav**—a premium, modern platform bridging the ancient and the digital. Our mission is to elevate the spiritual journey for devotees while providing an elegant, powerful operating system for temple administrators. 
-
-By seamlessly blending timeless devotion with cutting-edge technology, we offer a serene mobile-first experience for discovering divine spaces, participating in sacred rituals (Sevas), and engaging with the community.
+Welcome to **Redesigned Utsav** — a modern, mobile-first platform that respectfully digitizes temple experiences and devotional participation. This README documents project goals, architecture, developer setup, and contribution guidelines so you can get the app running locally and contribute safely.
 
 ---
 
-## 🕉️ Mission & Core Features
+## 🕉️ Project Overview
 
-Our goal is to digitize end-to-end temple participation without losing the sanctity of the experience. 
+Redesigned Utsav aims to provide devotees and temple administrators with a serene, performant, and accessible digital experience for discovering temples, booking sevas, tracking donations, and running temple operations. The project blends a Next.js front-end (App Router + Server Components) with a Django-backed domain layer and Supabase/Postgres for relational data and authentication.
 
-Recent architectural refinements leverage the latest web technologies to deliver an immersive, lightning-fast experience:
-
-- **Next.js App Router & Server Components**: A fully modernized frontend architecture in the `app/` directory ensures instantaneous page loads, superior SEO, and seamless transitions across devotee journeys.
-- **Advanced Image Optimization**: Crisp, beautifully optimized imagery of deities and temples, loaded efficiently to provide a premium visual experience even on slower networks.
-- **Sthala Puran Tabs**: Deeply engaging, beautifully structured tabs for exploring the sacred history, lore, and significance (Sthala Purana) of every listed temple.
-- **Karma Tracking UI**: An interactive, thoughtfully designed interface that allows devotees to reflect on their spiritual milestones, past sevas, donations, and volunteer activities.
-- **Streamlined Temple Operations**: A comprehensive dashboard for temple admins to manage staff, inventory, booking passes, live analytics, and OCR-assisted board/poster ingestion.
+Key objectives:
+- Preserve the sanctity and context of temple experiences while making operations easier to manage
+- Deliver a fast, SEO-friendly, mobile-first front-end
+- Provide a multi-tenant-ready backend for temples and admins
+- Support rich media, OCR-assisted content ingest, and analytics dashboards
 
 ---
 
 ## 🛠️ Tech Stack
 
-Built for scale, speed, and serenity.
-
-*   **Frontend**: Next.js (App Router, Server Components), React 19, Tailwind CSS. Delivers a snappy, mobile-optimized devotee experience with a clean, modern design system.
-*   **Data & Auth**: Supabase / PostgreSQL. Handles multi-tenant data modeling, Row Level Security (RLS), real-time subscriptions, and robust authentication.
-*   **Backend & Domain Logic**: Django (Python 3.12+). Manages complex business workflows, inventory algorithms, payment orchestration, and OCR data processing pipelines.
-*   **Deployment**: Vercel. Serverless routing for Next.js pages and Python API routes.
+- Frontend: Next.js (App Router, Server Components), React 19, TypeScript, Tailwind CSS
+- Backend: Django (Python 3.12+) for domain logic and APIs
+- Database: Supabase / PostgreSQL (SQL + PL/pgSQL stored procedures and views)
+- Deployment: Vercel for frontend, Supabase for DB; backend may be hosted via serverless / container options
+- Tools: GitHub Actions (CI), Playwright / Vitest for frontend testing, Pytest for backend testing
 
 ---
 
-## 🚀 Setup Instructions
+## ✨ Features
 
-Follow these steps to set up your local development environment.
+- Temple discovery and Sthala Puran (temple history) content
+- Seva & event catalog with booking/slot management and QR passes
+- Admin dashboard for staff, inventory, scheduling, and analytics
+- OCR-assisted intake for posters and notice boards
+- Karma tracking & user activity timeline
+- Multi-tenant data model and RLS-ready policies
 
-### 1. Prerequisites
-- **Node.js**: v20+ and `npm`
-- **Python**: v3.12+ and `pip` / `virtualenv`
+---
 
-### 2. Environment Variables
-Clone `.env.example` to `.env.local` and populate the necessary keys.
+## 🚀 Quick Start (Development)
 
-**Frontend (`.env.local`):**
-```env
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_supabase_anon_key
+Prerequisites:
+- Node.js 20+ and npm
+- Python 3.12+ and pip
+- PostgreSQL (or Supabase project) for local development
+- Git
+
+1) Clone the repo
+
+```bash
+git clone https://github.com/tnmurthy/redesigned-utsav.git
+cd redesigned-utsav
 ```
 
-**Backend (`.env` or exported in shell):**
-```env
-DATABASE_URL=your_postgres_db_url
+2) Configure environment variables
+
+Copy the example envs and fill in keys (replace placeholders with your credentials):
+
+```bash
+# Frontend
+cp .env.example .env.local
+
+# Backend
+cp backend/.env.example backend/.env
+```
+
+Important environment variables (examples):
+
+Frontend (.env.local)
+```
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=public-anon-key
+```
+
+Backend (backend/.env)
+```
+DATABASE_URL=postgres://user:pass@localhost:5432/redesigned_utsav
 SUPABASE_JWT_SECRET=your_jwt_secret
 DJANGO_SECRET_KEY=your_django_secret
 DJANGO_DEBUG=True
 ALLOWED_HOSTS=localhost,127.0.0.1
 ```
 
-### 3. Installation
-Install the required dependencies for both frontend and backend.
+3) Install & run frontend
 
 ```bash
-# 1. Install frontend dependencies
+# from project root
+cd app || cd frontend
 npm install
-
-# 2. Set up Python virtual environment
-python -m venv .venv
-
-# 3. Activate virtual environment
-# On macOS/Linux:
-source .venv/bin/activate
-# On Windows:
-.venv\Scripts\activate
-
-# 4. Install backend dependencies
-pip install -r requirements.txt
-```
-
-### 4. Running the Application
-
-You'll need two terminal windows to run the frontend and backend concurrently.
-
-**Terminal 1 (Frontend):**
-```bash
 npm run dev
 ```
-*The app will be available at `http://localhost:3000`.*
 
-**Terminal 2 (Backend):**
+The frontend will be available at http://localhost:3000 (or as logged in terminal).
+
+4) Install & run backend
+
 ```bash
-# Ensure virtual environment is activated
-source .venv/bin/activate  # or .venv\Scripts\activate on Windows
+# from project root
+cd backend
+python -m venv .venv
+source .venv/bin/activate      # on Windows: .venv\Scripts\activate
+pip install -r requirements.txt
 python manage.py migrate
 python manage.py runserver
 ```
 
+Visit http://localhost:8000 for the Django admin / API endpoints.
+
 ---
 
-## 🗺️ Project Structure
+## 📁 Project Layout (high-level)
 
-```text
-app/            Next.js App Router UI (devotee, admin, bookings, discover)
-identity/       Django: Identity and auth domain
-temples/        Django: Temple domain models and APIs
-catalog/        Django: Seva and event catalog
-inventory/      Django: Capacity and inventory logic
-bookings/       Django: Booking flows, QR passes
-supabase/       SQL migrations, views, and stored procedures
+```
+app/                 # Next.js App (frontend) — App Router, Server Components
+backend/             # Django project, apps and domain logic
+  ├── identity/      # Authentication & user profiles
+  ├── temples/       # Temple models, APIs
+  ├── catalog/       # Seva & event catalog
+  ├── bookings/      # Booking flows and QR generation
+  └── inventory/     # Inventory/capacity logic
+supabase/            # SQL migrations, views, stored procedures (PLpgSQL)
+agents/               # Automation/agents stubs (notifications, payments, docs)
+docs/                # Project docs and integration specs
+tests/               # Unit and integration tests
+README.md
 ```
 
 ---
 
-*“Bridging the gap between the ancient and the future.”*
+## 🧪 Testing
+
+Frontend tests (Playwright / Vitest):
+
+```bash
+cd app
+npm run test
+npm run test:watch
+```
+
+Backend tests (Pytest):
+
+```bash
+cd backend
+source .venv/bin/activate
+pytest -q
+```
+
+---
+
+## 🔐 Security & Secrets
+
+- Do not commit secrets or service account keys into the repository. Use `.env` files (which should be in .gitignore) or a secrets manager.
+- Supabase service role keys must only be used server-side. Frontend should use anon/public keys.
+- When deploying, configure environment variables in the hosting platform (Vercel, Supabase, etc.).
+
+---
+
+## ♻️ Development Notes & Known Issues
+
+- The project is undergoing active architecture modernization (App Router, Server Components). Some pages/components may be work-in-progress.
+- Database migrations and stored procedures live in `supabase/` and may require Supabase CLI or the dashboard to apply during development.
+- If you encounter build or runtime errors, check Node and Python versions and ensure environment variables are set correctly.
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome. Suggested workflow:
+1. Fork the repo
+2. Create a feature branch: `git checkout -b feat/your-feature`
+3. Commit your changes with clear messages
+4. Push your branch and open a Pull Request
+
+Please include tests for new features and follow existing code style conventions. If you're adding DB changes, include migration SQL or a PR to `supabase/` migrations.
+
+---
+
+## 📜 License
+
+This project is released under the MIT License. See the LICENSE file for details.
+
+---
+
+## 🙋 Contact
+
+For questions or partnership inquiries, reach out to the repository owner: https://github.com/tnmurthy
+
+---
+
+*Last updated: June 2026*
