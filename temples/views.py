@@ -3,6 +3,7 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.filters import SearchFilter
 
+from identity.permissions import IsSuperAdmin, IsTempleAdmin, IsTempleOwner
 from .models import Temple, TempleAdmin, TempleSettings
 from .serializers import (
     TempleAdminSerializer,
@@ -20,6 +21,13 @@ class TempleViewSet(viewsets.ModelViewSet):
     permission_classes = [permissions.IsAuthenticatedOrReadOnly]
     filter_backends = [SearchFilter]
     search_fields = ['name', 'city', 'primary_deity']
+
+    def get_permissions(self):
+        if self.action in ['update', 'partial_update', 'destroy']:
+            return [IsTempleAdmin()]
+        if self.action == 'create':
+            return [permissions.IsAuthenticated()] # Allow authenticated users to create (application flow)
+        return [permissions.AllowAny()]
 
     def get_queryset(self):
         qs = Temple.objects.prefetch_related('deities', 'images')
@@ -89,7 +97,7 @@ class TempleViewSet(viewsets.ModelViewSet):
 
 class TempleSettingsView(generics.RetrieveUpdateAPIView):
     serializer_class = TempleSettingsSerializer
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [IsTempleAdmin]
 
     def get_object(self):
         temple_id = self.kwargs['temple_pk']
@@ -101,7 +109,7 @@ class TempleAdminViewSet(viewsets.ModelViewSet):
     """Manage temple admin assignments."""
 
     serializer_class = TempleAdminSerializer
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [IsTempleOwner]
 
     def get_queryset(self):
         return TempleAdmin.objects.filter(temple_id=self.kwargs['temple_pk'])

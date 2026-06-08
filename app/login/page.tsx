@@ -184,6 +184,19 @@ export default function LoginPage() {
               </svg>
               Continue with Google
             </button>
+
+            {/* Dev Admin Bypass */}
+            <button type="button" onClick={() => {
+                if (typeof window !== 'undefined') {
+                  localStorage.setItem('adminBypass', 'true');
+                  router.push('/admin');
+                }
+              }}
+              className="w-full py-3.5 rounded-2xl font-bold text-xs flex items-center justify-center gap-3 transition-all active:scale-[0.98]"
+              style={{ background: 'rgba(255,255,255,0.1)', border: '1.5px dashed rgba(255,255,255,0.3)', color: '#fff' }}
+            >
+              🚀 DEV: Bypass Login as Admin
+            </button>
           </form>
 
         ) : (

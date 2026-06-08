@@ -92,3 +92,31 @@ class EventSeva(models.Model):
 
     def __str__(self):
         return f'{self.event.title} - {self.seva.name}'
+
+
+class EventAlias(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    event = models.ForeignKey(Event, on_delete=models.CASCADE, related_name='aliases')
+    alias_text = models.CharField(max_length=255, db_index=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = 'event_aliases'
+        unique_together = ('event', 'alias_text')
+
+    def __str__(self):
+        return f'{self.alias_text} -> {self.event.title}'
+
+
+class SevaAlias(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    seva = models.ForeignKey(Seva, on_delete=models.CASCADE, related_name='aliases')
+    alias_text = models.CharField(max_length=255, db_index=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = 'seva_aliases'
+        unique_together = ('seva', 'alias_text')
+
+    def __str__(self):
+        return f'{self.alias_text} -> {self.seva.name}'

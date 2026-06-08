@@ -76,5 +76,10 @@ class CheckinViewSet(viewsets.ModelViewSet):
             scanned_by=request.user,
             device_id=device_id,
         )
+        
+        # 5. Mark booking as CONSUMED
+        booking.status = 'COMPLETED'
+        booking.save(update_fields=['status', 'updated_at'])
+        
         serializer = CheckinSerializer(checkin)
         return Response(serializer.data, status=status.HTTP_201_CREATED)

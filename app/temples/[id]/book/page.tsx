@@ -123,7 +123,38 @@ export default function SevaApplicationPage() {
           <div className="space-y-8 animate-in fade-in slide-in-from-right-4 duration-500">
             <div className="space-y-1">
               <h2 className="text-2xl font-serif font-bold text-on-surface leading-tight">Devotee Information</h2>
-              <p className="text-xs text-on-surface-variant font-medium">Enter details for Sankalpam</p>
+              <p className="text-xs text-on-surface-variant font-medium">Select family members or enter details for Sankalpam</p>
+            </div>
+
+            <div className="space-y-3">
+              <label className="text-[10px] font-black text-on-surface-variant/40 uppercase tracking-widest ml-1">Select from Family Profile</label>
+              <div className="grid grid-cols-1 gap-2">
+                 <label className="flex items-center gap-3 p-4 border rounded-2xl bg-white border-outline/5 hover:border-primary/20 cursor-pointer">
+                    <input type="checkbox" className="w-5 h-5 text-primary rounded border-gray-300 focus:ring-primary" onChange={(e) => {
+                       if (e.target.checked) setFormData({...formData, devoteeName: 'Aditi Sharma', gothram: 'Kashyapa', nakshatram: 'Rohini'});
+                       else setFormData({...formData, devoteeName: '', gothram: '', nakshatram: ''});
+                    }} />
+                    <div>
+                       <p className="font-bold text-sm text-gray-900">Aditi Sharma (Spouse)</p>
+                       <p className="text-[10px] text-gray-500">Kashyapa • Rohini</p>
+                    </div>
+                 </label>
+                 <label className="flex items-center gap-3 p-4 border rounded-2xl bg-white border-outline/5 hover:border-primary/20 cursor-pointer">
+                    <input type="checkbox" className="w-5 h-5 text-primary rounded border-gray-300 focus:ring-primary" onChange={(e) => {
+                       if (e.target.checked) setFormData({...formData, devoteeName: 'Rohan Sharma', gothram: 'Kashyapa', nakshatram: 'Pushya'});
+                    }} />
+                    <div>
+                       <p className="font-bold text-sm text-gray-900">Rohan Sharma (Son)</p>
+                       <p className="text-[10px] text-gray-500">Kashyapa • Pushya</p>
+                    </div>
+                 </label>
+              </div>
+            </div>
+            
+            <div className="flex items-center gap-4">
+              <div className="h-px bg-outline/10 flex-1"></div>
+              <span className="text-[10px] font-black text-on-surface-variant/40 uppercase tracking-widest">OR ENTER MANUALLY</span>
+              <div className="h-px bg-outline/10 flex-1"></div>
             </div>
 
             <div className="space-y-5">

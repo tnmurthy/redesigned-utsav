@@ -1,24 +1,22 @@
 import os
 import requests
-import xml.etree.ElementTree as ET
+import json
 from decimal import Decimal
 import uuid
+import datetime
 
 # Configuration
 SUPABASE_URL = 'https://vwoouypmttyiaaqdcpbz.supabase.co'
 SUPABASE_SERVICE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ3b291eXBtdHR5aWFhcWRjcGJ6Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3Njg3Mzc5MSwiZXhwIjoyMDkyNDQ5NzkxfQ.BDNTG0O7G7jxxyE_vXMIHCE5ggyyeLmR5oIbD6wnLHI'
-XML_PATH = r"C:\Users\Sriad\Downloads\dataset_crawler-google-places_2026-04-09_07-54-08-090.xml"
-
-def get_text(item, tag, default=''):
-    node = item.find(tag)
-    return node.text.strip() if node is not None and node.text else default
+JSON_PATH = r"C:\Users\Sriad\Downloads\dataset_crawler-google-places_2026-05-30_19-21-41-267.json"
 
 def main():
-    print(f"Parsing XML file: {XML_PATH}")
-    tree = ET.parse(XML_PATH)
-    root = tree.getroot()
-    items = root.findall('.//item')
-    print(f"Found {len(items)} items in the XML.")
+    print(f"Parsing JSON file: {JSON_PATH}")
+    
+    with open(JSON_PATH, 'r', encoding='utf-8') as f:
+        items = json.load(f)
+        
+    print(f"Found {len(items)} items in the JSON.")
 
     headers = {
         "apikey": SUPABASE_SERVICE_KEY,
@@ -30,49 +28,56 @@ def main():
     records_to_insert = []
     
     for item in items:
-        name = get_text(item, 'title')
+        name = item.get('title')
         if not name:
             continue
             
-        address_line1 = get_text(item, 'street') or get_text(item, 'address')
-        city = get_text(item, 'city')
-        state = get_text(item, 'state')
-        country = get_text(item, 'countryCode', 'India')
-        pincode = get_text(item, 'postalCode')
-        contact_phone = get_text(item, 'phone') or get_text(item, 'phoneUnformatted')
+        address_line1 = item.get('street') or item.get('address') or ''
+        city = item.get('city') or ''
+        state = item.get('state') or ''
+        country = item.get('countryCode', 'India') or 'India'
+        pincode = item.get('postalCode') or ''
+        contact_phone = item.get('phone') or item.get('phoneUnformatted') or ''
         
         lat = None
         lng = None
-        lat_node = item.find('location/lat')
-        lng_node = item.find('location/lng')
+        location = item.get('location') or {}
         
-        if lat_node is not None and lat_node.text:
+        if 'lat' in location and location['lat'] is not None:
             try:
-                lat = float(lat_node.text.strip())
+                lat = float(location['lat'])
             except:
                 pass
-        if lng_node is not None and lng_node.text:
+                
+        if 'lng' in location and location['lng'] is not None:
             try:
-                lng = float(lng_node.text.strip())
+                lng = float(location['lng'])
             except:
                 pass
 
-        # Postgres UUIDs are auto-generated if we let Supabase handle it, 
-        # but to ensure stable merge logic based on name + city, we'll just insert it.
-        # But wait, we define `name` and `city` on our table. Merge conflict needs a unique key.
-        # We'll just do normal inserts.
+        now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat()
         
         record = {
+            "id": str(uuid.uuid4()),
             "name": name[:255],
+            "legal_trust_name": "",
             "address_line1": address_line1[:255],
             "city": city[:100],
             "state": state[:100],
             "country": country[:100],
             "pincode": pincode[:20],
             "contact_phone": contact_phone[:20],
+            "contact_email": "",
             "latitude": lat,
             "longitude": lng,
-            "description": get_text(item, 'categoryName')
+            "primary_deity": "",
+            "main_language": "en",
+            "timezone": "Asia/Kolkata",
+            "is_featured": False,
+            "popularity_score": 0,
+            "created_at": now_iso,
+            "updated_at": now_iso,
+            "description": (item.get('categoryName') or '')[:2000]
         }
         records_to_insert.append(record)
     
