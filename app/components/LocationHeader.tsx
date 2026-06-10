@@ -32,7 +32,7 @@ export default function LocationHeader({
           </div>
         )}
         <div className="flex flex-col justify-center">
-          <span className="text-[9px] font-black uppercase tracking-[0.2em] text-on-surface-variant/60">
+          <span className="label-xs text-on-surface-variant/60">
             {label}
           </span>
           <select

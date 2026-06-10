@@ -75,10 +75,10 @@ export default function HomeClient({ initialTemples, activeBooking, userName }: 
         {/* ── Personalized Greeting ───────────────────── */}
         <section className="px-5 pt-8 pb-4 animate-fade-slide-up">
           <div className="space-y-1">
-            <p className="font-bold text-[10px] text-secondary uppercase tracking-[0.2em] opacity-80">
+            <p className="label-xs opacity-80">
               Namaste, {userName} 🙏
             </p>
-            <h1 className="text-3xl font-serif font-bold text-on-surface leading-tight">
+            <h1 className="heading-hero">
               Find your peace today
             </h1>
           </div>

@@ -10,10 +10,8 @@ interface EmptyStateProps {
   onCta?: () => void;
 }
 
-/**
- * EmptyState — premium empty/zero-data state with glow icon container,
- * headline, optional sub-copy, and optional CTA.
- */
+const CTA_CLASS = 'px-8 py-3 bg-secondary text-on-secondary rounded-full label-xs shadow-level-2 active:scale-95 transition-transform';
+
 export default function EmptyState({
   icon = '🕉️',
   title,
@@ -24,7 +22,6 @@ export default function EmptyState({
 }: EmptyStateProps) {
   return (
     <div className="flex flex-col items-center justify-center py-16 px-6 text-center animate-fadeIn">
-      {/* Glow icon bubble */}
       <div className="glow-card w-24 h-24 rounded-[2rem] flex items-center justify-center text-4xl mb-6">
         {icon}
       </div>
@@ -38,19 +35,13 @@ export default function EmptyState({
       )}
 
       {ctaLabel && ctaHref && (
-        <Link
-          href={ctaHref}
-          className="px-8 py-3 bg-secondary text-on-secondary rounded-full font-black text-[10px] uppercase tracking-[0.2em] shadow-level-2 active:scale-95 transition-transform"
-        >
+        <Link href={ctaHref} className={CTA_CLASS}>
           {ctaLabel}
         </Link>
       )}
 
       {ctaLabel && onCta && !ctaHref && (
-        <button
-          onClick={onCta}
-          className="px-8 py-3 bg-secondary text-on-secondary rounded-full font-black text-[10px] uppercase tracking-[0.2em] shadow-level-2 active:scale-95 transition-transform"
-        >
+        <button onClick={onCta} className={CTA_CLASS}>
           {ctaLabel}
         </button>
       )}

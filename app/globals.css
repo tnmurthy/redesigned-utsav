@@ -182,6 +182,29 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* ================================================
+   TEXT UTILITIES (Reusable type patterns)
+   ================================================ */
+.label-xs {
+  @apply text-[10px] font-black uppercase tracking-[0.2em] text-secondary;
+}
+
+.label-sm {
+  @apply text-[10px] font-bold uppercase tracking-wider text-white/45;
+}
+
+.label-badge {
+  @apply text-[8px] font-black uppercase tracking-wider;
+}
+
+.heading-hero {
+  @apply text-3xl font-serif font-bold text-on-surface leading-tight;
+}
+
+.heading-card {
+  @apply font-serif font-bold text-sm leading-snug;
+}
+
+/* ================================================
    ANIMATION UTILITIES
    ================================================ */
 .animate-fadeIn {

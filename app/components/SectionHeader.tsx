@@ -10,10 +10,6 @@ interface SectionHeaderProps {
   className?: string;
 }
 
-/**
- * SectionHeader — consistent title + optional "See All" CTA used across
- * Home, Discover, Bookings, and Temple Detail pages.
- */
 export default function SectionHeader({
   title,
   emoji,
@@ -31,7 +27,7 @@ export default function SectionHeader({
       {href && (
         <Link
           href={href}
-          className="text-[10px] font-black text-primary uppercase tracking-widest flex items-center gap-0.5 hover:opacity-70 transition-opacity"
+          className="label-xs text-primary tracking-widest flex items-center gap-0.5 hover:opacity-70 transition-opacity"
         >
           {ctaLabel}
           <ChevronRight className="w-3 h-3" />
