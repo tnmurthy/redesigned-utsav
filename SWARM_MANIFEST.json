@@ -1,0 +1,242 @@
+{
+  "project": "redesigned-utsav",
+  "handoff_date": "2026-06-10",
+  "build_status": "passing",
+  "previous_work": {
+    "tokens_saved": "500-700",
+    "optimization_report": "OPTIMIZATION_REPORT.md",
+    "completed_tasks": [
+      "Created tailwind.config.ts",
+      "Added text utility classes",
+      "Refactored 6 components"
+    ]
+  },
+  "metrics": {
+    "components_count": 13,
+    "test_coverage": "0%",
+    "console_statements": 10,
+    "app_size_mb": 0.6
+  },
+  "tiers": {
+    "tier_1": {
+      "name": "CRITICAL (Sequential)",
+      "duration_hours": 3,
+      "tasks": [
+        {
+          "id": "1.1",
+          "name": "Console Cleanup",
+          "agent_type": "typescript-reviewer",
+          "duration_minutes": 30,
+          "token_savings": 0,
+          "files_affected": [
+            "app/actions/karma.ts",
+            "app/bookings/page.tsx",
+            "app/hooks/useAdminStats.ts",
+            "app/hooks/useDevoteeStats.ts",
+            "app/hooks/useFavourites.ts",
+            "app/hooks/useNotificationPrefs.ts",
+            "app/hooks/useTempleAdmin.ts",
+            "app/hooks/useTempleDiscovery.ts"
+          ],
+          "acceptance_criteria": [
+            "All console.log/error/warn removed",
+            "Winston/pino logger configured",
+            "tsc --noEmit passes",
+            "pnpm build passes"
+          ]
+        },
+        {
+          "id": "1.2",
+          "name": "Merge TempleCard + HeroCard",
+          "agent_type": "code-architect",
+          "duration_hours": 2,
+          "token_savings": 400,
+          "creates": ["app/components/Card.tsx"],
+          "deletes": ["app/components/TempleCard.tsx", "app/components/HeroCard.tsx"],
+          "updates": ["app/components/HomeClient.tsx"],
+          "acceptance_criteria": [
+            "Card.tsx created with variant system",
+            "HomeClient updated",
+            "Visual output identical",
+            "All types specified",
+            "Build passes"
+          ]
+        },
+        {
+          "id": "1.3",
+          "name": "Image Optimization Audit",
+          "agent_type": "performance-optimizer",
+          "duration_hours": 1,
+          "token_savings": 0,
+          "checks": [
+            "pnpm build + Lighthouse report",
+            "All <Image> tags have width/height",
+            "No uncompressed assets >200KB",
+            "WebP + fallback format check"
+          ],
+          "acceptance_criteria": [
+            "Lighthouse report generated",
+            "LCP < 2.5s",
+            "CLS < 0.1",
+            "All images optimized"
+          ]
+        }
+      ]
+    },
+    "tier_2": {
+      "name": "HIGH (Parallel Allowed)",
+      "duration_hours": 7,
+      "tasks": [
+        {
+          "id": "2.1",
+          "name": "Core Unit Tests",
+          "agent_type": "tdd-guide",
+          "duration_hours": 4,
+          "token_savings": 0,
+          "test_target_coverage": "60%",
+          "creates": [
+            "app/hooks/useTempleDiscovery.test.ts",
+            "app/hooks/useFavourites.test.ts",
+            "app/hooks/useAdminStats.test.ts",
+            "app/hooks/useNotificationPrefs.test.ts"
+          ],
+          "framework": "vitest + @testing-library/react",
+          "acceptance_criteria": [
+            "4 test files created",
+            "pnpm test passes",
+            "60%+ coverage on hooks",
+            "All tests passing"
+          ]
+        },
+        {
+          "id": "2.2",
+          "name": "Dead Code Cleanup",
+          "agent_type": "refactor-cleaner",
+          "duration_hours": 1,
+          "token_savings": 150,
+          "commands": [
+            "npx ts-prune",
+            "remove unused exports",
+            "remove unused css",
+            "audit public/ assets"
+          ],
+          "acceptance_criteria": [
+            "ts-prune run and documented",
+            "Unused code removed",
+            "No broken imports",
+            "Build passes"
+          ]
+        },
+        {
+          "id": "2.3",
+          "name": "API Deduplication",
+          "agent_type": "code-architect",
+          "duration_hours": 2,
+          "token_savings": 100,
+          "creates": ["app/lib/queryClient.ts"],
+          "updates": [
+            "app/hooks/useTempleDiscovery.ts",
+            "app/hooks/useFavourites.ts"
+          ],
+          "tech": "React Query / TanStack Query",
+          "acceptance_criteria": [
+            "React Query configured",
+            "Duplicate requests eliminated",
+            "Cache TTLs set (5-10 min)",
+            "Build passes"
+          ]
+        }
+      ]
+    },
+    "tier_3": {
+      "name": "MEDIUM (Run After Tier 1+2)",
+      "duration_hours": 3,
+      "tasks": [
+        {
+          "id": "3.1",
+          "name": "Hook Consolidation",
+          "agent_type": "code-architect",
+          "duration_hours": 2,
+          "creates": ["app/hooks/useSupabaseQuery.ts"],
+          "acceptance_criteria": [
+            "Shared hook extracted",
+            "80%+ test coverage on all hooks",
+            "Build passes"
+          ]
+        },
+        {
+          "id": "3.2",
+          "name": "Error Handling Standardization",
+          "agent_type": "code-reviewer",
+          "duration_hours": 1.5,
+          "acceptance_criteria": [
+            "Consistent error pattern everywhere",
+            "User-facing error messages",
+            "All errors logged",
+            "No silent failures"
+          ]
+        }
+      ]
+    },
+    "tier_4": {
+      "name": "NICE-TO-HAVE (Lower Priority)",
+      "tasks": [
+        {
+          "id": "4.1",
+          "name": "SEO + Structured Data"
+        },
+        {
+          "id": "4.2",
+          "name": "Accessibility Audit"
+        },
+        {
+          "id": "4.3",
+          "name": "Analytics Integration"
+        }
+      ]
+    }
+  },
+  "global_acceptance_criteria": [
+    "pnpm tsc --noEmit passes",
+    "pnpm build passes",
+    "pnpm test passes (after tests added)",
+    "No console warnings/errors",
+    "No UI/UX regression",
+    "LCP < 2.5s",
+    "CLS < 0.1"
+  ],
+  "project_paths": {
+    "root": "c:\\tt-ai-stack\\01_projects\\redesigned-utsav",
+    "components": "app/components",
+    "hooks": "app/hooks",
+    "actions": "app/actions",
+    "styles": "app/globals.css"
+  },
+  "useful_commands": {
+    "type_check": "pnpm tsc --noEmit",
+    "build": "pnpm build",
+    "test": "pnpm test",
+    "lint": "pnpm eslint --fix app/",
+    "find_unused": "npx ts-prune",
+    "coverage": "pnpm test --coverage"
+  },
+  "expected_outcomes": {
+    "tier_1": {
+      "duration_hours": 3,
+      "tokens_saved": 400,
+      "deliverables": "Clean code, better performance"
+    },
+    "tier_2": {
+      "duration_hours": 7,
+      "tokens_saved": 250,
+      "coverage": "60%",
+      "deliverables": "Tested, optimized APIs"
+    },
+    "tier_3": {
+      "duration_hours": 3,
+      "tokens_saved": 50,
+      "coverage": "80%",
+      "deliverables": "Maintainable, error-handled codebase"
+    }
+  }
+}

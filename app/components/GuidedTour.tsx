@@ -1,143 +1,282 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { X, ChevronRight, Check } from 'lucide-react';
 
-const steps = [
+// ─────────────────────────────────────────────────────────
+// Tour steps
+// ─────────────────────────────────────────────────────────
+const STEPS = [
   {
-    targetId: 'tour-welcome',
+    targetId: null, // centre-screen welcome
     title: 'Welcome to TempleUtsav 🙏',
-    description: 'Your premium digital sanctuary. Let us quickly show you around so you can find your peace.',
-    position: 'center'
+    description:
+      'Your premium digital sanctuary for temples, sevas, and sacred moments. Let us show you around.',
   },
   {
     targetId: 'tour-active-sevas',
     title: 'Active Sevas & Passes',
-    description: 'View your upcoming booked rituals and access your digital pass or QR code right here.',
-    position: 'bottom'
+    description:
+      'Your upcoming booked rituals live here. Tap to view your digital pass or QR code.',
   },
   {
     targetId: 'tour-calendar',
     title: 'Divine Calendar',
-    description: 'Keep track of auspicious days, upcoming festivals, and special temple events.',
-    position: 'bottom'
+    description:
+      'Auspicious days, upcoming festivals, and special temple events — all at a glance.',
   },
   {
     targetId: 'tour-intent',
     title: 'Rituals by Intent',
-    description: 'Looking for something specific? Browse rituals and offerings by your spiritual intent.',
-    position: 'top'
+    description:
+      'Looking for something specific? Filter offerings by your spiritual purpose.',
   },
   {
     targetId: 'tour-fab',
     title: 'Explore the Map',
-    description: 'Use this button anytime to open the discovery map and find sacred destinations near you.',
-    position: 'top-left'
-  }
+    description:
+      'Tap this anytime to open the discovery map and find sacred destinations near you.',
+  },
 ];
 
-export default function GuidedTour() {
-  const [currentStep, setCurrentStep] = useState(-1);
-  const [isVisible, setIsVisible] = useState(false);
+type SpotRect = { top: number; left: number; width: number; height: number };
 
+// ─────────────────────────────────────────────────────────
+// Component
+// ─────────────────────────────────────────────────────────
+export default function GuidedTour() {
+  const [step, setStep]           = useState(-1);
+  const [visible, setVisible]     = useState(false);
+  const [spot, setSpot]           = useState<SpotRect | null>(null);
+
+  // On mount — show tour if first visit
   useEffect(() => {
-    // For testing/MVP, you might want to comment out the localStorage check
-    // to see the tour every time, but for production we check it:
-    const hasSeenTour = localStorage.getItem('hasSeenUtsavTour');
-    if (!hasSeenTour) {
-      setTimeout(() => {
-        setCurrentStep(0);
-        setIsVisible(true);
-      }, 1500);
+    if (!localStorage.getItem('hasSeenUtsavTour')) {
+      const t = setTimeout(() => { setStep(0); setVisible(true); }, 1500);
+      return () => clearTimeout(t);
     }
   }, []);
 
+  // Whenever step changes, measure the target element
+  const measureTarget = useCallback(() => {
+    if (!visible) return;
+    const current = STEPS[step];
+    if (!current?.targetId) { setSpot(null); return; }
+
+    const el = document.getElementById(current.targetId);
+    if (!el) { setSpot(null); return; }
+
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    // Wait for scroll to finish before measuring
+    const t = setTimeout(() => {
+      const r = el.getBoundingClientRect();
+      setSpot({ top: r.top, left: r.left, width: r.width, height: r.height });
+    }, 450);
+    return () => clearTimeout(t);
+  }, [step, visible]);
+
   useEffect(() => {
-    if (!isVisible) return;
+    const cleanup = measureTarget();
+    return cleanup;
+  }, [measureTarget]);
 
-    // Remove highlight from all previous steps
-    steps.forEach(s => {
-      if (s.targetId && s.targetId !== 'tour-welcome') {
-        const el = document.getElementById(s.targetId);
-        if (el) {
-          el.classList.remove('ring-4', 'ring-primary', 'ring-offset-4', 'ring-offset-surface', 'z-[101]', 'relative', 'bg-surface');
-        }
-      }
-    });
+  // Re-measure on resize
+  useEffect(() => {
+    if (!visible) return;
+    const onResize = () => measureTarget();
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [visible, measureTarget]);
 
-    const step = steps[currentStep];
-    if (step && step.targetId && step.targetId !== 'tour-welcome') {
-      const el = document.getElementById(step.targetId);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        // Add highlight classes so it pops above the backdrop
-        el.classList.add('ring-4', 'ring-primary', 'ring-offset-4', 'ring-offset-surface', 'z-[101]', 'relative', 'bg-surface', 'rounded-3xl');
-      }
-    }
-  }, [currentStep, isVisible]);
+  if (!visible || step === -1) return null;
 
-  if (!isVisible || currentStep === -1) return null;
-
-  const step = steps[currentStep];
+  const current = STEPS[step];
 
   const handleNext = () => {
-    if (currentStep < steps.length - 1) {
-      setCurrentStep(currentStep + 1);
-    } else {
-      handleClose();
-    }
+    if (step < STEPS.length - 1) setStep(step + 1);
+    else handleClose();
   };
 
   const handleClose = () => {
-    // Clean up highlights
-    steps.forEach(s => {
-      if (s.targetId && s.targetId !== 'tour-welcome') {
-        const el = document.getElementById(s.targetId);
-        if (el) {
-          el.classList.remove('ring-4', 'ring-primary', 'ring-offset-4', 'ring-offset-surface', 'z-[101]', 'relative', 'bg-surface', 'rounded-3xl');
-        }
-      }
-    });
-    setIsVisible(false);
+    setVisible(false);
+    setSpot(null);
     localStorage.setItem('hasSeenUtsavTour', 'true');
   };
 
+  // ── Tooltip position ──────────────────────────────────
+  // We want the tooltip to appear below the spotlight when there's room,
+  // otherwise above. Always clamped within viewport.
+  const getTooltipStyle = (): React.CSSProperties => {
+    const PAD = 16;
+    const TIP_W = 296;
+    const TIP_H = 190; // conservative estimate
+    const VW = window.innerWidth;
+    const VH = window.innerHeight;
+
+    if (!spot) {
+      // Welcome step — dead centre
+      return {
+        position: 'fixed',
+        top: '50%',
+        left: '50%',
+        transform: 'translate(-50%, -50%)',
+        width: TIP_W,
+      };
+    }
+
+    const spotCx = spot.left + spot.width / 2;
+    const spaceBelow = VH - (spot.top + spot.height);
+    const spaceAbove = spot.top;
+
+    let top: number;
+    let left: number;
+
+    if (spaceBelow >= TIP_H + PAD * 2) {
+      // Below the target
+      top  = spot.top + spot.height + PAD;
+    } else if (spaceAbove >= TIP_H + PAD * 2) {
+      // Above the target
+      top  = spot.top - TIP_H - PAD;
+    } else {
+      // Not enough space either side — go below anyway
+      top  = spot.top + spot.height + PAD;
+    }
+
+    // Horizontally centre on the spotlight, clamped to screen
+    left = Math.min(
+      Math.max(spotCx - TIP_W / 2, PAD),
+      VW - TIP_W - PAD
+    );
+
+    return { position: 'fixed', top, left, width: TIP_W };
+  };
+
+  // ── Spotlight backdrop using a radial-gradient hole ───
+  const backdropStyle = (): React.CSSProperties => {
+    if (!spot) {
+      return { background: 'rgba(0,0,0,0.72)' };
+    }
+    const cx  = spot.left + spot.width  / 2;
+    const cy  = spot.top  + spot.height / 2;
+    const rx  = spot.width  / 2 + 18; // horizontal radius + padding
+    const ry  = spot.height / 2 + 14; // vertical   radius + padding
+    return {
+      background: `
+        radial-gradient(
+          ellipse ${rx}px ${ry}px at ${cx}px ${cy}px,
+          transparent  0%,
+          transparent  80%,
+          rgba(0,0,0,0.72) 100%
+        )
+      `,
+    };
+  };
+
   return (
-    <div className="fixed inset-0 z-[100] pointer-events-none flex items-center justify-center">
-      {/* Backdrop */}
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm pointer-events-auto transition-opacity duration-500" onClick={handleClose}></div>
-      
-      {/* Tour Modal */}
-      <div className="relative z-[102] bg-surface w-[85%] max-w-sm rounded-[2rem] p-6 shadow-level-3 pointer-events-auto transform transition-all animate-in fade-in zoom-in duration-300">
-        <button onClick={handleClose} className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-surface-dim/50 text-on-surface-variant hover:bg-surface-dim transition-colors">
-          <X className="w-4 h-4" />
-        </button>
-        
-        <div className="mb-6 mt-2">
-          <span className="text-[10px] font-black uppercase tracking-widest text-primary mb-2 block">
-            Step {currentStep + 1} of {steps.length}
-          </span>
-          <h3 className="text-xl font-serif font-bold text-on-surface mb-2">{step.title}</h3>
-          <p className="text-sm font-medium text-on-surface-variant/80 leading-relaxed">{step.description}</p>
-        </div>
-        
-        <div className="flex items-center justify-between mt-8">
-          <div className="flex gap-1">
-            {steps.map((_, i) => (
-              <div key={i} className={`h-1.5 rounded-full transition-all duration-300 ${i === currentStep ? 'w-4 bg-primary' : 'w-1.5 bg-primary/20'}`} />
-            ))}
-          </div>
-          
-          <button 
-            onClick={handleNext}
-            className="bg-primary text-on-primary px-5 py-2.5 rounded-full text-[10px] font-black uppercase tracking-widest flex items-center gap-1 active:scale-95 transition-transform"
+    <div className="fixed inset-0 z-[300] pointer-events-none">
+
+      {/* ── Backdrop ──────────────────────────────────── */}
+      <div
+        className="absolute inset-0 pointer-events-auto transition-all duration-500"
+        style={backdropStyle()}
+        onClick={handleClose}
+      />
+
+      {/* ── Spotlight ring around target ──────────────── */}
+      {spot && (
+        <div
+          className="absolute pointer-events-none transition-all duration-500 rounded-[1.5rem]"
+          style={{
+            top:    spot.top    - 10,
+            left:   spot.left   - 10,
+            width:  spot.width  + 20,
+            height: spot.height + 20,
+            border: '2px solid rgba(151, 68, 0, 0.85)',
+            boxShadow: [
+              '0 0 0 1px rgba(151,68,0,0.25)',
+              '0 0 16px rgba(151,68,0,0.55)',
+              '0 0 40px rgba(151,68,0,0.25)',
+              'inset 0 0 16px rgba(151,68,0,0.08)',
+            ].join(', '),
+            animation: 'glow-breathe 2.5s ease-in-out infinite',
+          }}
+        />
+      )}
+
+      {/* ── Arrow indicator ───────────────────────────── */}
+      {spot && (() => {
+        const cx   = spot.left + spot.width  / 2;
+        const cy   = spot.top  + spot.height / 2;
+        const VH   = window.innerHeight;
+        const below = VH - (spot.top + spot.height) >= 220;
+        return (
+          <div
+            className="absolute pointer-events-none text-[#ffb77d] text-2xl transition-all duration-500"
+            style={{
+              top:  below ? spot.top + spot.height + 2 : spot.top - 36,
+              left: cx - 12,
+              transform: below ? 'none' : 'rotate(180deg)',
+            }}
           >
-            {currentStep === steps.length - 1 ? (
-              <>Finish <Check className="w-3.5 h-3.5" /></>
-            ) : (
-              <>Next <ChevronRight className="w-3.5 h-3.5" /></>
-            )}
+            ↓
+          </div>
+        );
+      })()}
+
+      {/* ── Tooltip card ──────────────────────────────── */}
+      <div
+        className="pointer-events-auto transition-all duration-500 animate-fade-slide-up"
+        style={getTooltipStyle()}
+      >
+        <div className="glow-card rounded-[1.8rem] p-5">
+          {/* Close */}
+          <button
+            onClick={handleClose}
+            className="absolute top-4 right-4 w-7 h-7 flex items-center justify-center rounded-full bg-white/10 text-white/50 hover:bg-white/20 transition-colors"
+          >
+            <X className="w-3.5 h-3.5" />
           </button>
+
+          {/* Step label */}
+          <span className="text-[9px] font-black uppercase tracking-[0.22em] text-[#ffb77d]/70 mb-2 block">
+            Step {step + 1} of {STEPS.length}
+          </span>
+
+          {/* Title + description */}
+          <h3 className="text-base font-serif font-bold text-white mb-2 pr-6 leading-snug">
+            {current.title}
+          </h3>
+          <p className="text-[11px] font-medium text-white/55 leading-relaxed mb-5">
+            {current.description}
+          </p>
+
+          {/* Footer — dots + CTA */}
+          <div className="flex items-center justify-between">
+            <div className="flex gap-1.5">
+              {STEPS.map((_, i) => (
+                <div
+                  key={i}
+                  className="h-1.5 rounded-full transition-all duration-300"
+                  style={{
+                    width:      i === step ? 16 : 6,
+                    background: i === step ? '#ffb77d' : 'rgba(255,255,255,0.2)',
+                  }}
+                />
+              ))}
+            </div>
+
+            <button
+              onClick={handleNext}
+              className="bg-primary text-on-primary px-4 py-2.5 rounded-full text-[9px] font-black uppercase tracking-widest flex items-center gap-1.5 active:scale-95 transition-transform"
+            >
+              {step === STEPS.length - 1 ? (
+                <><Check className="w-3 h-3" /> Finish</>
+              ) : (
+                <>Next <ChevronRight className="w-3 h-3" /></>
+              )}
+            </button>
+          </div>
         </div>
       </div>
     </div>

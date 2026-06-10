@@ -110,6 +110,24 @@ class BookingService:
                 status='PENDING',
             )
 
+            # Trigger Notification (NT-02: Booking Confirmation Pattern)
+            try:
+                from notifications.services import NotificationService
+                ns = NotificationService()
+                ns.send(
+                    user=user,
+                    template_key='BOOKING_CONFIRMATION',
+                    payload={
+                        'booking_id': str(booking.id),
+                        'event': slot.event.title,
+                        'amount': float(total_amount)
+                    },
+                    temple_id=slot.event.temple_id
+                )
+            except Exception as e:
+                import logging
+                logging.error(f"Failed to queue BOOKING_CONFIRMATION notification: {e}")
+
             return booking
 
     @classmethod
@@ -166,6 +184,23 @@ class BookingService:
                 performed_by=str(user.id),
                 metadata={'new_status': 'CANCELLED'},
             )
+
+            # Trigger Notification (NT-02: Booking Cancellation Pattern)
+            try:
+                from notifications.services import NotificationService
+                ns = NotificationService()
+                ns.send(
+                    user=user,
+                    template_key='BOOKING_CANCELLED',
+                    payload={
+                        'booking_id': str(booking.id),
+                        'event': slot.event.title,
+                    },
+                    temple_id=slot.event.temple_id
+                )
+            except Exception as e:
+                import logging
+                logging.error(f"Failed to queue BOOKING_CANCELLED notification: {e}")
 
             return booking
 

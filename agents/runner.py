@@ -4,7 +4,7 @@ import argparse
 import datetime
 import sys
 import time
-from typing import List
+from typing import List, Any
 
 # Add the agents directory to the path for imports
 sys.path.insert(0, '.')
@@ -16,6 +16,9 @@ from agents.payments_agent import PaymentAgent
 from agents.notifications_agent import NotificationAgent
 from agents.documentation_agent import DocumentationAgent
 from agents.uiux_agent import UIUXAgent
+from agents.ingestion_agent import IngestionAgent
+from agents.volunteer_agent import VolunteerAgent
+from agents.analytics_agent import AnalyticsAgent
 
 
 AGENT_CLASSES = [
@@ -25,6 +28,9 @@ AGENT_CLASSES = [
     PaymentAgent,
     NotificationAgent,
     UIUXAgent,
+    IngestionAgent,
+    VolunteerAgent,
+    AnalyticsAgent,
     DocumentationAgent,
 ]
 
@@ -34,12 +40,15 @@ def run_all_agents() -> List[str]:
     cycle_timestamp = datetime.datetime.now().isoformat(timespec="seconds")
 
     all_task_rows: List[dict[str, str]] = []
+    all_observations: List[Any] = []
+    
     for agent_cls in AGENT_CLASSES:
         agent = agent_cls()
         status_lines.append(f"--- {agent.name} ---")
         try:
-            agent.run()
-            status_lines.append(f"{agent.name}: completed task list generation")
+            observations = agent.run()
+            all_observations.extend(observations)
+            status_lines.append(f"{agent.name}: completed with {len(observations)} observations")
             if hasattr(agent, 'task_rows'):
                 all_task_rows.extend(agent.task_rows())
         except Exception as exc:
@@ -52,6 +61,7 @@ def run_all_agents() -> List[str]:
             cycle_number=getattr(run_all_agents, '_cycle_count', 1),
             timestamp=cycle_timestamp,
             task_rows=all_task_rows,
+            observations=all_observations,
         )
         # Save Notion update to file
         with open('agents/notion-update.md', 'w', encoding='utf-8') as f:
@@ -59,6 +69,8 @@ def run_all_agents() -> List[str]:
         status_lines.append("DocumentationAgent: generated Notion update (saved to agents/notion-update.md)")
     except Exception as exc:
         status_lines.append(f"DocumentationAgent: failed to generate Notion update: {exc}")
+        import traceback
+        status_lines.append(traceback.format_exc())
 
     return status_lines
 

@@ -1,8 +1,9 @@
 import { createBrowserClient } from "@supabase/ssr";
 import { supabaseEnv } from "./env";
 
-export const createClient = () =>
-  createBrowserClient(
+export const createClient = () => {
+  return createBrowserClient(
     supabaseEnv.url,
-    supabaseEnv.publishableKey,
+    supabaseEnv.anonKey,
   );
+};

@@ -29,6 +29,15 @@
   --color-brand-saffron: var(--color-primary);
   --color-brand-maroon: var(--color-secondary);
 
+  /* Status Colors */
+  --color-success: #2d7a3a;
+  --color-on-success: #ffffff;
+  --color-warning: #b06000;
+  --color-on-warning: #ffffff;
+
+  /* Fixed accent - for stars, badges on dark backgrounds */
+  --color-primary-fixed: #ffb77d;
+
   /* Typography */
   --font-serif: "Noto Serif", serif;
   --font-sans: "Be Vietnam Pro", sans-serif;
@@ -44,6 +53,7 @@
   /* Shadows */
   --shadow-level-1: 0px 4px 12px rgba(128, 0, 0, 0.05);
   --shadow-level-2: 0px 8px 24px rgba(128, 0, 0, 0.1);
+  --shadow-level-3: 0px 16px 48px rgba(128, 0, 0, 0.15), 0px 4px 16px rgba(128, 0, 0, 0.08);
 }
 
 :root {
@@ -68,6 +78,165 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-serif);
 }
 
+/* ================================================
+   GLOW CARD — Saffron (for temple/feature cards)
+   Inspired by neon-border 3D card aesthetic
+   ================================================ */
+.glow-card {
+  background: linear-gradient(135deg, #1c0800 0%, #140500 100%);
+  border: 1.5px solid rgba(151, 68, 0, 0.5);
+  box-shadow:
+    0 0 10px rgba(151, 68, 0, 0.2),
+    0 0 28px rgba(151, 68, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 8px 28px rgba(0, 0, 0, 0.3);
+  animation: glow-breathe 4s ease-in-out infinite;
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.2s;
+}
+
+.glow-card:hover, .glow-card:focus-within {
+  border-color: rgba(151, 68, 0, 0.8);
+  box-shadow:
+    0 0 20px rgba(151, 68, 0, 0.4),
+    0 0 50px rgba(151, 68, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 12px 36px rgba(0, 0, 0, 0.4);
+  transform: translateY(-1px);
+}
+
+/* ================================================
+   GLOW CARD MAROON — for seva/booking cards
+   ================================================ */
+.glow-card-maroon {
+  background: linear-gradient(135deg, #1a0000 0%, #100000 100%);
+  border: 1.5px solid rgba(178, 43, 29, 0.5);
+  box-shadow:
+    0 0 10px rgba(178, 43, 29, 0.22),
+    0 0 28px rgba(178, 43, 29, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 8px 28px rgba(0, 0, 0, 0.3);
+  animation: glow-breathe-maroon 4s ease-in-out infinite;
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.2s;
+}
+
+.glow-card-maroon:hover, .glow-card-maroon:focus-within {
+  border-color: rgba(178, 43, 29, 0.8);
+  box-shadow:
+    0 0 20px rgba(178, 43, 29, 0.4),
+    0 0 50px rgba(178, 43, 29, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 12px 36px rgba(0, 0, 0, 0.4);
+  transform: translateY(-1px);
+}
+
+/* ================================================
+   KEYFRAMES
+   ================================================ */
+@keyframes glow-breathe {
+  0%, 100% {
+    box-shadow:
+      0 0 10px rgba(151, 68, 0, 0.2),
+      0 0 28px rgba(151, 68, 0, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 8px 28px rgba(0, 0, 0, 0.3);
+  }
+  50% {
+    box-shadow:
+      0 0 18px rgba(151, 68, 0, 0.38),
+      0 0 45px rgba(151, 68, 0, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 8px 28px rgba(0, 0, 0, 0.3);
+  }
+}
+
+@keyframes glow-breathe-maroon {
+  0%, 100% {
+    box-shadow:
+      0 0 10px rgba(178, 43, 29, 0.22),
+      0 0 28px rgba(178, 43, 29, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      0 8px 28px rgba(0, 0, 0, 0.3);
+  }
+  50% {
+    box-shadow:
+      0 0 18px rgba(178, 43, 29, 0.4),
+      0 0 45px rgba(178, 43, 29, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      0 8px 28px rgba(0, 0, 0, 0.3);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fade-slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+/* ================================================
+   TEXT UTILITIES (Reusable type patterns)
+   ================================================ */
+.label-xs {
+  @apply text-[10px] font-black uppercase tracking-[0.2em] text-secondary;
+}
+
+.label-sm {
+  @apply text-[10px] font-bold uppercase tracking-wider text-white/45;
+}
+
+.label-badge {
+  @apply text-[8px] font-black uppercase tracking-wider;
+}
+
+.heading-hero {
+  @apply text-3xl font-serif font-bold text-on-surface leading-tight;
+}
+
+.heading-card {
+  @apply font-serif font-bold text-sm leading-snug;
+}
+
+/* ================================================
+   ANIMATION UTILITIES
+   ================================================ */
+.animate-fadeIn {
+  animation: fadeIn 0.35s ease-out forwards;
+}
+
+.animate-fade-slide-up {
+  animation: fade-slide-up 0.45s ease-out both;
+}
+
+/* Staggered entrance helpers */
+.stagger-1 { animation-delay: 60ms; }
+.stagger-2 { animation-delay: 120ms; }
+.stagger-3 { animation-delay: 180ms; }
+.stagger-4 { animation-delay: 240ms; }
+.stagger-5 { animation-delay: 300ms; }
+
+/* Shimmer skeleton */
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.04) 25%,
+    rgba(255,255,255,0.1) 50%,
+    rgba(255,255,255,0.04) 75%
+  );
+  background-size: 400px 100%;
+  animation: shimmer 1.6s infinite;
+}
+
+/* ================================================
+   LEGACY UTILITIES
+   ================================================ */
 .glass {
   background: rgba(255, 248, 245, 0.7);
   backdrop-filter: blur(12px);

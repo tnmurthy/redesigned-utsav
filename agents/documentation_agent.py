@@ -1,17 +1,19 @@
 """Phase 1 subagent for documentation and Notion updates."""
 
 from dataclasses import dataclass
-from typing import List
+from typing import List, Dict
+from agents.base_agent import BaseAgent, AgentObservation
 
 
 @dataclass
-class DocumentationAgent:
+class DocumentationAgent(BaseAgent):
     name: str = "DocumentationAgent"
     description: str = (
         "Generates documentation updates and Notion-ready content for Phase 1."
     )
 
     def initial_tasks(self) -> List[str]:
+        # (rest of initial_tasks method remains unchanged)
         return [
             "Generate Phase 1 progress reports for Notion sync",
             "Create API documentation updates from agent findings",
@@ -20,13 +22,25 @@ class DocumentationAgent:
             "Prepare Notion database entries for completed work",
         ]
 
-    def run(self) -> None:
+    def run(self) -> List[AgentObservation]:
         """Entry point for the DocumentationAgent automation cycle."""
-        tasks = self.initial_tasks()
-        for task in tasks:
-            print(f"[DocumentationAgent] TODO: {task}")
+        observations = []
+        for task in self.initial_tasks():
+            observations.append(AgentObservation(
+                status="success",
+                summary=f"Documentation task ready: {task}",
+                next_actions=["Update project documentation"],
+                artifacts=[]
+            ))
+        return observations
 
-    def generate_notion_update(self, cycle_number: int, timestamp: str, task_rows: List[dict[str, str]]) -> str:
+    def generate_notion_update(
+        self, 
+        cycle_number: int, 
+        timestamp: str, 
+        task_rows: List[Dict[str, str]],
+        observations: List[AgentObservation]
+    ) -> str:
         """Generate a Notion-ready update for the current cycle."""
         table_header = (
             "| Task ID | Task Name | Workflow | Workflow ID | Process | Status |\n"
@@ -36,6 +50,13 @@ class DocumentationAgent:
             f"| {row['task_id']} | {row['task_name']} | {row['workflow']} | {row['workflow_id']} | {row['process']} | {row['status']} |\n"
             for row in task_rows
         )
+        
+        obs_header = "## Latest Observations\n\n| Status | Summary | Next Actions |\n|---|---|---|\n"
+        obs_rows = "".join(
+            f"| {obs.status} | {obs.summary} | {', '.join(obs.next_actions)} |\n"
+            for obs in observations[:10]  # Limit to 10 latest
+        )
+
         total = len(task_rows)
         completed = sum(1 for row in task_rows if row['status'].lower() == 'completed')
         pending = sum(1 for row in task_rows if row['status'].lower() == 'pending')
@@ -53,6 +74,8 @@ class DocumentationAgent:
 - In progress: {wip}
 - Pending / Yet to do: {pending}
 - Other: {other}
+
+{obs_header}{obs_rows}
 
 ## Current Task Table
 

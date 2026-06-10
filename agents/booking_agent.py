@@ -1,11 +1,12 @@
 """Phase 1 subagent for booking and slot management."""
 
 from dataclasses import dataclass
-from typing import List
+from typing import List, Dict
+from agents.base_agent import BaseAgent, AgentObservation
 
 
 @dataclass
-class BookingAgent:
+class BookingAgent(BaseAgent):
     name: str = "BookingAgent"
     description: str = (
         "Manages booking flows, slot holds, confirmations, and booking lifecycle in Phase 1."
@@ -119,7 +120,14 @@ class BookingAgent:
             },
         ]
 
-    def run(self) -> None:
+    def run(self) -> List[AgentObservation]:
         """Entry point for the BookingAgent automation cycle."""
+        observations = []
         for row in self.task_rows():
-            print(f"[BookingAgent] TODO: {row['task_name']} ({row['status']})")
+            observations.append(AgentObservation(
+                status="success",
+                summary=f"Booking task identified: {row['task_name']}",
+                next_actions=[f"Execute {row['process']} validation"],
+                artifacts=[]
+            ))
+        return observations

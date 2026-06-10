@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { cookies } from 'next/headers';
 import { createClient } from '@/utils/supabase/server';
 
 export async function GET(request: Request) {
@@ -10,7 +11,7 @@ export async function GET(request: Request) {
 
   try {
     console.log('Running daily cron job for Utsav data updates...');
-    const supabase = await createClient();
+    const supabase = createClient(await cookies());
     
     // 1. Fetch upcoming festivals in the next 7 days
     const today = new Date().toISOString();

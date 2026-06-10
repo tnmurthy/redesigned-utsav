@@ -1,11 +1,12 @@
 """Phase 1 subagent for payment workflow orchestration."""
 
 from dataclasses import dataclass
-from typing import List
+from typing import List, Dict
+from agents.base_agent import BaseAgent, AgentObservation
 
 
 @dataclass
-class PaymentAgent:
+class PaymentAgent(BaseAgent):
     name: str = "PaymentAgent"
     description: str = (
         "Orchestrates Phase 1 payment flow, mock gateway integration, and payment reconciliation."
@@ -119,7 +120,14 @@ class PaymentAgent:
             },
         ]
 
-    def run(self) -> None:
+    def run(self) -> List[AgentObservation]:
         """Entry point for the PaymentAgent automation cycle."""
+        observations = []
         for row in self.task_rows():
-            print(f"[PaymentAgent] TODO: {row['task_name']} ({row['status']})")
+            observations.append(AgentObservation(
+                status="success",
+                summary=f"Payment task identified: {row['task_name']}",
+                next_actions=[f"Execute {row['process']} validation"],
+                artifacts=[]
+            ))
+        return observations

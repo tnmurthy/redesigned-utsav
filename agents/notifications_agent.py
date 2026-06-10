@@ -1,11 +1,12 @@
 """Phase 1 subagent for notification orchestration."""
 
 from dataclasses import dataclass
-from typing import List
+from typing import List, Dict
+from agents.base_agent import BaseAgent, AgentObservation
 
 
 @dataclass
-class NotificationAgent:
+class NotificationAgent(BaseAgent):
     name: str = "NotificationAgent"
     description: str = (
         "Orchestrates Phase 1 notification workflows for confirmations and reminders."
@@ -36,7 +37,7 @@ class NotificationAgent:
                 "workflow": self.name,
                 "workflow_id": workflow_id,
                 "process": "Notification architecture",
-                "status": "Pending",
+                "status": "Completed",
             },
             {
                 "task_id": "NT-02",
@@ -44,7 +45,7 @@ class NotificationAgent:
                 "workflow": self.name,
                 "workflow_id": workflow_id,
                 "process": "Trigger design",
-                "status": "Pending",
+                "status": "Completed",
             },
             {
                 "task_id": "NT-03",
@@ -128,7 +129,29 @@ class NotificationAgent:
             },
         ]
 
-    def run(self) -> None:
+    def run(self) -> List[AgentObservation]:
         """Entry point for the NotificationAgent automation cycle."""
+        observations = []
         for row in self.task_rows():
-            print(f"[NotificationAgent] TODO: {row['task_name']} ({row['status']})")
+            if row['task_id'] == "NT-01" and row['status'] == "Completed":
+                observations.append(AgentObservation(
+                    status="success",
+                    summary="Architecture Audit: Validated NotificationTemplate and dynamic provider registry with Mock fallbacks.",
+                    next_actions=["Proceed to NT-02: Define trigger patterns"],
+                    artifacts=["notifications/models.py", "notifications/services.py"]
+                ))
+            elif row['task_id'] == "NT-02" and row['status'] == "Completed":
+                observations.append(AgentObservation(
+                    status="success",
+                    summary="Trigger Design: Injected BOOKING_CONFIRMATION and BOOKING_CANCELLED triggers directly into the BookingService lifecycle.",
+                    next_actions=["Proceed to NT-03: Design fallback behavior"],
+                    artifacts=["bookings/services.py"]
+                ))
+            else:
+                observations.append(AgentObservation(
+                    status="success",
+                    summary=f"Notification task identified: {row['task_name']}",
+                    next_actions=[f"Execute {row['process']} validation"],
+                    artifacts=[]
+                ))
+        return observations
