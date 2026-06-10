@@ -121,7 +121,7 @@ export default function ProfilePage() {
         </div>
 
         {/* Engagement Stats */}
-        <div className="grid grid-cols-4 gap-3 mb-8">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
           <StatCard value={statsLoading ? '—' : stats.totalBookings} label="Sevas" icon={<CalendarCheck className="w-4 h-4" />} />
           <StatCard value={statsLoading ? '—' : stats.favouriteTemples} label="Faves" icon={<Heart className="w-4 h-4" />} />
           <StatCard value={statsLoading ? '—' : `₹${formatAmount(stats.totalDonated)}`} label="Given" icon={<Gift className="w-4 h-4" />} />

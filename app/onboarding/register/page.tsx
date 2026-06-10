@@ -129,7 +129,7 @@ export default function DevoteeRegistrationPage() {
             </div>
 
             {/* Location */}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="flex flex-col sm:grid sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <label className="text-[10px] font-black text-primary uppercase tracking-[0.2em] ml-1 flex items-center gap-2">
                   <MapPin className="w-3.5 h-3.5" /> City
@@ -161,7 +161,7 @@ export default function DevoteeRegistrationPage() {
               <label className="text-[10px] font-black text-primary uppercase tracking-[0.2em] ml-1 flex items-center gap-2">
                 <Sparkles className="w-3.5 h-3.5" /> Spiritual Interests
               </label>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="flex flex-col sm:grid sm:grid-cols-2 gap-3">
                 {spiritualInterests.map((interest) => (
                   <button 
                     key={interest.id}
@@ -193,7 +193,7 @@ export default function DevoteeRegistrationPage() {
         </form>
 
         {/* Asymmetric Footer Grid */}
-        <section className="grid grid-cols-2 gap-4 pb-12">
+        <section className="flex flex-col sm:grid sm:grid-cols-2 gap-4 pb-12">
           <div className="relative aspect-[3/4] rounded-3xl overflow-hidden shadow-level-1 group">
              <img src="https://images.unsplash.com/photo-1590731130394-77c8e9c39ac1?auto=format&fit=crop&q=80&w=400" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="" />
              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>

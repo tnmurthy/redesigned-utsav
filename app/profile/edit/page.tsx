@@ -120,7 +120,7 @@ export default function ProfileEditPage() {
           <section>
             <SectionHeader dot="secondary" label="Location" />
             <div className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="flex flex-col sm:grid sm:grid-cols-2 gap-4">
                 <InputField label="City" name="city" value={form.city} onChange={handleChange} placeholder="e.g. Hyderabad" />
                 <InputField label="State" name="state" value={form.state} onChange={handleChange} placeholder="e.g. Telangana" />
               </div>
@@ -193,10 +193,6 @@ export default function ProfileEditPage() {
   );
 }
 
-function SectionHeader({ dot, label }: { dot: 'primary' | 'secondary'; label: string }) {
-  return (
-    <div className="flex items-center gap-2 mb-6 ml-2">
-      <div className={`w-1.5 h-1.5 rounded-full ${dot === 'primary' ? 'bg-primary' : 'bg-secondary'}`}></div>
 function SectionHeader({ dot, label }: { dot: 'saffron' | 'maroon' | 'primary' | 'secondary'; label: string }) {
   const colorMap = {
     saffron: 'bg-brand-saffron',

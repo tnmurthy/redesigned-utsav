@@ -155,7 +155,7 @@ export default function NotificationCenterPage() {
         </div>
 
         {/* Bento Styled Footer Highlight */}
-        <section className="grid grid-cols-2 gap-4 pb-12">
+        <section className="flex flex-col sm:grid sm:grid-cols-2 gap-4 pb-12">
            <div className="bg-primary/5 p-6 rounded-[2.2rem] border border-primary/10 flex flex-col justify-between aspect-square group hover:bg-primary/10 transition-all">
               <MapPin className="w-10 h-10 text-primary opacity-40 group-hover:opacity-100 transition-opacity" />
               <div>

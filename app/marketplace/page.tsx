@@ -113,7 +113,7 @@ export default function MarketplacePage() {
         </div>
 
         {/* Product Grid */}
-        <div className="grid grid-cols-2 gap-x-4 gap-y-8 pb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-8 pb-12">
           {filteredProducts.map((product) => (
             <div key={product.id} className="space-y-3 group">
                <div className="relative aspect-[4/5] rounded-[2.2rem] overflow-hidden bg-surface-dim/30 border border-outline/5 shadow-sm group-hover:shadow-level-2 transition-all">

@@ -71,7 +71,7 @@ export default function TempleSocialPage() {
         </section>
 
         {/* Announcements Bento */}
-        <section className="grid grid-cols-2 gap-4">
+        <section className="flex flex-col sm:grid sm:grid-cols-2 gap-4">
            <div className="col-span-2 bg-primary p-6 rounded-[2.2rem] text-on-primary space-y-4 relative overflow-hidden group">
               <Sparkles className="absolute top-0 right-0 p-8 w-32 h-32 opacity-10 group-hover:scale-110 transition-transform duration-700" />
               <div className="space-y-1">

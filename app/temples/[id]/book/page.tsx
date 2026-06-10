@@ -137,7 +137,7 @@ export default function SevaApplicationPage() {
                   className="w-full p-4 bg-surface-dim/30 border-none rounded-2xl font-medium outline-none focus:ring-2 focus:ring-primary/20 transition-all"
                 />
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="flex flex-col sm:grid sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <label className="text-[10px] font-black text-on-surface-variant/40 uppercase tracking-widest ml-1">Gothram</label>
                   <input 
@@ -179,7 +179,7 @@ export default function SevaApplicationPage() {
               <p className="text-xs text-on-surface-variant font-medium">Select when you&apos;d like to perform the ritual</p>
             </div>
 
-            <div className="grid grid-cols-3 gap-3">
+            <div className="flex flex-col sm:grid sm:grid-cols-3 gap-3">
               {[0, 1, 2, 3, 4, 5].map((offset) => {
                 const d = new Date();
                 d.setDate(d.getDate() + offset);

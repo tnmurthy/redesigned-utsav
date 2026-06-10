@@ -61,11 +61,11 @@ export default function AddFamilyMemberPage() {
           <section>
             <div className="flex items-center gap-2 mb-6 ml-2"><div className="w-1.5 h-1.5 rounded-full bg-brand-maroon"></div><h4 className="text-[10px] font-black text-gray-300 uppercase tracking-[0.3em]">Spiritual Details</h4></div>
             <div className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="flex flex-col sm:grid sm:grid-cols-2 gap-4">
                 <Field label="Gothra" name="gothra" value={formData.gothra} onChange={handleChange} placeholder="e.g. Bharadwaja" />
                 <Field label="Thithi" name="thithi" value={formData.thithi} onChange={handleChange} placeholder="e.g. Ekadashi" />
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="flex flex-col sm:grid sm:grid-cols-2 gap-4">
                 <Field label="Nakshatra" name="nakshatra" value={formData.nakshatra} onChange={handleChange} placeholder="e.g. Rohini" />
                 <Field label="Rashi" name="rashi" value={formData.rashi} onChange={handleChange} placeholder="e.g. Mesha" />
               </div>

@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import Link from 'next/link';
+import { createClient } from '@/utils/supabase/client';
 import {
   CalendarDays,
   ChevronLeft,
@@ -37,14 +38,33 @@ type AstroMetric = {
 };
 
 const PLACES: PanchangPlace[] = [
+  // Tier 1
   { name: 'Delhi', region: 'NCR', latitude: 28.6139, longitude: 77.209, timezoneOffsetMinutes: 330 },
-  { name: 'Hyderabad', region: 'Telangana', latitude: 17.385, longitude: 78.4867, timezoneOffsetMinutes: 330 },
-  { name: 'Bangalore', region: 'Karnataka', latitude: 12.9716, longitude: 77.5946, timezoneOffsetMinutes: 330 },
   { name: 'Mumbai', region: 'Maharashtra', latitude: 19.076, longitude: 72.8777, timezoneOffsetMinutes: 330 },
+  { name: 'Bangalore', region: 'Karnataka', latitude: 12.9716, longitude: 77.5946, timezoneOffsetMinutes: 330 },
+  { name: 'Hyderabad', region: 'Telangana', latitude: 17.385, longitude: 78.4867, timezoneOffsetMinutes: 330 },
   { name: 'Chennai', region: 'Tamil Nadu', latitude: 13.0827, longitude: 80.2707, timezoneOffsetMinutes: 330 },
   { name: 'Kolkata', region: 'West Bengal', latitude: 22.5726, longitude: 88.3639, timezoneOffsetMinutes: 330 },
   { name: 'Pune', region: 'Maharashtra', latitude: 18.5204, longitude: 73.8567, timezoneOffsetMinutes: 330 },
+  { name: 'Ahmedabad', region: 'Gujarat', latitude: 23.0225, longitude: 72.5714, timezoneOffsetMinutes: 330 },
+  // State Capitals & Tier 2
+  { name: 'Jaipur', region: 'Rajasthan', latitude: 26.9124, longitude: 75.7873, timezoneOffsetMinutes: 330 },
+  { name: 'Lucknow', region: 'Uttar Pradesh', latitude: 26.8467, longitude: 80.9462, timezoneOffsetMinutes: 330 },
+  { name: 'Bhopal', region: 'Madhya Pradesh', latitude: 23.2599, longitude: 77.4126, timezoneOffsetMinutes: 330 },
+  { name: 'Patna', region: 'Bihar', latitude: 25.5941, longitude: 85.1376, timezoneOffsetMinutes: 330 },
+  { name: 'Thiruvananthapuram', region: 'Kerala', latitude: 8.5241, longitude: 76.9366, timezoneOffsetMinutes: 330 },
+  { name: 'Bhubaneswar', region: 'Odisha', latitude: 20.2961, longitude: 85.8245, timezoneOffsetMinutes: 330 },
+  { name: 'Chandigarh', region: 'Punjab/Haryana', latitude: 30.7333, longitude: 76.7794, timezoneOffsetMinutes: 330 },
+  { name: 'Dehradun', region: 'Uttarakhand', latitude: 30.3165, longitude: 78.0322, timezoneOffsetMinutes: 330 },
+  { name: 'Ranchi', region: 'Jharkhand', latitude: 23.3441, longitude: 85.3096, timezoneOffsetMinutes: 330 },
+  { name: 'Raipur', region: 'Chhattisgarh', latitude: 21.2514, longitude: 81.6296, timezoneOffsetMinutes: 330 },
+  { name: 'Surat', region: 'Gujarat', latitude: 21.1702, longitude: 72.8311, timezoneOffsetMinutes: 330 },
+  { name: 'Nagpur', region: 'Maharashtra', latitude: 21.1458, longitude: 79.0882, timezoneOffsetMinutes: 330 },
+  { name: 'Indore', region: 'Madhya Pradesh', latitude: 22.7196, longitude: 75.8577, timezoneOffsetMinutes: 330 },
+  { name: 'Visakhapatnam', region: 'Andhra Pradesh', latitude: 17.6868, longitude: 83.2185, timezoneOffsetMinutes: 330 },
+  { name: 'Kanpur', region: 'Uttar Pradesh', latitude: 26.4499, longitude: 80.3319, timezoneOffsetMinutes: 330 },
   { name: 'Varanasi', region: 'Uttar Pradesh', latitude: 25.3176, longitude: 82.9739, timezoneOffsetMinutes: 330 },
+  { name: 'Madurai', region: 'Tamil Nadu', latitude: 9.9252, longitude: 78.1198, timezoneOffsetMinutes: 330 },
   { name: 'Ujjain', region: 'Madhya Pradesh', latitude: 23.1765, longitude: 75.7885, timezoneOffsetMinutes: 330 },
   { name: 'Haridwar', region: 'Uttarakhand', latitude: 29.9457, longitude: 78.1642, timezoneOffsetMinutes: 330 },
 ];
@@ -71,6 +91,14 @@ const YOGAS = [
 
 const KARANAS = ['Bava', 'Balava', 'Kaulava', 'Taitila', 'Gara', 'Vanija', 'Vishti', 'Shakuni', 'Chatushpada', 'Naga', 'Kimstughna'];
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+const UPCOMING_FESTIVALS = [
+  { name: 'Maha Shivaratri', date: 'March 8, 2026', icon: '🔱', type: 'Major', daysLeft: 12 },
+  { name: 'Holi', date: 'March 25, 2026', icon: '🎨', type: 'Major', daysLeft: 29 },
+  { name: 'Ugadi / Gudi Padwa', date: 'April 9, 2026', icon: '🥭', type: 'Regional', daysLeft: 44 },
+  { name: 'Sri Rama Navami', date: 'April 17, 2026', icon: '🏹', type: 'Major', daysLeft: 52 },
+  { name: 'Akshaya Tritiya', date: 'May 10, 2026', icon: '✨', type: 'Major', daysLeft: 75 },
+];
 
 const toISODate = (date: Date) => {
   const year = date.getFullYear();
@@ -188,9 +216,44 @@ export default function PanchangPage() {
     latitude: String(PLACES[0].latitude),
     longitude: String(PLACES[0].longitude),
   });
+  const [festivals, setFestivals] = useState(UPCOMING_FESTIVALS);
+
+  useEffect(() => {
+    const fetchFestivals = async () => {
+      try {
+        const supabase = createClient();
+        const { data, error } = await supabase
+          .from('festivals')
+          .select('*')
+          .gte('date', new Date().toISOString().split('T')[0])
+          .order('date', { ascending: true })
+          .limit(10);
+          
+        if (data && data.length > 0) {
+          const today = new Date();
+          const mappedFestivals = data.map(f => {
+            const festDate = new Date(f.date);
+            const diffTime = festDate.getTime() - today.getTime();
+            const daysLeft = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            return {
+              name: f.name,
+              date: festDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }),
+              icon: f.icon || '✨',
+              type: f.type || 'Regional',
+              daysLeft: daysLeft > 0 ? daysLeft : 0,
+            };
+          });
+          setFestivals(mappedFestivals);
+        }
+      } catch (err) {
+        console.error("Error fetching festivals:", err);
+      }
+    };
+    
+    fetchFestivals();
+  }, []);
 
   const panchang = useMemo(() => getPanchang(dateValue, selectedPlace), [dateValue, selectedPlace]);
-  const utsavSourceUrl = `https://utsavapp.in/panchang?city=${encodeURIComponent(selectedPlace.name)}`;
   const astroMetrics: AstroMetric[] = [
     { label: 'Sunrise', value: panchang.sunrise, Icon: Sun },
     { label: 'Sunset', value: panchang.sunset, Icon: Sun },
@@ -303,7 +366,7 @@ export default function PanchangPage() {
             </label>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="flex flex-col sm:grid sm:grid-cols-2 gap-3">
             <input
               aria-label="Latitude"
               value={customGeo.latitude}
@@ -320,7 +383,7 @@ export default function PanchangPage() {
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="flex flex-col sm:grid sm:grid-cols-2 gap-3">
             <button
               onClick={applyCustomGeo}
               className="flex h-12 items-center justify-center gap-2 rounded-xl border border-secondary/20 bg-secondary/5 text-[10px] font-black uppercase tracking-widest text-secondary"
@@ -356,9 +419,9 @@ export default function PanchangPage() {
               ['Karana', panchang.karana],
               ['Vaar', panchang.weekday],
             ].map(([label, value]) => (
-              <div key={label} className="border-r border-t border-white/10 p-4">
+              <div key={label} className="border-r border-t border-white/10 p-3 sm:p-4">
                 <p className="text-[9px] font-black uppercase tracking-widest text-on-secondary/50">{label}</p>
-                <p className="mt-1 text-sm font-bold">{value}</p>
+                <p className="mt-1 text-xs sm:text-sm font-bold break-words whitespace-normal">{value}</p>
               </div>
             ))}
           </div>
@@ -377,47 +440,45 @@ export default function PanchangPage() {
         <section className="space-y-3">
           <h2 className="text-lg font-bold text-secondary">Muhurat Windows</h2>
           {panchang.windows.map((window) => (
-            <div key={window.label} className="flex items-center justify-between gap-4 rounded-2xl border border-outline/10 bg-surface-bright p-4 shadow-level-1">
-              <div className="flex items-center gap-3">
-                <div className={`rounded-xl p-2 ${window.tone === 'good' ? 'bg-primary/10 text-primary' : window.tone === 'caution' ? 'bg-secondary/10 text-secondary' : 'bg-surface-dim text-on-surface-variant'}`}>
+            <div key={window.label} className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 rounded-2xl border border-outline/10 bg-surface-bright p-4 shadow-level-1">
+              <div className="flex items-center gap-3 w-full sm:w-auto">
+                <div className={`rounded-xl p-2 shrink-0 ${window.tone === 'good' ? 'bg-primary/10 text-primary' : window.tone === 'caution' ? 'bg-secondary/10 text-secondary' : 'bg-surface-dim text-on-surface-variant'}`}>
                   <Clock className="h-4 w-4" />
                 </div>
-                <p className="text-sm font-black text-on-surface">{window.label}</p>
+                <p className="text-sm font-black text-on-surface truncate">{window.label}</p>
               </div>
-              <p className="text-right text-xs font-bold text-on-surface-variant">{window.value}</p>
+              <p className="text-left sm:text-right text-xs font-bold text-on-surface-variant ml-11 sm:ml-0">{window.value}</p>
             </div>
           ))}
         </section>
 
-        <section className="space-y-3 rounded-[2rem] border border-outline/10 bg-surface-bright p-4 shadow-level-1">
-          <div className="flex items-center justify-between gap-3">
-            <div>
-              <p className="text-[10px] font-black uppercase tracking-[0.24em] text-primary/70">Utsav Source</p>
-              <h2 className="text-lg font-bold text-secondary">Live Panchang</h2>
-            </div>
-            <a
-              href={utsavSourceUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-xl bg-primary p-3 text-on-primary"
-              aria-label="Open Utsav Panchang"
-            >
-              <ExternalLink className="h-4 w-4" />
-            </a>
+        <section className="space-y-4 pt-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-lg font-bold text-secondary">Upcoming Festivals</h2>
+            <Link href="/discover" className="text-[10px] font-black uppercase tracking-widest text-primary">View All</Link>
           </div>
-          <div className="h-[520px] overflow-hidden rounded-2xl border border-outline/10 bg-surface">
-            <iframe
-              key={utsavSourceUrl}
-              src={utsavSourceUrl}
-              title="Utsav Panchang"
-              className="h-full w-full"
-              loading="lazy"
-            />
+          <div className="flex gap-4 overflow-x-auto hide-scrollbar pb-4 -mx-5 px-5">
+            {festivals.map((festival) => (
+              <div key={festival.name} className="flex-shrink-0 w-[240px] rounded-[2rem] border border-outline/10 bg-surface-bright p-5 shadow-level-1 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-2xl">{festival.icon}</span>
+                    <span className="px-3 py-1 rounded-full bg-primary/10 text-[9px] font-black uppercase tracking-widest text-primary">{festival.type}</span>
+                  </div>
+                  <h3 className="text-base font-bold text-on-surface mb-1">{festival.name}</h3>
+                  <p className="text-xs font-semibold text-on-surface-variant/70">{festival.date}</p>
+                </div>
+                <div className="mt-5 pt-4 border-t border-outline/5 flex items-center justify-between">
+                  <span className="text-[10px] font-black uppercase tracking-widest text-secondary">{festival.daysLeft} days away</span>
+                  <Link href="/temples" className="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+                    <CalendarDays className="w-4 h-4" />
+                  </Link>
+                </div>
+              </div>
+            ))}
           </div>
-          <p className="text-xs font-semibold leading-relaxed text-on-surface-variant/70">
-            The embedded Utsav view refreshes for the selected city. The local summary above recalculates immediately for the selected date and coordinates.
-          </p>
         </section>
+
 
         <button
           onClick={() => setDateValue(toISODate(new Date(Date.now() + 86400000)))}

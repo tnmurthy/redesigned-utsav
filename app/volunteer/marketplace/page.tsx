@@ -129,7 +129,7 @@ export default function SevaMarketplacePage() {
                     <p className={`text-xs font-medium leading-relaxed opacity-70`}>{mission.description}</p>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="flex flex-col sm:grid sm:grid-cols-2 gap-4">
                      <div className={`p-4 rounded-2xl border flex items-center gap-3 ${mission.type === 'premium' ? 'bg-white/5 border-white/10' : 'bg-surface-dim/30 border-outline/5'}`}>
                         <Clock className={`w-4 h-4 ${mission.type === 'premium' ? 'text-white/60' : 'text-primary'}`} />
                         <span className="text-[10px] font-bold uppercase tracking-tighter opacity-60">{mission.time}</span>

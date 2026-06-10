@@ -169,7 +169,7 @@ export default function Page() {
           <div className="flex justify-between items-end mb-6">
             <h2 className="text-xl font-serif font-bold text-secondary">Trending Near You <span className="text-xs opacity-40 ml-1">🔴🟡</span></h2>
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="flex flex-col sm:grid sm:grid-cols-2 gap-4">
             {temples.length > 0 && (
               <>
                 {/* Large Featured Card */}
