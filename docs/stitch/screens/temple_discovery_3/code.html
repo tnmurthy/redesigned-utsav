@@ -1,0 +1,278 @@
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#fff8f5",
+                        "surface": "#fff8f5",
+                        "on-background": "#1e1b18",
+                        "on-secondary-fixed": "#410000",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "background": "#fff8f5",
+                        "inverse-primary": "#ffb68d",
+                        "outline-variant": "#ddc1b3",
+                        "outline": "#8a7266",
+                        "surface-container-low": "#fbf2ed",
+                        "on-secondary-fixed-variant": "#8f0f07",
+                        "secondary-fixed": "#ffdad4",
+                        "tertiary": "#605c50",
+                        "primary-container": "#bb5808",
+                        "tertiary-fixed": "#e9e2d3",
+                        "on-tertiary-fixed-variant": "#4b463c",
+                        "inverse-on-surface": "#f8efea",
+                        "surface-tint": "#9a4600",
+                        "secondary": "#b22b1d",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#564338",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#ffb4a8",
+                        "inverse-surface": "#34302c",
+                        "primary-fixed-dim": "#ffb68d",
+                        "on-secondary-container": "#650000",
+                        "on-primary-fixed-variant": "#763400",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#797468",
+                        "surface-variant": "#e9e1dc",
+                        "tertiary-fixed-dim": "#cdc6b8",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#321200",
+                        "on-primary-container": "#fffbff",
+                        "primary": "#974400",
+                        "surface-container": "#f5ece7",
+                        "surface-container-highest": "#e9e1dc",
+                        "on-tertiary-container": "#fffbff",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#fe624e",
+                        "surface-container-high": "#efe6e2",
+                        "primary-fixed": "#ffdbc9",
+                        "on-tertiary-fixed": "#1e1b13",
+                        "surface-dim": "#e1d8d4",
+                        "on-surface": "#1e1b18"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "stack-lg": "32px",
+                        "container-margin": "20px",
+                        "gutter": "16px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Be Vietnam Pro"],
+                        "label-lg": ["Be Vietnam Pro"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "label-sm": ["Be Vietnam Pro"],
+                        "headline-lg": ["Noto Serif"],
+                        "headline-sm": ["Noto Serif"],
+                        "body-sm": ["Be Vietnam Pro"],
+                        "headline-md": ["Noto Serif"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-5 h-16 sticky top-0 z-50 bg-[#FFFDF5] dark:bg-stone-950 border-b border-[#800000]/10 dark:border-white/10 shadow-[0_4px_12px_rgba(128,0,0,0.05)]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed overflow-hidden">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a serene-looking man in his early 30s, styled with warm ambient lighting in a minimalist, modern room. The image conveys trust and spiritual calmness, fitting a high-end digital sanctuary app. The color palette is composed of soft creams and deep ochres, maintaining a consistent brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcCBdRNT0vQBKFCiBDvjt18W9OgjuP4A8K6eh4O_aehhPOlC21c3aS1JkKZxzmNSHyAkx0hRmYbKcpklaise4HDyX_qJ2FUmwpSkhIvQipFkLnZPC6hUjk_Xjz_HKcoNMFwRsqANuEv7vOQs9-HJzGIJHprsfv6DCzMlsii068Mt6MoNj9y4D23Z_JnHMwIpQUUCphOfjLDoq70m-CMfe1DoEuKNnyT_fucYFXoePecADD1HArlBGVYcXdRWsPof34fhM-CzYrrg"/>
+</div>
+<h1 class="font-noto-serif text-xl font-bold text-[#800000] dark:text-[#FFD700]">Digital Sanctuary</h1>
+</div>
+<button class="text-[#D2691E] dark:text-[#E68A4D] hover:bg-[#D2691E]/5 transition-colors p-2 rounded-full active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="px-container-margin pt-stack-md space-y-stack-lg">
+<!-- Search & Filter Section -->
+<section class="space-y-stack-md">
+<div class="relative">
+<input class="w-full h-14 bg-surface-container border-none border-b border-outline rounded-xl px-12 font-body-md text-on-surface-variant focus:ring-1 focus:ring-primary" placeholder="Find a Temple or Seva..." type="text"/>
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-primary" data-icon="temple_hindu">temple_hindu</span>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline" data-icon="tune">tune</span>
+</div>
+<div class="flex gap-stack-sm overflow-x-auto hide-scrollbar pb-2">
+<button class="flex-shrink-0 px-5 py-2 rounded-full bg-primary text-on-primary font-label-lg shadow-md"><span class="text-xl mr-1">🪷</span> All</button>
+<button class="flex-shrink-0 px-5 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-label-lg border border-outline-variant hover:bg-primary-fixed transition-colors"><span class="text-xl mr-1">🌼</span> Sevas</button>
+<button class="flex-shrink-0 px-5 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-label-lg border border-outline-variant hover:bg-primary-fixed transition-colors">Prasad</button>
+<button class="flex-shrink-0 px-5 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-label-lg border border-outline-variant hover:bg-primary-fixed transition-colors">Donations</button>
+<button class="flex-shrink-0 px-5 py-2 rounded-full bg-surface-container-high text-on-surface-variant font-label-lg border border-outline-variant hover:bg-primary-fixed transition-colors"><span class="text-xl mr-1">🙏</span> Darshan</button>
+</div>
+</section>
+<!-- Featured Section (Asymmetric Bento) -->
+<section class="space-y-stack-md">
+<div class="flex justify-between items-end">
+<h2 class="font-headline-md text-on-surface">Sacred Destinations</h2>
+<button class="text-primary font-label-lg">View All</button>
+</div>
+<div class="grid grid-cols-2 grid-rows-2 gap-gutter h-[420px]">
+<!-- Hero Card -->
+<div class="col-span-2 row-span-1 relative rounded-2xl overflow-hidden shadow-lg group">
+<img alt="Mahashala Temple" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A breathtaking view of an ancient Indian temple at sunrise, with warm golden light illuminating the intricate stone carvings. The atmosphere is ethereal and majestic, featuring a clear morning sky. The visual style is premium and editorial, using a palette of soft ambers, deep maroons, and cream-colored stones to evoke a sense of digital reverence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD04uPjJhAC2qQ11F1iU1naNkav54M3n3oPxLwAYEobSWsxy0Fe_THRNWOK-AHkSd8hXZLm9PMXl_qBn10qnPc6Zzlq6LGvu499Dt_FNkR2u0Dv3us8iQEPIjj6SrudhXNVMJYVuatBlVk1AQBpuH7sORTqw1Y7L60s1iIUt2ibU7nDVyHRMCrXz06IheZAkrnUlSA-9vuBNPmbyEzU0bqTTiN7hsDlmiEoeUBfpctQIn6AR8WuJpXgAyPpqR_NDKfi3mp0jJ8OGw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4">
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-primary/90 text-white px-2 py-0.5 rounded text-[10px] font-bold tracking-widest uppercase">Featured</span>
+<div class="flex items-center text-secondary-fixed text-xs">
+<span class="material-symbols-outlined text-xs" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="ml-1">4.9</span>
+</div>
+</div>
+<h3 class="font-headline-sm text-white leading-tight"><span class="text-xl align-middle mr-1">🪷</span> Jagannath Puri</h3>
+<p class="text-white/80 font-body-sm">Madurai <span class="text-lg align-middle mx-1">🪷</span> 2.4 km</p>
+</div>
+</div>
+<!-- Small Card 1 -->
+<div class="relative rounded-2xl overflow-hidden shadow-lg group">
+<img alt="Seva Details" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Detail shot of vibrant temple decorations and marigold garlands hanging against a textured ancient wall. The lighting is soft and focused, creating a tactile and intimate feeling. The colors are rich in saffron, vermilion, and deep wood tones, aligning with the brand's spiritual and high-end aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACl36KBnQAO4VCnoFrIWgD8LcTfjZYtczf0GFKfOM1O0zz5tSOmBFIhyDe7zTb6KZZweQLSCSldOfXvxf8MymggQEAMr8C5-BwHluFMTjHzgtQSprzKESeaNcpytTSmlVu2I_BPZUjpkkmudOop2c6g_cKpAkyiVBY4t_BqmO84XaGHlRS1UAw6ZpjXMiR18rC0o0e6x-36y2MULeB8XVMGDRuU4m928ST40FVlOkYhhoFUVUJCYWru942n61le8N7NmBKTuVlXQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-3 left-3">
+<h3 class="font-headline-sm text-white text-base"><span class="text-xl align-middle mr-1">🪷</span> Jagannath Puri</h3>
+<p class="text-white/70 text-[12px]">Amritsar • 12 km</p>
+</div>
+</div>
+<!-- Small Card 2 -->
+<div class="relative rounded-2xl overflow-hidden shadow-lg group">
+<img alt="Architecture" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="An atmospheric interior shot of a temple mandapa with light rays filtering through stone pillars. The scene is peaceful and sacred, using a sophisticated tonal layering of shadows and soft cream highlights. The image captures the essence of a digital sanctuary with minimalist architectural beauty." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_TLrwJWKye6aGxVLUO5LuSI84Jj0pCRUFRIlrt4momqBdoOAHYuhvCv52KmkkENqJEtUA3l_3ndEvyJK_wjsv5YW1gcc7zmsnUlubDqCHyS0QajMIpIXZDAIexE04fWuN78xroTS4Y9u3M7AgLgd7yuE9v3SR60itUTBN5erG1r-g44GK99yAePukzDF-LYjb8828tHONl9o7RHeBmNdfvLIEmp6u2KnQFXOACZz25mfUKcnNid3IIc6BjjF50LdqPgRLpuZ9YA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-3 left-3">
+<h3 class="font-headline-sm text-white text-base"><span class="text-xl align-middle mr-1">🪷</span> Jagannath Puri</h3>
+<p class="text-white/70 text-[12px]">Odisha • 45 km</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Nearby Marketplace List -->
+<section class="space-y-stack-md pb-12">
+<h2 class="font-headline-md text-on-surface"><span class="text-2xl align-middle mr-2">🪷</span> Trending Sevas Nearby</h2>
+<div class="space-y-stack-md">
+<!-- Seva Card 1 -->
+<div class="bg-surface-container-low rounded-2xl p-4 flex gap-4 shadow-[0_4px_12px_rgba(128,0,0,0.03)] border border-[#800000]/05">
+<div class="w-24 h-24 rounded-xl overflow-hidden flex-shrink-0">
+<img alt="Pooja Seva" class="w-full h-full object-cover" data-alt="Macro photography of traditional offerings including copper vessels, fresh lotus petals, and sandalwood paste arranged ritualistically on a silk cloth. The lighting is warm and directional, creating deep shadows and highlights. The aesthetic is tactile and refined, reflecting ancient spiritual traditions in a modern frame." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5oBj2Qtw4jSpW_I8yxyWxyb_CufR4lIniGxwN021paST81PQymgcWl7yBi78Z34KEr9WT_qnIV5LTxA_Oia_4xGumRef8a6gZh89RbEnwTVxaF99_gVbMghj7L83Uo9NyQ8a1eQciROM_tub94XbnYq6dVCAPD2pB309Y8vfvEqeY62Yf8xvBDl_hMWBX9BRlfzJNUL9LhvQeipDqfD3cX9LnLk2XHwg-_hah2OTu-Idi-AIMmdF8iGHPz4gMSje0o3MpNgP_cg"/>
+</div>
+<div class="flex-grow flex flex-col justify-between py-1">
+<div>
+<div class="flex justify-between items-start">
+<h4 class="font-headline-sm text-lg text-on-surface">Abhishekam Seva</h4>
+<span class="text-primary font-bold text-lg">₹501</span>
+</div>
+<p class="font-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="location_on">location_on</span>
+                                Sri Venkateswara Swamy
+                            </p>
+</div>
+<div class="flex items-center justify-between mt-2">
+<div class="flex items-center gap-2">
+<div class="flex text-primary">
+<span class="material-symbols-outlined text-[14px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="star_half" style="font-variation-settings: 'FILL' 1;">star_half</span>
+</div>
+<span class="text-[10px] text-outline font-medium">850+ booked</span>
+</div>
+<button class="bg-primary/10 text-primary px-3 py-1 rounded-lg text-xs font-bold hover:bg-primary hover:text-white transition-colors uppercase tracking-wider">Book</button>
+</div>
+</div>
+</div>
+<!-- Seva Card 2 -->
+<div class="bg-surface-container-low rounded-2xl p-4 flex gap-4 shadow-[0_4px_12px_rgba(128,0,0,0.03)] border border-[#800000]/05">
+<div class="w-24 h-24 rounded-xl overflow-hidden flex-shrink-0">
+<img alt="Prasad Offering" class="w-full h-full object-cover" data-alt="A high-quality image of traditional Indian sweets (Prasad) served on a banana leaf in a rustic temple setting. The lighting is high-key and natural, creating a clean, appetizing, and culturally authentic visual. The style is modern minimalist, emphasizing the textures of the food and the organic leaf surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwXYCqnbBRYfJH-zMUclgWGX8iFX_NwdI-pDgSKHPWy6zhn6JGbhsAm11VOUj-05A6xY_dxYqZPdWOYInhG15OhqUc_kT2qqsUZ_LfmirFt2FBdTmyx3gB35-uHitDE6sb_KX5XO2FxifQzLf5iTNxnBGZ70G_lAEmP7KS9aiFK77_i0BRbj4jRhknP9bCxFTs2GGp_r0InUXXeAb7HgayeMKQWknA85lbgKj-seXC3iov9VC4I-TnBhIA0sSYZZFOedxpOx4akA"/>
+</div>
+<div class="flex-grow flex flex-col justify-between py-1">
+<div>
+<div class="flex justify-between items-start">
+<h4 class="font-headline-sm text-lg text-on-surface">Annaprasana Prasad</h4>
+<span class="text-primary font-bold text-lg">₹251</span>
+</div>
+<p class="font-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="location_on">location_on</span>
+                                Kashi Vishwanath
+                            </p>
+</div>
+<div class="flex items-center justify-between mt-2">
+<div class="flex items-center gap-2">
+<div class="flex text-primary">
+<span class="material-symbols-outlined text-[14px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="star" style="font-variation-settings: 'FILL' 0;">star</span>
+</div>
+<span class="text-[10px] text-outline font-medium">1.2k booked</span>
+</div>
+<button class="bg-primary/10 text-primary px-3 py-1 rounded-lg text-xs font-bold hover:bg-primary hover:text-white transition-colors uppercase tracking-wider">Book</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full h-20 z-50 flex justify-around items-center px-4 pb-safe bg-[#FFFDF5]/90 dark:bg-stone-950/90 backdrop-blur-md border-t border-[#800000]/10 dark:border-white/10 shadow-[0_-4px_12px_rgba(128,0,0,0.05)] rounded-t-lg">
+<a class="flex flex-col items-center justify-center text-[#800000]/50 dark:text-stone-500 hover:text-[#D2691E] active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-noto-serif text-[10px] font-medium uppercase tracking-widest mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#D2691E] dark:text-[#FFD700] bg-[#D2691E]/10 rounded-xl px-3 py-1 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="temple_hindu" style="font-variation-settings: 'FILL' 1;">temple_hindu</span>
+<span class="font-noto-serif text-[10px] font-medium uppercase tracking-widest mt-1">Discovery</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#800000]/50 dark:text-stone-500 hover:text-[#D2691E] active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-noto-serif text-[10px] font-medium uppercase tracking-widest mt-1">My Sevas</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#800000]/50 dark:text-stone-500 hover:text-[#D2691E] active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-noto-serif text-[10px] font-medium uppercase tracking-widest mt-1">Admin</span>
+</a>
+</nav>
+<!-- FAB Contextual (Discovery Specific) -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-[#D2691E] text-white rounded-full shadow-2xl flex items-center justify-center active:scale-95 transition-transform z-40">
+<span class="material-symbols-outlined text-3xl" data-icon="map">map</span>
+</button>
+</body></html>

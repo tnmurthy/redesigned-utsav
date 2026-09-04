@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Noto+Serif:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#650000",
+                        "secondary-container": "#fe624e",
+                        "inverse-on-surface": "#f8efea",
+                        "on-primary-container": "#fffbff",
+                        "surface-dim": "#e1d8d4",
+                        "primary-fixed": "#ffdbc9",
+                        "on-tertiary-fixed": "#1e1b13",
+                        "tertiary-fixed-dim": "#cdc6b8",
+                        "surface-container-highest": "#e9e1dc",
+                        "surface-bright": "#fff8f5",
+                        "tertiary-container": "#797468",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#e9e1dc",
+                        "surface": "#fff8f5",
+                        "secondary": "#b22b1d",
+                        "on-tertiary-container": "#fffbff",
+                        "secondary-fixed-dim": "#ffb4a8",
+                        "surface-container": "#f5ece7",
+                        "on-surface": "#1e1b18",
+                        "primary": "#974400",
+                        "inverse-surface": "#34302c",
+                        "surface-container-low": "#fbf2ed",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#605c50",
+                        "on-secondary-fixed-variant": "#8f0f07",
+                        "outline": "#8a7266",
+                        "on-primary-fixed": "#321200",
+                        "inverse-primary": "#ffb68d",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed-dim": "#ffb68d",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#ddc1b3",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#564338",
+                        "on-error": "#ffffff",
+                        "background": "#fff8f5",
+                        "tertiary-fixed": "#e9e2d3",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#9a4600",
+                        "secondary-fixed": "#ffdad4",
+                        "on-background": "#1e1b18",
+                        "on-tertiary-fixed-variant": "#4b463c",
+                        "on-secondary-fixed": "#410000",
+                        "primary-container": "#bb5808",
+                        "on-primary-fixed-variant": "#763400",
+                        "surface-container-high": "#efe6e2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-margin": "20px",
+                        "stack-lg": "32px",
+                        "gutter": "16px",
+                        "stack-sm": "8px",
+                        "unit": "4px",
+                        "stack-md": "16px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Be Vietnam Pro"],
+                        "body-md": ["Be Vietnam Pro"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "label-lg": ["Be Vietnam Pro"],
+                        "headline-lg": ["Noto Serif"],
+                        "headline-sm": ["Noto Serif"],
+                        "headline-md": ["Noto Serif"],
+                        "label-sm": ["Be Vietnam Pro"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .tonal-shift {
+            background: linear-gradient(180deg, rgba(255, 248, 245, 0) 0%, rgba(255, 219, 201, 0.1) 100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-28">
+<!-- Top App Bar -->
+<header class="bg-orange-50 dark:bg-stone-950 flex justify-between items-center w-full px-5 py-3 fixed top-0 z-50 border-b border-orange-100 dark:border-stone-800 shadow-sm dark:shadow-none transition-all duration-200">
+<div class="flex items-center gap-3">
+<button class="text-orange-600 dark:text-orange-400 transition-all active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<span class="text-xl font-bold text-orange-700 dark:text-orange-500 font-serif tracking-tight">Sacred Seva</span>
+</div>
+<div class="h-10 w-10 rounded-full border-2 border-primary-container overflow-hidden">
+<img class="h-full w-full object-cover" data-alt="A close-up portrait of a serene, smiling young man with a traditional orange tilak on his forehead, set against a soft-focus background of an ancient Indian temple courtyard at sunrise. The warm, golden hour light enhances the spiritual and celebratory atmosphere of the Sacred Seva brand. The image conveys a sense of peace, dedication, and community service in a high-end, editorial photographic style." src="https://lh3.googleusercontent.com/aida/ADBb0ui_7iwO6AR5-XJJmWD4GeNKGNWtV_b_QQF99QLcj_AKO6Qso1KZiROWPw6doOOOSsj6JJcF2Jt9BSvdRaNJTcwCQDq7lDtP1C2YQj9OVn5COsmUBhqFoxYxkUGOpK7x2v1Hwxr-z53rtpodsXaaC-lMGSHT__rXuliT_4mV2aNOXImrqqMsZ8oyh5HYTHYHLmGfyFG-5PVNz5Hu2lhRon4cQOdUyKGy-zIC2l0Hola_NRLooDP6qjQ9PtImnxDNJcvnE01JfQBg"/>
+</div>
+</header>
+<main class="pt-20 px-container-margin">
+<!-- Hero Profile Section -->
+<section class="mt-stack-lg flex flex-col items-center text-center">
+<div class="relative group">
+<div class="absolute inset-0 bg-secondary-container blur-2xl opacity-20 rounded-full group-hover:opacity-30 transition-opacity"></div>
+<div class="relative w-32 h-32 rounded-full p-1 bg-gradient-to-tr from-primary to-secondary">
+<div class="w-full h-full rounded-full border-4 border-background overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A portrait of a dedicated volunteer, Karan Sharma, showing a warm and spiritual expression. He is wearing traditional Indian attire, and the background subtly hints at a sacred temple setting with warm saffron and cream tones. The lighting is ethereal and soft, emphasizing a sense of divine service and inner peace, consistent with the Sacred Seva visual identity." src="https://lh3.googleusercontent.com/aida/ADBb0ui_7iwO6AR5-XJJmWD4GeNKGNWtV_b_QQF99QLcj_AKO6Qso1KZiROWPw6doOOOSsj6JJcF2Jt9BSvdRaNJTcwCQDq7lDtP1C2YQj9OVn5COsmUBhqFoxYxkUGOpK7x2v1Hwxr-z53rtpodsXaaC-lMGSHT__rXuliT_4mV2aNOXImrqqMsZ8oyh5HYTHYHLmGfyFG-5PVNz5Hu2lhRon4cQOdUyKGy-zIC2l0Hola_NRLooDP6qjQ9PtImnxDNJcvnE01JfQBg"/>
+</div>
+</div>
+<div class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-primary text-on-primary px-4 py-1 rounded-full text-label-sm shadow-lg whitespace-nowrap">
+                    Level 4 Badge Holder
+                </div>
+</div>
+<div class="mt-stack-md">
+<h1 class="font-headline-lg text-on-surface">Karan Sharma</h1>
+<p class="font-body-md text-on-surface-variant flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[18px] text-primary" data-icon="stars">stars</span>
+                    Dedicated Sevak
+                </p>
+</div>
+</section>
+<!-- Karma Rank & Stats Bento -->
+<section class="mt-stack-lg grid grid-cols-2 gap-stack-md">
+<!-- Karma Rank Card -->
+<div class="col-span-2 bg-white rounded-3xl p-stack-md shadow-[0_4px_12px_rgba(128,0,0,0.05)] border border-orange-100/50 flex items-center justify-between overflow-hidden relative">
+<div class="relative z-10">
+<span class="text-label-sm text-on-surface-variant font-semibold uppercase tracking-wider">Current Karma Rank</span>
+<h2 class="text-headline-md text-primary mt-unit flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="potted_plant">potted_plant</span>
+                        Sacred Sevak
+                    </h2>
+<div class="mt-stack-sm flex items-center gap-2">
+<div class="h-2 w-48 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-3/4 rounded-full"></div>
+</div>
+<span class="text-label-sm font-bold text-on-surface">75%</span>
+</div>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-10">
+<span class="material-symbols-outlined text-[120px]" data-icon="potted_plant">potted_plant</span>
+</div>
+</div>
+<!-- Seva Hours -->
+<div class="bg-surface-container-low rounded-3xl p-stack-md border border-orange-100/30 flex flex-col items-center justify-center text-center">
+<span class="material-symbols-outlined text-primary text-[32px] mb-unit" data-icon="volunteer_activism">volunteer_activism</span>
+<span class="text-headline-sm font-bold text-on-surface">128</span>
+<span class="text-label-sm text-on-surface-variant">Seva Hours</span>
+</div>
+<!-- Missions Count -->
+<div class="bg-surface-container-low rounded-3xl p-stack-md border border-orange-100/30 flex flex-col items-center justify-center text-center">
+<span class="material-symbols-outlined text-secondary text-[32px] mb-unit" data-icon="fact_check">fact_check</span>
+<span class="text-headline-sm font-bold text-on-surface">24</span>
+<span class="text-label-sm text-on-surface-variant">Missions</span>
+</div>
+</section>
+<!-- Featured Badge Section -->
+<section class="mt-stack-lg">
+<h3 class="font-headline-sm text-on-surface mb-stack-md px-unit">Honored Badge</h3>
+<div class="relative h-48 rounded-3xl overflow-hidden group">
+<img class="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-700" data-alt="A wide panoramic image of a magnificent golden badge or medal featuring intricate mandapa architecture patterns and a central lotus blossom. The badge glows with a divine light against a backdrop of soft Himalayan peaks at dusk. The palette is dominated by rich saffron, deep maroon, and warm gold, conveying an atmosphere of high achievement and spiritual devotion." src="https://lh3.googleusercontent.com/aida/ADBb0uiNAhQhNxADjFl1BXf1XDjnnhl11mZSvwwYHOIgjII2Bi0rEkyPtATjqC1ES9h9qyDzS5ES1hlOmxPhSPpfLXA3dAcO2z335_F8ZavJetcTWabdQdHRbyYBJOpIaaf_moe3FpV09N5ziEsRKAUiLtYGg1pXnGxRNpwUCKFMujQWeetwGQ-8VNEYFR7NMf6kJkSZROW2ic2HadYycUcx6OFcEGKiNmmpuByd1180RpcJSbhaf0gYFpMmCGjyblAMew60mWrLn3f_"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-5 left-5 right-5 flex justify-between items-end">
+<div>
+<p class="text-on-primary-container text-label-sm font-bold uppercase tracking-widest">Master Level</p>
+<h4 class="text-on-primary text-headline-md font-serif">Sacred Sevak</h4>
+</div>
+<div class="bg-primary-container text-on-primary p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="military_tech">military_tech</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Completed Missions -->
+<section class="mt-stack-lg mb-stack-lg">
+<div class="flex justify-between items-end mb-stack-md px-unit">
+<h3 class="font-headline-sm text-on-surface">Completed Missions</h3>
+<button class="text-label-sm text-primary font-bold">View All</button>
+</div>
+<div class="space-y-stack-md">
+<!-- Mission 1 -->
+<div class="bg-white p-stack-md rounded-3xl shadow-sm border border-surface-variant flex gap-stack-md items-center">
+<div class="w-16 h-16 rounded-2xl overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A photo showing a beautiful temple garden restoration project where volunteers are planting sacred Tulsi plants and marigolds. The scene is bright and filled with vibrant greenery and orange flowers. The lighting is crisp and natural, highlighting the textures of the soil and leaves in a high-end, documentary style consistent with the Sacred Seva spiritual theme." src="https://lh3.googleusercontent.com/aida/ADBb0uhLK2CmBNXnCegHqURRUu0Y4iYBOvlo3pybWLQUmzvNUz7_bfnvElYmYSOCwevUnIdU21QfR6XfKjDX04eWtBRAeYT64PX2q98ok4w9GKNK9ju_GEXRntJOFEUsWFgaSysS_56003YF1j5-xCz4w-nrAXFLGCxOp6XD_RKSUaXuU8uRGuuQs2mtigqTvW9pPcJCYQCweGYXtYiepdZtDP-z-ao46Vh6N7nQc7E3LEkXKoieqXu7VIFd14-bvdptNxuOrmml59R_"/>
+</div>
+<div class="flex-1">
+<h5 class="text-body-md font-bold text-on-surface">Tulsi Vana Restoration</h5>
+<p class="text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="calendar_today">calendar_today</span>
+                            Oct 12, 2023
+                        </p>
+</div>
+<div class="bg-primary-fixed text-on-primary-fixed px-3 py-1 rounded-full text-[10px] font-bold uppercase">
+                        +12 Karma
+                    </div>
+</div>
+<!-- Mission 2 -->
+<div class="bg-white p-stack-md rounded-3xl shadow-sm border border-surface-variant flex gap-stack-md items-center">
+<div class="w-16 h-16 rounded-2xl overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A high-quality image of a community kitchen (Langar) inside a traditional temple, showing volunteers preparing large copper vessels of food for devotees. The atmosphere is bustling yet peaceful, with steam rising gracefully in the shafts of morning light. The color palette features warm browns, copper, and bright saffron accents, evoking a sense of selfless service and tradition." src="https://lh3.googleusercontent.com/aida/ADBb0ujLUxjQqX52gx2Ci7IpEuwJ4IMqZ_QhbjktYxWPUh8ZtY2o5FgJ76c4FdKkUlG0yGL-T0oeJbXUfNJLP8QAtH9aO_UMGKh1JJP8aaZ1fL8uGJNe0TjdLwA0baHzdBclzZggE5jO9UL3_cWtj9VBJgolyc2MeQLVBCGzC3cKukL0LLYFSlZ9uwXlE9oX8sNHcVTkoVprgQJK76aqdfncqITe9vvcSa_0Qq71knLemVaQMk-PR3W97HLkWoaKQnvlqKzWXtV-mrhp"/>
+</div>
+<div class="flex-1">
+<h5 class="text-body-md font-bold text-on-surface">Annadanam Service</h5>
+<p class="text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="calendar_today">calendar_today</span>
+                            Sep 28, 2023
+                        </p>
+</div>
+<div class="bg-primary-fixed text-on-primary-fixed px-3 py-1 rounded-full text-[10px] font-bold uppercase">
+                        +8 Karma
+                    </div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-white/90 dark:bg-stone-900/95 backdrop-blur-md shadow-[0_-4px_12px_rgba(128,0,0,0.05)] rounded-t-3xl border-t border-orange-100/30">
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 px-3 py-1.5 transition-transform ease-out hover:text-orange-500" href="#">
+<span class="material-symbols-outlined" data-icon="volunteer_activism">volunteer_activism</span>
+<span class="font-serif text-[11px] font-semibold uppercase tracking-wider mt-1">Missions</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 px-3 py-1.5 transition-transform ease-out hover:text-orange-500" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_ind">assignment_ind</span>
+<span class="font-serif text-[11px] font-semibold uppercase tracking-wider mt-1">My Seva</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 px-3 py-1.5 transition-transform ease-out hover:text-orange-500" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard_customize">dashboard_customize</span>
+<span class="font-serif text-[11px] font-semibold uppercase tracking-wider mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-orange-100 dark:bg-orange-900/30 text-orange-800 dark:text-orange-200 rounded-2xl px-3 py-1.5 scale-105 transition-transform ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="military_tech">military_tech</span>
+<span class="font-serif text-[11px] font-semibold uppercase tracking-wider mt-1">Badge</span>
+</a>
+</nav>
+</body></html>

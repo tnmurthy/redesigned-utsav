@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "featureId": "feat_route_f4f242a987",
+  "title": "Route /discover",
+  "summary": "Web route implemented by app/discover/page.tsx.",
+  "kind": "route",
+  "source": "next-app-route",
+  "confidence": "high",
+  "entrypoints": [
+    {
+      "path": "app/discover/page.tsx",
+      "symbol": null,
+      "route": "/discover",
+      "command": null
+    }
+  ],
+  "ownedFiles": [
+    {
+      "path": "app/discover/page.tsx",
+      "reason": "entrypoint"
+    }
+  ],
+  "contextFiles": [],
+  "tests": [],
+  "tags": [
+    "next",
+    "web"
+  ],
+  "trustBoundaries": [
+    "user-input",
+    "network",
+    "serialization"
+  ],
+  "status": "pending",
+  "lock": null,
+  "findingIds": [],
+  "patchAttemptIds": [],
+  "analysisHistory": [],
+  "createdAt": "2026-05-16T15:42:45.118Z",
+  "updatedAt": "2026-05-16T15:42:45.118Z"
+}

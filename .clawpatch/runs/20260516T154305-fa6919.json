@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "runId": "20260516T154305-fa6919",
+  "command": "review",
+  "args": [
+    "review",
+    "--limit",
+    "3"
+  ],
+  "rootPath": "C:/TT_AI_Stack/redesigned-utsav",
+  "headSha": "22d81536887e0eeab6b0662609ff0c83a4355a58",
+  "startedAt": "2026-05-16T15:43:06.095Z",
+  "finishedAt": "2026-05-16T15:43:06.559Z",
+  "status": "failed",
+  "claimedFeatureIds": [
+    "feat_config_0c1c23856a",
+    "feat_config_7528cb5b98",
+    "feat_release_4862937c51"
+  ],
+  "findingIds": [],
+  "patchAttemptIds": [],
+  "errors": [
+    {
+      "message": "codex provider failed: error: unexpected argument 'Vankadara\\AppData\\Local\\Temp\\clawpatch-codex-yFnTNx\\output.json'' found\n\nUsage: codex exec [OPTIONS] [PROMPT]\n       codex exec [OPTIONS] <COMMAND> [ARGS]\n\nFor more information, try '--help'.\n",
+      "code": "provider-failure"
+    },
+    {
+      "message": "codex provider failed: error: unexpected argument 'Vankadara\\AppData\\Local\\Temp\\clawpatch-codex-AtAV4b\\output.json'' found\n\nUsage: codex exec [OPTIONS] [PROMPT]\n       codex exec [OPTIONS] <COMMAND> [ARGS]\n\nFor more information, try '--help'.\n",
+      "code": "provider-failure"
+    },
+    {
+      "message": "codex provider failed: error: unexpected argument 'Vankadara\\AppData\\Local\\Temp\\clawpatch-codex-gufL99\\output.json'' found\n\nUsage: codex exec [OPTIONS] [PROMPT]\n       codex exec [OPTIONS] <COMMAND> [ARGS]\n\nFor more information, try '--help'.\n",
+      "code": "provider-failure"
+    }
+  ]
+}

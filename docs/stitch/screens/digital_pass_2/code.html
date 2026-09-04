@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-container": "#fffbff",
+                    "surface-container": "#f5ece7",
+                    "on-background": "#1e1b18",
+                    "on-primary-fixed": "#321200",
+                    "on-tertiary-fixed": "#1e1b13",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-highest": "#e9e1dc",
+                    "on-tertiary-container": "#fffbff",
+                    "surface-container-high": "#efe6e2",
+                    "tertiary-container": "#797468",
+                    "surface-tint": "#9a4600",
+                    "outline-variant": "#ddc1b3",
+                    "error-container": "#ffdad6",
+                    "tertiary": "#605c50",
+                    "surface-container-low": "#fbf2ed",
+                    "primary-fixed": "#ffdbc9",
+                    "on-surface": "#1e1b18",
+                    "on-secondary-fixed": "#410000",
+                    "on-error-container": "#93000a",
+                    "on-secondary-container": "#650000",
+                    "inverse-primary": "#ffb68d",
+                    "secondary": "#b22b1d",
+                    "background": "#fff8f5",
+                    "surface": "#fff8f5",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#e1d8d4",
+                    "surface-bright": "#fff8f5",
+                    "secondary-container": "#fe624e",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed-variant": "#8f0f07",
+                    "inverse-on-surface": "#f8efea",
+                    "surface-variant": "#e9e1dc",
+                    "primary-fixed-dim": "#ffb68d",
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed-variant": "#763400",
+                    "on-tertiary-fixed-variant": "#4b463c",
+                    "on-surface-variant": "#564338",
+                    "tertiary-fixed": "#e9e2d3",
+                    "secondary-fixed": "#ffdad4",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#ffb4a8",
+                    "tertiary-fixed-dim": "#cdc6b8",
+                    "primary-container": "#bb5808",
+                    "inverse-surface": "#34302c",
+                    "primary": "#974400",
+                    "outline": "#8a7266"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "stack-md": "16px",
+                    "stack-lg": "32px",
+                    "unit": "4px",
+                    "stack-sm": "8px",
+                    "container-margin": "20px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Be Vietnam Pro"],
+                    "label-lg": ["Be Vietnam Pro"],
+                    "body-sm": ["Be Vietnam Pro"],
+                    "headline-sm": ["Noto Serif"],
+                    "headline-lg": ["Noto Serif"],
+                    "body-md": ["Be Vietnam Pro"],
+                    "body-lg": ["Be Vietnam Pro"],
+                    "headline-md": ["Noto Serif"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="bg-[#FFFDF5] dark:bg-stone-950 docked full-width top-0 border-b border-rose-900/10 dark:border-white/10 shadow-[0px_4px_12px_rgba(128,0,0,0.05)] sticky z-50">
+<div class="flex items-center justify-between px-5 h-16 w-full max-w-screen-xl mx-auto">
+<button class="active:scale-95 transition-transform duration-150 p-2 rounded-full hover:bg-rose-900/5 dark:hover:bg-white/5">
+<span class="material-symbols-outlined text-[#D2691E] dark:text-orange-400" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-serif font-bold text-lg tracking-tight text-[#800000] dark:text-orange-200">Digital Pass</h1>
+<div class="w-10"></div> <!-- Spacer for centering -->
+</div>
+</header>
+<main class="px-container-margin pt-stack-lg max-w-md mx-auto">
+<!-- Central Pass Card -->
+<div class="relative bg-surface-container-lowest rounded-3xl shadow-[0px_8px_24px_rgba(128,0,0,0.08)] overflow-hidden border border-outline-variant/30">
+<!-- Notch details for ticket effect -->
+<div class="absolute top-[45%] -left-3 w-6 h-6 rounded-full bg-background border-r border-outline-variant/30"></div>
+<div class="absolute top-[45%] -right-3 w-6 h-6 rounded-full bg-background border-l border-outline-variant/30"></div>
+<!-- Top Section: Header -->
+<div class="p-6 pb-8">
+<div class="flex justify-between items-start mb-4">
+<div class="space-y-1">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-widest">Confirmed Booking</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Special Abhishekam</h2>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="temple_hindu">temple_hindu</span>
+                            Sri Meenakshi Temple
+                        </p>
+</div>
+<div class="w-16 h-16 rounded-2xl overflow-hidden shadow-sm border-2 border-primary-fixed">
+<img class="w-full h-full object-cover" data-alt="A detailed, macro close-up of a golden deity statue inside a traditional South Indian temple. The lighting is warm and cinematic, featuring flickering diyas that cast soft amber glows. The visual style is rich and devotional, with deep maroon and saffron tones dominating the background, creating an atmosphere of ancient spiritual reverence and calm." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYIJj1VUc5Z-u51MNNhEe6g7Seumosygbn8PkGhRE7N8Y1DUZoKH10gptncdrIl8IVp39iRSBeLPGLjxeUbtuymX6hOr_LyLZrIJ9q_QiTboPh9vcvOwtM3eAGhicG2E3Ts3YAxZu9ah3RvovqOTbMqCEGDX1yWq081itdeLcWXtTns23i-dFyW8MSYl34CBgVWr0AL8fOoBMtevj1hXeFXt2eLgJZMtiwW6PHU3do0kw7AdsY6HuLdlgtqHKWmsACXK5TvUHCFg"/>
+</div>
+</div>
+</div>
+<!-- Dash Separator -->
+<div class="px-6">
+<div class="border-t-2 border-dashed border-outline-variant/50 w-full"></div>
+</div>
+<!-- Middle Section: QR Code -->
+<div class="p-8 flex flex-col items-center bg-surface-container-low/30">
+<div class="bg-white p-4 rounded-2xl shadow-inner border border-outline-variant/20 mb-3">
+<img alt="QR Code" class="w-40 h-40" data-alt="A clean, minimalist QR code centered on a pristine white background. The QR code has rounded modules and a subtle gradient of deep maroon to bright saffron. The lighting is bright and modern, mimicking a high-end mobile app interface. The overall aesthetic is professional, secure, and technologically advanced, fitting a digital boarding pass or entry ticket." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSsF-hONQjQk8kbXkmp9Hyj00b6_pbYtvYaTYhf_2G3SPq9C7PCoivkNvDiGOZYtgUGiQixOFiQyZxCo77Fb5JD2JggIC4iF0CfSGQP-C_WFbG9faJzsJMlEaS4U01sO8nqrdZEgOCEnk7zgKoPo4YTnnalOpCmiD3MIFfVQ_fyEx6WVGjChlZ-xCloumMOqPjfTxty8ZXwCi4OODzmevDsE6pqq3ExGQquHAicj-AwtEYBwkJn1BPa-ZhP392UaC7yrwmNtvlTg"/>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant text-center">Scan at Temple Entrance (Gate 4)</p>
+</div>
+<!-- Bottom Section: Details -->
+<div class="p-6 bg-surface-container-high/20 grid grid-cols-2 gap-y-6">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Devotee Name</p>
+<p class="font-label-lg text-label-lg text-on-surface">Arjun Sharma</p>
+</div>
+<div class="text-right">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Booking ID</p>
+<p class="font-label-lg text-label-lg text-on-surface">#TSM-992834</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Date</p>
+<p class="font-label-lg text-label-lg text-on-surface">Oct 30, 2024</p>
+</div>
+<div class="text-right">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Time</p>
+<p class="font-label-lg text-label-lg text-on-surface">9:00 AM</p>
+</div>
+</div>
+</div>
+<!-- Important Instructions -->
+<section class="mt-stack-lg p-6 rounded-2xl bg-surface-container border border-outline-variant/20">
+<div class="flex items-center gap-2 mb-4 text-[#800000]">
+<span class="material-symbols-outlined" data-icon="info">info</span>
+<h3 class="font-headline-sm text-headline-sm">Important Instructions</h3>
+</div>
+<ul class="space-y-3">
+<li class="flex gap-3 font-body-md text-body-md text-on-surface-variant">
+<span class="w-1.5 h-1.5 mt-2 rounded-full bg-primary shrink-0"></span>
+<span>Arrive 15 mins early to complete security check at Gate 4.</span>
+</li>
+<li class="flex gap-3 font-body-md text-body-md text-on-surface-variant">
+<span class="w-1.5 h-1.5 mt-2 rounded-full bg-primary shrink-0"></span>
+<span>Carry a valid physical or digital government ID.</span>
+</li>
+<li class="flex gap-3 font-body-md text-body-md text-on-surface-variant">
+<span class="w-1.5 h-1.5 mt-2 rounded-full bg-primary shrink-0"></span>
+<span>Dress code: Traditional attire strictly required for entry.</span>
+</li>
+</ul>
+</section>
+<!-- Action Buttons -->
+<div class="mt-stack-lg space-y-3">
+<button class="w-full h-14 bg-primary text-on-primary font-label-lg text-label-lg rounded-full flex items-center justify-center gap-2 shadow-lg active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+                Download Pass
+            </button>
+<button class="w-full h-14 bg-transparent border-2 border-[#800000] text-[#800000] font-label-lg text-label-lg rounded-full flex items-center justify-center gap-2 active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined" data-icon="share">share</span>
+                Share Pass
+            </button><button class="w-full h-14 bg-transparent border-2 border-[#800000] text-[#800000] font-label-lg text-label-lg rounded-full flex items-center justify-center gap-2 active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined" data-icon="wallet">wallet</span>
+                Add to Wallet
+            </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 right-0 flex justify-around items-center px-4 pb-safe pt-2 w-full bg-[#FFFDF5] dark:bg-stone-950 shadow-[0px_-8px_24px_rgba(128,0,0,0.08)] border-t border-rose-900/10 z-50">
+<div class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 px-4 py-1.5 hover:text-[#D2691E] active:opacity-80 transition-all">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-serif text-[10px] font-medium uppercase tracking-widest">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-orange-100 dark:bg-orange-900/30 text-[#800000] dark:text-orange-200 rounded-xl px-4 py-1.5 active:opacity-80 transition-all">
+<span class="material-symbols-outlined" data-icon="confirmation_number" data-weight="fill">confirmation_number</span>
+<span class="font-serif text-[10px] font-medium uppercase tracking-widest">Bookings</span>
+</div>
+<div class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 px-4 py-1.5 hover:text-[#D2691E] active:opacity-80 transition-all">
+<span class="material-symbols-outlined" data-icon="temple_hindu">temple_hindu</span>
+<span class="font-serif text-[10px] font-medium uppercase tracking-widest">Temples</span>
+</div>
+<div class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 px-4 py-1.5 hover:text-[#D2691E] active:opacity-80 transition-all">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-serif text-[10px] font-medium uppercase tracking-widest">Account</span>
+</div>
+</nav>
+</body></html>

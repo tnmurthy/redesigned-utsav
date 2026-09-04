@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&amp;family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-container": "#650000",
+            "secondary-container": "#fe624e",
+            "inverse-on-surface": "#f8efea",
+            "on-primary-container": "#fffbff",
+            "surface-dim": "#e1d8d4",
+            "primary-fixed": "#ffdbc9",
+            "on-tertiary-fixed": "#1e1b13",
+            "tertiary-fixed-dim": "#cdc6b8",
+            "surface-container-highest": "#e9e1dc",
+            "surface-bright": "#fff8f5",
+            "tertiary-container": "#797468",
+            "on-primary": "#ffffff",
+            "surface-variant": "#e9e1dc",
+            "surface": "#fff8f5",
+            "secondary": "#b22b1d",
+            "on-tertiary-container": "#fffbff",
+            "secondary-fixed-dim": "#ffb4a8",
+            "surface-container": "#f5ece7",
+            "on-surface": "#1e1b18",
+            "primary": "#974400",
+            "inverse-surface": "#34302c",
+            "surface-container-low": "#fbf2ed",
+            "error-container": "#ffdad6",
+            "tertiary": "#605c50",
+            "on-secondary-fixed-variant": "#8f0f07",
+            "outline": "#8a7266",
+            "on-primary-fixed": "#321200",
+            "inverse-primary": "#ffb68d",
+            "on-tertiary": "#ffffff",
+            "primary-fixed-dim": "#ffb68d",
+            "on-error-container": "#93000a",
+            "error": "#ba1a1a",
+            "outline-variant": "#ddc1b3",
+            "surface-container-lowest": "#ffffff",
+            "on-surface-variant": "#564338",
+            "on-error": "#ffffff",
+            "background": "#fff8f5",
+            "tertiary-fixed": "#e9e2d3",
+            "on-secondary": "#ffffff",
+            "surface-tint": "#9a4600",
+            "secondary-fixed": "#ffdad4",
+            "on-background": "#1e1b18",
+            "on-tertiary-fixed-variant": "#4b463c",
+            "on-secondary-fixed": "#410000",
+            "primary-container": "#bb5808",
+            "on-primary-fixed-variant": "#763400",
+            "surface-container-high": "#efe6e2"
+          },
+          "fontFamily": {
+            "body-sm": ["Be Vietnam Pro"],
+            "body-md": ["Be Vietnam Pro"],
+            "body-lg": ["Be Vietnam Pro"],
+            "label-lg": ["Be Vietnam Pro"],
+            "headline-lg": ["Noto Serif"],
+            "headline-sm": ["Noto Serif"],
+            "headline-md": ["Noto Serif"],
+            "label-sm": ["Be Vietnam Pro"]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .ritual-gradient {
+      background: linear-gradient(135deg, #974400 0%, #650000 100%);
+    }
+    .glass-surface {
+      background: rgba(255, 248, 245, 0.7);
+      backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 bg-orange-50 dark:bg-stone-950 border-b border-orange-100 dark:border-stone-800 shadow-sm dark:shadow-none flex justify-between items-center w-full px-5 py-3">
+<div class="flex items-center gap-4">
+<button class="transition-all active:scale-95 duration-200 text-stone-500 dark:text-stone-400 hover:bg-orange-100 dark:hover:bg-stone-800 p-2 rounded-full">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-serif tracking-tight text-stone-900 dark:text-stone-100 text-xl font-bold text-orange-700 dark:text-orange-500">Sacred Seva</h1>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-10 h-10 rounded-full border-2 border-primary overflow-hidden transition-all active:scale-95 duration-200">
+<img class="w-full h-full object-cover" data-alt="A serene portrait of a modern Indian volunteer in a soft cream-colored linen shirt, smiling warmly against a backdrop of a sun-drenched temple courtyard. The lighting is golden and ethereal, emphasizing a sense of inner peace and dedication. The color palette features warm saffron and soft earth tones, maintaining a high-end editorial aesthetic." src="https://lh3.googleusercontent.com/aida/ADBb0ui_7iwO6AR5-XJJmWD4GeNKGNWtV_b_QQF99QLcj_AKO6Qso1KZiROWPw6doOOOSsj6JJcF2Jt9BSvdRaNJTcwCQDq7lDtP1C2YQj9OVn5COsmUBhqFoxYxkUGOpK7x2v1Hwxr-z53rtpodsXaaC-lMGSHT__rXuliT_4mV2aNOXImrqqMsZ8oyh5HYTHYHLmGfyFG-5PVNz5Hu2lhRon4cQOdUyKGy-zIC2l0Hola_NRLooDP6qjQ9PtImnxDNJcvnE01JfQBg"/>
+</div>
+</div>
+</header>
+<main class="max-w-5xl mx-auto px-container-margin pt-stack-lg">
+<!-- Hero & Search -->
+<section class="mb-stack-lg">
+<div class="relative rounded-3xl overflow-hidden h-48 md:h-64 mb-stack-md ritual-gradient flex items-center px-8">
+<div class="z-10 max-w-lg">
+<h2 class="font-headline-lg text-white mb-2">Sacred Marketplace 🪷</h2>
+<p class="font-body-md text-white/90">Find your spiritual purpose through dedicated service. Join our community of Sevaks today.</p>
+</div>
+<div class="absolute right-0 top-0 bottom-0 w-1/2 opacity-30 pointer-events-none">
+<img class="w-full h-full object-cover" data-alt="An abstract, wide-angle cinematic shot of a traditional Indian temple corridor with intricate stone carvings and flickering oil lamps. The atmosphere is quiet and ritualistic, with a soft orange glow reflecting off polished floors. The visual style is minimalist yet tactile, evoking a sense of ancient tradition meeting modern serenity." src="https://lh3.googleusercontent.com/aida/ADBb0uiNAhQhNxADjFl1BXf1XDjnnhl11mZSvwwYHOIgjII2Bi0rEkyPtATjqC1ES9h9qyDzS5ES1hlOmxPhSPpfLXA3dAcO2z335_F8ZavJetcTWabdQdHRbyYBJOpIaaf_moe3FpV09N5ziEsRKAUiLtYGg1pXnGxRNpwUCKFMujQWeetwGQ-8VNEYFR7NMf6kJkSZROW2ic2HadYycUcx6OFcEGKiNmmpuByd1180RpcJSbhaf0gYFpMmCGjyblAMew60mWrLn3f_"/>
+</div>
+</div>
+<!-- Filters -->
+<div class="flex gap-3 overflow-x-auto pb-2 no-scrollbar">
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-lg whitespace-nowrap">All Missions</button>
+<button class="bg-surface-container text-on-surface-variant px-6 py-2 rounded-full font-label-lg whitespace-nowrap hover:bg-surface-container-high transition-colors">Temple Cleaning</button>
+<button class="bg-surface-container text-on-surface-variant px-6 py-2 rounded-full font-label-lg whitespace-nowrap hover:bg-surface-container-high transition-colors">Prasad Seva</button>
+<button class="bg-surface-container text-on-surface-variant px-6 py-2 rounded-full font-label-lg whitespace-nowrap hover:bg-surface-container-high transition-colors">Crowd Mgmt</button>
+<button class="bg-surface-container text-on-surface-variant px-6 py-2 rounded-full font-label-lg whitespace-nowrap hover:bg-surface-container-high transition-colors">Ritual Prep</button>
+</div>
+</section>
+<!-- Missions Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Mission Card 1 -->
+<div class="bg-surface-container-lowest rounded-[32px] overflow-hidden shadow-[0_4px_12px_rgba(128,0,0,0.05)] border border-orange-100/50 flex flex-col group hover:shadow-xl transition-all duration-300">
+<div class="h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A close-up shot of hands carefully arranging marigold garlands and sacred offering plates in a brightly lit temple setting. The focus is sharp on the vibrant orange petals and polished brass, while the background softly blurs into a warm cream interior. The mood is ritualistic and focused, capturing the tactile beauty of temple preparations." src="https://lh3.googleusercontent.com/aida/ADBb0uhLK2CmBNXnCegHqURRUu0Y4iYBOvlo3pybWLQUmzvNUz7_bfnvElYmYSOCwevUnIdU21QfR6XfKjDX04eWtBRAeYT64PX2q98ok4w9GKNK9ju_GEXRntJOFEUsWFgaSysS_56003YF1j5-xCz4w-nrAXFLGCxOp6XD_RKSUaXuU8uRGuuQs2mtigqTvW9pPcJCYQCweGYXtYiepdZtDP-z-ao46Vh6N7nQc7E3LEkXKoieqXu7VIFd14-bvdptNxuOrmml59R_"/>
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-secondary text-sm">event</span>
+<span class="font-label-sm text-on-surface">Oct 12</span>
+</div>
+<div class="absolute top-4 right-4 bg-primary text-white px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest">Urgent</div>
+</div>
+<div class="p-6 flex-grow flex flex-col">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-on-surface">Prasad Distribution 🥥</h3>
+</div>
+<p class="font-body-sm text-on-surface-variant mb-6 line-clamp-2">Assist in the organized distribution of sacred offerings to devotees during the evening Aarti ceremony.</p>
+<div class="space-y-3 mb-8">
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary">schedule</span>
+<span class="font-body-sm">05:30 PM - 08:30 PM</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary">group</span>
+<span class="font-body-sm">12 Sevaks Needed</span>
+</div>
+</div>
+<button class="w-full mt-auto bg-secondary text-white py-4 rounded-2xl font-label-lg flex items-center justify-center gap-2 hover:bg-on-secondary-container transition-colors active:scale-95 duration-200">
+            Apply for Seva
+            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Mission Card 2 -->
+<div class="bg-surface-container-lowest rounded-[32px] overflow-hidden shadow-[0_4px_12px_rgba(128,0,0,0.05)] border border-orange-100/50 flex flex-col group hover:shadow-xl transition-all duration-300">
+<div class="h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="An expansive view of a large, orderly crowd of devotees dressed in traditional white and saffron attire, standing in a clean, modern temple plaza. The composition is geometric and balanced, showing efficient crowd flow guided by calm volunteers. The lighting is high-key and bright, reflecting a sense of organized spiritual devotion and peaceful management." src="https://lh3.googleusercontent.com/aida/ADBb0ujLUxjQqX52gx2Ci7IpEuwJ4IMqZ_QhbjktYxWPUh8ZtY2o5FgJ76c4FdKkUlG0yGL-T0oeJbXUfNJLP8QAtH9aO_UMGKh1JJP8aaZ1fL8uGJNe0TjdLwA0baHzdBclzZggE5jO9UL3_cWtj9VBJgolyc2MeQLVBCGzC3cKukL0LLYFSlZ9uwXlE9oX8sNHcVTkoVprgQJK76aqdfncqITe9vvcSa_0Qq71knLemVaQMk-PR3W97HLkWoaKQnvlqKzWXtV-mrhp"/>
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-secondary text-sm">event</span>
+<span class="font-label-sm text-on-surface">Oct 14</span>
+</div>
+</div>
+<div class="p-6 flex-grow flex flex-col">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-on-surface">Crowd Management 🪷</h3>
+</div>
+<p class="font-body-sm text-on-surface-variant mb-6 line-clamp-2">Ensure a peaceful and safe experience for all visitors during the weekend peak hours. Gentle guidance required.</p>
+<div class="space-y-3 mb-8">
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary">schedule</span>
+<span class="font-body-sm">08:00 AM - 12:00 PM</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary">group</span>
+<span class="font-body-sm">8 Sevaks Needed</span>
+</div>
+</div>
+<button class="w-full mt-auto bg-secondary text-white py-4 rounded-2xl font-label-lg flex items-center justify-center gap-2 hover:bg-on-secondary-container transition-colors active:scale-95 duration-200">
+            Apply for Seva
+            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Mission Card 3 (Featured Style) -->
+<div class="bg-on-secondary-container text-white rounded-[32px] overflow-hidden shadow-2xl flex flex-col group col-span-1 md:col-span-2 lg:col-span-1 border border-secondary/20">
+<div class="p-8 flex flex-col h-full justify-between">
+<div>
+<div class="flex items-center gap-2 mb-4">
+<span class="bg-secondary-container/20 text-secondary-container px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest">Premium Mission</span>
+</div>
+<h3 class="font-headline-md mb-4">Temple Sanctuary Cleaning 🪔</h3>
+<p class="font-body-md text-white/80 mb-8">A meditative Seva dedicated to maintaining the purity of the inner sanctum. This mission requires specific traditional attire and prior Seva experience.</p>
+<div class="grid grid-cols-2 gap-4 mb-8">
+<div class="bg-white/5 p-4 rounded-2xl border border-white/10">
+<span class="material-symbols-outlined text-secondary-container block mb-1">calendar_today</span>
+<span class="font-label-sm block">Oct 15</span>
+</div>
+<div class="bg-white/5 p-4 rounded-2xl border border-white/10">
+<span class="material-symbols-outlined text-secondary-container block mb-1">group</span>
+<span class="font-label-sm block">4 Slots Left</span>
+</div>
+</div>
+</div>
+<button class="w-full bg-secondary-container text-on-secondary-container py-5 rounded-2xl font-label-lg flex items-center justify-center gap-2 hover:brightness-110 transition-all active:scale-95">
+            Apply for Special Seva
+            <span class="material-symbols-outlined text-sm">verified_user</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Motivation Section -->
+<section class="mt-stack-lg bg-surface-container rounded-3xl p-8 text-center relative overflow-hidden">
+<div class="relative z-10">
+<h4 class="font-headline-sm text-primary mb-2">Service is its own Reward</h4>
+<p class="font-body-md text-on-surface-variant max-w-lg mx-auto">"Seva is not just work; it is an offering of the heart." Join 4,200+ volunteers across the sacred corridor.</p>
+</div>
+<div class="absolute -bottom-10 -right-10 opacity-5 rotate-12">
+<span class="material-symbols-outlined text-[120px]" style="font-variation-settings: 'FILL' 1;">temple_hindu</span>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-white/90 dark:bg-stone-900/95 backdrop-blur-md shadow-[0_-4px_12px_rgba(128,0,0,0.05)] rounded-t-3xl border-t border-orange-100/30">
+<a class="flex flex-col items-center justify-center bg-orange-100 dark:bg-orange-900/30 text-orange-800 dark:text-orange-200 rounded-2xl px-3 py-1.5 scale-105 transition-transform ease-out" href="#">
+<span class="material-symbols-outlined text-orange-600 dark:text-orange-400">volunteer_activism</span>
+<span class="font-serif text-[11px] font-semibold uppercase tracking-wider mt-1">Missions</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 px-3 py-1.5 hover:text-orange-500 transition-all" href="#">
+<span class="material-symbols-outlined">assignment_ind</span>
+<span class="font-serif text-[11px] font-semibold uppercase tracking-wider mt-1">My Seva</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 px-3 py-1.5 hover:text-orange-500 transition-all" href="#">
+<span class="material-symbols-outlined">dashboard_customize</span>
+<span class="font-serif text-[11px] font-semibold uppercase tracking-wider mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 px-3 py-1.5 hover:text-orange-500 transition-all" href="#">
+<span class="material-symbols-outlined">military_tech</span>
+<span class="font-serif text-[11px] font-semibold uppercase tracking-wider mt-1">Badge</span>
+</a>
+</nav>
+</body></html>

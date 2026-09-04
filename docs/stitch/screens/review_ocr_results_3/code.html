@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Verify Event Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Noto+Serif:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary": "#974400",
+            "on-surface-variant": "#564338",
+            "secondary-fixed-dim": "#ffb4a8",
+            "on-secondary-container": "#650000",
+            "on-surface": "#1e1b18",
+            "primary-fixed": "#ffdbc9",
+            "primary-container": "#bb5808",
+            "secondary-fixed": "#ffdad4",
+            "surface-container": "#f5ece7",
+            "tertiary-container": "#797468",
+            "inverse-surface": "#34302c",
+            "tertiary-fixed-dim": "#cdc6b8",
+            "surface-dim": "#e1d8d4",
+            "on-tertiary-fixed": "#1e1b13",
+            "on-primary-container": "#fffbff",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "surface-container-highest": "#e9e1dc",
+            "on-tertiary-fixed-variant": "#4b463c",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed": "#e9e2d3",
+            "on-primary-fixed-variant": "#763400",
+            "on-error-container": "#93000a",
+            "surface-bright": "#fff8f5",
+            "on-background": "#1e1b18",
+            "inverse-on-surface": "#f8efea",
+            "background": "#fff8f5",
+            "inverse-primary": "#ffb68d",
+            "secondary": "#b22b1d",
+            "secondary-container": "#fe624e",
+            "on-tertiary-container": "#fffbff",
+            "surface-container-high": "#efe6e2",
+            "surface-container-lowest": "#ffffff",
+            "primary-fixed-dim": "#ffb68d",
+            "surface-variant": "#e9e1dc",
+            "error": "#ba1a1a",
+            "surface-tint": "#9a4600",
+            "outline": "#8a7266",
+            "on-primary-fixed": "#321200",
+            "tertiary": "#605c50",
+            "on-primary": "#ffffff",
+            "on-secondary-fixed-variant": "#8f0f07",
+            "surface-container-low": "#fbf2ed",
+            "on-secondary-fixed": "#410000",
+            "outline-variant": "#ddc1b3",
+            "surface": "#fff8f5",
+            "on-secondary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "fontFamily": {
+            "label-sm": ["Be Vietnam Pro"],
+            "body-md": ["Be Vietnam Pro"],
+            "label-lg": ["Be Vietnam Pro"],
+            "body-sm": ["Be Vietnam Pro"],
+            "headline-md": ["Noto Serif"],
+            "headline-lg": ["Noto Serif"],
+            "headline-sm": ["Noto Serif"],
+            "body-lg": ["Be Vietnam Pro"]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .pb-safe {
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-fixed">
+<!-- TopAppBar (From JSON) -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-5 h-16 bg-orange-50 dark:bg-stone-950 border-b border-orange-200/30 dark:border-stone-800 shadow-sm">
+<div class="flex items-center gap-4">
+<button class="transition-colors duration-200 active:scale-95 text-orange-800 dark:text-orange-400">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-serif text-lg font-semibold text-orange-900 dark:text-orange-100">Verify Event</h1>
+</div>
+<button class="transition-colors duration-200 active:scale-95 text-stone-500 dark:text-stone-400 hover:bg-orange-100/50 dark:hover:bg-stone-800 p-2 rounded-full">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+</button>
+</header>
+<main class="pt-20 pb-40 px-container-margin space-y-stack-lg max-w-md mx-auto">
+<!-- Reference Image Card -->
+<section>
+<div class="relative group overflow-hidden rounded-xl border border-outline-variant shadow-sm bg-surface-container-lowest">
+<div class="absolute top-3 left-3 z-10">
+<span class="bg-primary/90 text-on-primary px-3 py-1 rounded-full font-label-sm text-label-sm uppercase tracking-wider">Reference Image</span>
+</div>
+<img alt="OCR Reference Image" class="w-full aspect-[2.43] object-cover" data-alt="A detailed close-up of a traditional Hindu ceremonial text or invitation written in Sanskrit and Hindi script on aged parchment. The lighting is warm and natural, suggesting a peaceful temple environment. The background features blurred textures of carved sandalwood and subtle marigold petals, maintaining a sacred and reverent digital sanctuary aesthetic with rich saffron and cream tones." src="https://lh3.googleusercontent.com/aida/ADBb0uiNAhQhNxADjFl1BXf1XDjnnhl11mZSvwwYHOIgjII2Bi0rEkyPtATjqC1ES9h9qyDzS5ES1hlOmxPhSPpfLXA3dAcO2z335_F8ZavJetcTWabdQdHRbyYBJOpIaaf_moe3FpV09N5ziEsRKAUiLtYGg1pXnGxRNpwUCKFMujQWeetwGQ-8VNEYFR7NMf6kJkSZROW2ic2HadYycUcx6OFcEGKiNmmpuByd1180RpcJSbhaf0gYFpMmCGjyblAMew60mWrLn3f_"/>
+<div class="absolute inset-0 bg-primary/10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-[2px]">
+<div class="bg-surface-container-lowest/90 p-3 rounded-full shadow-lg">
+<span class="material-symbols-outlined text-primary" data-icon="zoom_in">zoom_in</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Smart Suggestion Toast -->
+<div class="bg-primary-fixed border border-primary/20 p-4 rounded-xl flex items-center gap-4 shadow-[0_4px_12px_rgba(151,68,0,0.1)]">
+<div class="bg-primary-container text-on-primary-container p-2 rounded-lg">
+<span class="material-symbols-outlined text-[20px]" data-icon="lightbulb" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+</div>
+<div>
+<p class="font-label-lg text-on-primary-fixed">Smart Suggestion</p>
+<p class="font-body-sm text-on-primary-fixed-variant">This event appears to be a Pooja.</p>
+</div>
+</div>
+<!-- Detected Information Form -->
+<section class="space-y-stack-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-primary">Detected Information</h2>
+<span class="material-symbols-outlined text-outline" data-icon="edit_note">edit_note</span>
+</div>
+<div class="space-y-stack-md">
+<!-- Event Title -->
+<div class="relative border-b border-outline-variant focus-within:border-primary transition-colors py-2">
+<label class="block font-label-sm text-label-sm text-outline uppercase tracking-widest">Event Title</label>
+<input class="w-full bg-transparent border-none p-0 font-body-lg text-body-lg focus:ring-0 text-on-surface" type="text" value="Aparajit Namaste Astu"/>
+</div>
+<!-- Date & Time Row -->
+<div class="grid grid-cols-2 gap-gutter">
+<div class="relative border-b border-outline-variant focus-within:border-primary transition-colors py-2">
+<label class="block font-label-sm text-label-sm text-outline uppercase tracking-widest">Date</label>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="calendar_today">calendar_today</span>
+<input class="w-full bg-transparent border-none p-0 font-body-md text-body-md focus:ring-0 text-on-surface" type="text" value="Oct 24, 2023"/>
+</div>
+</div>
+<div class="relative border-b border-outline-variant focus-within:border-primary transition-colors py-2">
+<label class="block font-label-sm text-label-sm text-outline uppercase tracking-widest">Time</label>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="schedule">schedule</span>
+<input class="w-full bg-transparent border-none p-0 font-body-md text-body-md focus:ring-0 text-on-surface" type="text" value="06:30 PM"/>
+</div>
+</div>
+</div>
+<!-- Description -->
+<div class="relative border border-outline-variant rounded-xl p-4 bg-surface-container-low">
+<label class="block font-label-sm text-label-sm text-outline uppercase tracking-widest mb-2">Description (Detected Text)</label>
+<textarea class="w-full bg-transparent border-none p-0 font-body-md text-body-md focus:ring-0 text-on-surface leading-relaxed" rows="5">अपराजित नमस्ते अस्तु, विश्वमंगलकारिणी।
+Aparajit Namaste Astu, the one who brings welfare to the world. Detailed ritual procedures and timings are listed above for the upcoming annual temple ceremony.</textarea>
+</div>
+</div>
+</section>
+<!-- Specialized Action Buttons -->
+<section class="flex flex-col gap-3">
+<button class="flex items-center justify-between w-full p-4 rounded-xl border border-primary/20 bg-primary/5 hover:bg-primary/10 transition-colors text-primary font-label-lg">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span>Save Sloka for a temple</span>
+</div>
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="flex items-center justify-between w-full p-4 rounded-xl border border-outline-variant hover:bg-surface-container transition-colors text-on-surface-variant font-label-lg">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+<span>Chat during the temple visit</span>
+</div>
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</section>
+</main>
+<!-- Sticky Bottom Actions -->
+<div class="fixed bottom-20 left-0 w-full p-container-margin bg-gradient-to-t from-background via-background/95 to-transparent z-40">
+<div class="flex flex-col gap-3 max-w-md mx-auto">
+<button class="w-full bg-primary text-on-primary h-14 rounded-full font-label-lg shadow-lg shadow-primary/20 flex items-center justify-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+        Verify and Add Event
+      </button>
+<button class="w-full border-2 border-primary text-primary h-14 rounded-full font-label-lg flex items-center justify-center gap-2 bg-white active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="photo_camera">photo_camera</span>
+        Retake Photo
+      </button>
+</div>
+</div>
+<!-- BottomNavBar (From JSON) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pt-2 pb-safe h-20 bg-orange-50/95 dark:bg-stone-950/95 backdrop-blur-md border-t border-orange-200/50 dark:border-stone-800 shadow-[0_-4px_12px_rgba(128,0,0,0.05)] rounded-t-2xl">
+<a class="flex flex-col items-center justify-center text-stone-500 dark:text-stone-500 opacity-70 transition-all duration-300 ease-in-out hover:text-orange-600" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-serif text-[10px] tracking-wide">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-orange-800 dark:text-orange-400 font-bold scale-110 transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="event_note" style="font-variation-settings: 'FILL' 1;">event_note</span>
+<span class="font-serif text-[10px] tracking-wide">Events</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-500 dark:text-stone-500 opacity-70 transition-all duration-300 ease-in-out hover:text-orange-600" href="#">
+<span class="material-symbols-outlined" data-icon="temple_hindu">temple_hindu</span>
+<span class="font-serif text-[10px] tracking-wide">Pooja</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-500 dark:text-stone-500 opacity-70 transition-all duration-300 ease-in-out hover:text-orange-600" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-serif text-[10px] tracking-wide">Profile</span>
+</a>
+</nav>
+</body></html>

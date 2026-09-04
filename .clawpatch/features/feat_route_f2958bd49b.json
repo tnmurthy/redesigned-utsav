@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "featureId": "feat_route_f2958bd49b",
+  "title": "Route /temples/:id/social",
+  "summary": "Web route implemented by app/temples/[id]/social/page.tsx.",
+  "kind": "route",
+  "source": "next-app-route",
+  "confidence": "high",
+  "entrypoints": [
+    {
+      "path": "app/temples/[id]/social/page.tsx",
+      "symbol": null,
+      "route": "/temples/:id/social",
+      "command": null
+    }
+  ],
+  "ownedFiles": [
+    {
+      "path": "app/temples/[id]/social/page.tsx",
+      "reason": "entrypoint"
+    }
+  ],
+  "contextFiles": [],
+  "tests": [],
+  "tags": [
+    "next",
+    "web"
+  ],
+  "trustBoundaries": [
+    "user-input",
+    "network",
+    "serialization"
+  ],
+  "status": "pending",
+  "lock": null,
+  "findingIds": [],
+  "patchAttemptIds": [],
+  "analysisHistory": [],
+  "createdAt": "2026-05-16T15:42:45.118Z",
+  "updatedAt": "2026-05-16T15:42:45.118Z"
+}
